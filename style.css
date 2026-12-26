@@ -1,0 +1,26 @@
+:root { --ground: #12372a; --paper: #f2efe6; }
+* { box-sizing: border-box; margin: 0; }
+/* clip ไม่ใช่ hidden: hidden ทำให้ sticky หยุดทำงาน */
+html, body { background: var(--ground); color: var(--paper); overflow-x: clip; }
+body { font: 500 1.125rem/1.6 "Sukhumvit Set", "Noto Sans Thai", system-ui, sans-serif; }
+h1, h2 { font-size: clamp(2.25rem, 4.6vw, 4.5rem); line-height: 1.25; }
+.stage { height: 420svh; }
+.pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.line { position: absolute; left: 7vw; top: 50%; width: 38vw; translate: 0 -50%; }
+.line p { margin-top: 1rem; }
+.js .line { opacity: 0; }
+.block { padding: 12vh 7vw; background: var(--paper); color: var(--ground); }
+.block + .block { border-top: 1px solid var(--ground); }
+.block h2 { margin-bottom: 1.5rem; }
+.block p { max-width: 60ch; }
+
+/* ไม่มี JS หรือ WebGL: อ่านเป็นหน้าธรรมดา */
+html:not(.js) :is(.stage, .pin) { height: auto; position: static; }
+html:not(.js) .line { position: static; translate: none; width: auto; padding: 8vh 7vw; }
+html:not(.js) canvas { display: none; }
+
+/* เงื่อนไขนี้ต้องตรงกับ stacked ใน scene.js */
+@media (max-width: 767px), (max-aspect-ratio: 11/10) {
+  .line { top: auto; bottom: 7svh; left: 1.5rem; right: 1.5rem; width: auto; translate: none; }
+}

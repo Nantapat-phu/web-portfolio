@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[ชื่อของคุณ] | สมัครฝึกงาน Project Manager</title>
+<meta name="description" content="Portfolio สมัครฝึกงานตำแหน่ง Project Manager">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js": "sha384-T/E3B9AvPtLn5PKD7aTSFqizQcA4kHDfU0lub7u0fvM4w9BMGcSb3yI7r5LqMAMn",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "sha384-drH6BueSlcvoXCwAqWkNJvXwu2Ax3mnGOmZnIXaomedIw+uXSP9Bf/XIUINgLUW+" } }
+</script>
+<script type="module" src="scene.js"></script>
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="การ์ดงานที่กระจัดกระจายค่อย ๆ เรียงเป็นบอร์ดตามการเลื่อนหน้า">
+    <div class="pin">
+      <canvas aria-hidden="true"></canvas>
+      <!-- data-w = เริ่มเข้า, เข้าเต็ม, เริ่มออก, หายหมด (หน่วยเป็นสัดส่วนการเลื่อน 0..1) -->
+      <div class="line" data-w="-1 0 .16 .24"><h1>[ชื่อของคุณ]</h1><p>สมัครฝึกงานตำแหน่ง Project Manager</p></div>
+      <div class="line" data-w=".32 .4 .58 .66"><h2>งานที่กระจาย<br>ต้องมีคนเรียง</h2><p>[วิธีทำงานของคุณ 1 ประโยค]</p></div>
+      <div class="line" data-w=".8 .9 2 3"><h2>เป็นแผนที่<br>ทีมเห็นตรงกัน</h2><p>[ผลงานเด่นที่สุด 1 ประโยค]</p></div>
+    </div>
+  </section>
+  <section class="block" id="projects">
+    <h2>ผลงาน</h2>
+    <article><h3>[ชื่อโปรเจกต์]</h3><p>[ปัญหา บทบาทของคุณ สิ่งที่ตัดสินใจ และผลลัพธ์จริง]</p></article>
+  </section>
+  <section class="block" id="about"><h2>เกี่ยวกับ</h2><p>[สาขา มหาวิทยาลัย และช่วงเวลาที่ฝึกงานได้]</p></section>
+  <section class="block" id="contact"><h2>ติดต่อ</h2><p>[อีเมลหรือ LinkedIn ที่ยินดีเผยแพร่]</p></section>
+</main>
+</body>
+</html>

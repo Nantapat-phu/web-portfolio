@@ -21,6 +21,7 @@ nav a { flex: none; display: flex; align-items: center; min-height: 44px; paddin
 nav a:hover { background: #e6effd; } nav a[aria-current] { background: var(--yellow); box-shadow: inset 0 3px 0 #dba400; } nav a:active { background: #d3e2fb; } nav a:focus-visible { outline-offset: -4px; }
 @media (max-width: 480px) { nav { gap: 0; } nav a { padding: 0 .42rem; font-size: .875rem; } }
 @media (prefers-reduced-motion: reduce) { nav, .menu nav { transition: none; } }
+#activities .play { background: var(--navy); color: #fff; } #activities .play:hover { background: #1746c4; }
 #about, #activities, .postcard { color: var(--navy); }
 section { position: relative; z-index: 2; min-height: 135svh; scroll-margin-top: -17.5svh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: 0 6vw; pointer-events: none; }
 section > * { pointer-events: auto; }
@@ -78,7 +79,7 @@ output { position: absolute; }
 <section id="projects"><div class="copy right"><p id="p-kind"></p><h2 id="p-name"></h2><p id="p-text"></p>
 <div class="cards"><button type="button" data-act="p0">Money Pocker</button><button type="button" data-act="p1">Thai Ticket Major</button><button type="button" data-act="p2">Ananta Airport</button><button type="button" data-act="p3">SAITOR</button><button type="button" data-act="p4">BookMatch</button></div><p id="p-no"></p></div></section>
 <section id="competition"><div class="copy"><h2>MUbrella</h2><p>A campus umbrella-sharing concept for Mahidol Hackathon 2026. I was the project manager and led the team to an Appreciation Award.</p><ul><li><b>Planned</b> the design thinking work and revenue plan</li><li><b>Wrote</b> the proposal and made every slide</li><li><b>Built</b> our team workspace in Notion</li><li><b>Pitched</b> on the final stage</li></ul><button type="button" class="play" data-act="competition">Close the umbrella</button></div></section>
-<section id="activities"><div class="copy right"><h2>Six games, 50+ crew.</h2><p>I was the only head of activities for our freshman welcome event.</p><ul><li><b>Designed</b> six game stations, from rules to scoring</li><li><b>Managed</b> the budget and bought all the equipment</li><li><b>Led</b> a crew of more than 50 people on the day</li></ul></div></section>
+<section id="activities"><div class="copy right"><h2>Six games, 50+ crew.</h2><p>I was the only head of activities for our freshman welcome event.</p><ul><li><b>Designed</b> six game stations, from rules to scoring</li><li><b>Managed</b> the budget and bought all the equipment</li><li><b>Led</b> a crew of more than 50 people on the day</li></ul><button type="button" class="play" data-act="activities">Call the crew</button></div></section>
 <section id="contact"><div class="postcard"><div><h2>Keep in touch</h2><p>Have a project that needs a frame? Send me a note.</p></div><div><div class="stamp" aria-hidden="true"></div><dl><dt>To</dt><dd>Frame</dd><dt>Email</dt><dd>[waiting for Frame to confirm]</dd></dl></div></div></section>
 </main>
 <div class="corner"><output></output><button type="button" id="skip" data-act="skip">Skip intro</button><button type="button" id="pause">pause</button></div>

@@ -3,7 +3,7 @@ import { THREE, H, $, scene, camera, run, clamp, lerp } from './kit.js';
 import { script, sparkle, puff, soft, chrome, BLUE, YELLOW, NAVY, WHITE } from './cast.js';
 import { badges } from './icons.js';
 import { star, outline, rest, live, pose } from './star.js';
-import { stops, DOCK, STAGE } from '../js/stops.js';
+import { stops, low, DOCK, STAGE } from '../js/stops.js';
 import { showProject } from '../js/picker.js';
 import { openStamp } from '../js/postcard.js';
 import { ease } from './sets/parts.js';
@@ -73,12 +73,14 @@ const SETS = [null, about, projects, competition, activities], PARTS = SETS.flat
 for (const o of SETS) if (o) scene.add(o.root);
 const setHit = (i, set) => PARTS[i - BASE]?.set === set ? PARTS[i - BASE].hit : -1;      // kit's target number -> piece number in this set
 const START = { wide: { x: 0, y: -.012, s: .82, ry: 0 }, tall: { x: 0, y: .035, s: 1, ry: 0 } };      // the star on the home page
+const compact = narrow => narrow || low.matches;      // both use the smaller version of a set
 // Measure the free space beside the copy, above the card or across the page, then return its centre and the scale that fits the set in it
 const NAV = 76;
 function place(i, narrow) {
-  const W = canvas.clientWidth, HGT = canvas.clientHeight, u = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / HGT, copy = sections[i].querySelector('.copy'), { box, area } = SETS[i].look(narrow), left = copy.offsetLeft, right = left + copy.offsetWidth;
-  const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(STAGE * HGT, HGT - DOCK - copy.offsetHeight) - 8] : area === 'full' ? [W * .01, W * .99, NAV, HGT - 14] : left > W - right ? [W * .02, left - W * .02, NAV, HGT * .97] : [right + W * .02, W * .98, NAV, HGT - 88];
-  return { x: ((x0 + x1) / 2 - W / 2) * u, y: (HGT / 2 - (y0 + y1) / 2) * u, k: Math.min((x1 - x0) * u / box.w, (y1 - y0) * u / box.h) };
+  const W = canvas.clientWidth, HGT = canvas.clientHeight, u = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / HGT, copy = sections[i].querySelector('.copy'), { box, area } = SETS[i].look(compact(narrow)), left = copy.offsetLeft, right = left + copy.offsetWidth;
+  const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(STAGE * HGT, HGT - DOCK - copy.offsetHeight) - 8] : low.matches ? [left * .13, left * .94, 8, HGT - 70] : area === 'full' ? [W * .01, W * .99, NAV, HGT - 14] : left > W - right ? [W * .02, left - W * .02, NAV, HGT * .97] : [right + W * .02, W * .98, NAV, HGT - 88];
+  const k = Math.min((x1 - x0) * u / box.w, (y1 - y0) * u / box.h), mid = (x0 + x1) / 2;
+  return { x: (mid - W / 2) * u, y: (HGT / 2 - (y0 + y1) / 2) * u, k, reach: (right - mid) * u / k, side: W / 2 * u / k };      // reach: right edge of the copy, side: edge of the screen, both in the set's own units
 }
 const GROUND = [BLUE, '#cfe4ff', BLUE, '#1239b0', YELLOW, BLUE].map(c => new THREE.Color(c)), PAINT = GROUNDS.map(c => new THREE.Color(c)), tone = new THREE.Color(), canvas = $('canvas');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, skip = calm || location.hash.length > 1;
@@ -136,8 +138,8 @@ run({
     const vh = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360), vw = vh * W / HGT, c = s.c;
     const hp = Math.max(near(c, 0), ease(c - 4));      // home and contact share the sky and the floating toys
     // Where the star stands on each page: the page's set decides
-    const looks = SETS.map(o => o?.look(s.narrow)), spots = SETS.map((o, i) => o && place(i, s.narrow)), poses = SETS.map((o, i) => { if (!o) return START[s.narrow ? 'tall' : 'wide']; const { hero } = looks[i], at = spots[i], ride = o.ride?.(s.sets[i]) ?? { x: 0, y: 0 }; return { x: (at.x + (hero.x + ride.x) * at.k) / vw, y: (at.y + (hero.y + ride.y) * at.k) / vh, s: hero.s * at.k, ry: hero.ry }; });
-    SETS.forEach((o, i) => { if (!o) return; const show = clamp(2 * near(c, i) - 1, 0, 1), at = spots[i], word = o.say?.(s.sets[i]), play = sections[i].querySelector('.play'); if (word && play.textContent !== word) play.textContent = word; o.root.visible = show > .01; if (!o.root.visible) return; o.root.position.set(at.x, at.y, 0); o.root.scale.setScalar(at.k); o.draw(s.sets[i], { show, t: s.t, idle: s.idle, narrow: s.narrow, w: s.w }); });
+    const looks = SETS.map(o => o?.look(compact(s.narrow))), spots = SETS.map((o, i) => o && place(i, s.narrow)), poses = SETS.map((o, i) => { if (!o) return START[s.narrow ? 'tall' : 'wide']; const { hero } = looks[i], at = spots[i], ride = o.ride?.(s.sets[i]) ?? { x: 0, y: 0 }; return { x: (at.x + (hero.x + ride.x) * at.k) / vw, y: (at.y + (hero.y + ride.y) * at.k) / vh, s: hero.s * at.k, ry: hero.ry }; });
+    SETS.forEach((o, i) => { if (!o) return; const show = clamp(2 * near(c, i) - 1, 0, 1), at = spots[i], word = o.say?.(s.sets[i]), play = sections[i].querySelector('.play'); if (word && play.textContent !== word) play.textContent = word; o.root.visible = show > .01; if (!o.root.visible) return; o.root.position.set(at.x, at.y, 0); o.root.scale.setScalar(at.k); o.draw(s.sets[i], { show, t: s.t, idle: s.idle, narrow: compact(s.narrow), w: s.w, reach: at.reach, side: at.side }); });
     const i = Math.min(3, Math.floor(c)), f = clamp(c - i, 0, 1), P = Object.fromEntries(['x', 'y', 's', 'ry'].map(k => [k, lerp(poses[i][k], poses[i + 1][k], f)]));
     const post = ease(c - 4), r = stamp.getBoundingClientRect(), fit = r.height / HGT * vh / 4.4;     // on the last page the star shrinks into the stamp
     const home = near(c, 0), a = s.intro * INTRO, opening = a < HOMEY, land = ease((a - PART) / (INTRO - PART)), pop = back((a - .5) / .55), yay = ease((a - 3.05) / .25) * (1 - ease((a - 3.6) / .35)), hop = .55 * Math.sin(Math.PI * clamp((a - 3.1) / .55, 0, 1));
@@ -191,7 +193,8 @@ run({
     document.body.classList.toggle('opening', opening);
     links.forEach(l => l.hash === `#${IDS[page]}` ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
     // Narrow screens: the strip under the card takes the ground colour, and holds this page's play button
-    corner.classList.toggle('solid', c > .5 && c < 4.5); const play = sections[page].querySelector('.play'); now.hidden = !play; now.classList.toggle('dark', page === 4); if (play && now.textContent !== play.textContent) now.textContent = play.textContent;
+    const long = stops(sections)[5];      // a postcard taller than the screen also gets the strip, so the button never sits on it
+    corner.classList.toggle('solid', c > .5 && (c < 4.5 || long.to > long.from + 1)); const play = sections[page].querySelector('.play'); now.hidden = !play; now.classList.toggle('dark', page === 4); if (play && now.textContent !== play.textContent) now.textContent = play.textContent;
     if (chosen !== s.sel) showProject(chosen = s.sel);
   },
   act: a => a === 'skip' ? 'skip' : a === 'now' ? { set: Math.round(chapter()), hit: -1 } : /^p\d$/.test(a) ? Number(a.slice(1)) : { set: IDS.indexOf(a), hit: -1 },

@@ -4,10 +4,10 @@ import { THREE, clamp, lerp } from '../kit.js';
 import { add, blob, tube, soft, BLUE, YELLOW, NAVY, WHITE } from '../cast.js';
 import { ease, spring, slab, pop } from './parts.js';
 const UNIT = 2.15, PANELS = 8, TAU = Math.PI * 2;
-// r: canopy radius, rise: canopy height, flat: how much its depth is squashed, pole: length, base: foot of the pole, lean: resting tilt, sky: where rain starts
-const WIDE = { r: 4.95, rise: 1.15, flat: .4, pole: 5.3, base: { x: -.55, z: -.75 }, lean: 0, floor: -2.75, slab: [2.75, 1.5, -2.35], rain: [-5.6, 5.6], shelter: { x: -.2, y: 1.15, to: 4.75 }, sky: 4.2,
+// r: canopy radius, rise: canopy height, flat: how much its depth is squashed, pole: length, base: foot of the pole, lean: resting tilt, rain: how far it falls to each side, sky: where it starts
+const WIDE = { r: 4.95, rise: 1.15, flat: .4, pole: 5.6, base: { x: -.55, z: -.75 }, lean: 0, floor: -2.75, slab: [2.75, 1.5, -2.35], rain: 5.6, shelter: { x: -.2, y: 1.45 }, sky: 4.2,
   area: 'full', box: { w: 10.6, h: 6 }, hero: { x: -2.05, y: -2.75 + 1.46, s: .95, ry: .16 }, badge: { x: -3.75, y: -1.95, z: 1, s: 1.05 } };
-const TALL = { r: 2.15, rise: 1, flat: 1, pole: 4.85, base: { x: 1.3, z: -.75 }, lean: .2, floor: -2.52, slab: [2.6, 1.5, 0], rain: [-2.7, 2.7], shelter: null, sky: 7,
+const TALL = { r: 2.15, rise: 1, flat: 1, pole: 4.85, base: { x: 1.3, z: -.75 }, lean: .2, floor: -2.52, slab: [2.6, 1.5, 0], rain: 2.7, shelter: null, sky: 7,
   area: 'beside', box: { w: 5.2, h: 5.75 }, hero: { x: -.55, y: -2.52 + 1.42, s: .92, ry: -.18 }, badge: { x: -1.75, y: -1.7, z: 1, s: 1.05 } };
 
 const root = new THREE.Group(), tilt = new THREE.Group(), dome = new THREE.Group(); root.add(tilt); tilt.add(dome);
@@ -31,14 +31,14 @@ export const competition = {
   make: () => ({ open: 1, k: 1, vk: 0, lean: 0, vlean: 0 }),
   step(q, { held, dx, hits }) { for (const _ of hits) q.open = 1 - q.open; spring(q, 'k', q.open, 120, 11); spring(q, 'lean', held === 0 ? clamp(dx / 5, -.2, .2) : 0, 60, 6); },
   say: q => q.open ? 'Close the umbrella' : 'Open the umbrella',
-  draw(q, { show, t, narrow }) {
-    const o = narrow ? TALL : WIDE, grow = pop(show), k = clamp(q.k, 0, 1.12) * ease((show - .3) / .7), wide = lerp(.17, 1, k), size = o.r / UNIT, a = o.lean - q.lean * (narrow ? 1 : .35), fold = narrow ? 2.1 : 2.7;
+  draw(q, { show, t, narrow, reach, side }) {
+    const o = narrow ? TALL : WIDE, grow = pop(show), k = clamp(q.k, 0, 1.12) * ease((show - .3) / .7), wide = lerp(.17, 1, k), r = narrow ? o.r : Math.max(o.r, (reach - o.base.x) / .96), size = r / UNIT, rainy = narrow ? o.rain : Math.max(o.rain, side + .3), a = o.lean - q.lean * (narrow ? 1 : .35), fold = narrow ? 2.1 : 2.7;
     ground.position.set(o.slab[2] + (narrow ? 0 : .55), o.floor, 0); ground.rotation.x = .1; ground.scale.set(o.slab[0] * grow, 1, o.slab[1] * grow); foot.position.set(o.base.x, o.floor + .12, o.base.z); foot.scale.setScalar(grow);
     tilt.position.set(o.base.x, o.floor, o.base.z); tilt.rotation.z = a; pole.scale.set(1, o.pole * Math.min(1.03, grow), 1); tip.position.y = dome.position.y = o.pole * Math.min(1.03, grow); dome.scale.set(size * wide, lerp(fold, o.rise, k), size * lerp(.17, o.flat, k));
     const top = { x: o.base.x - o.pole * Math.sin(a), y: o.floor + o.pole * Math.cos(a) };
     rain.forEach((d, i) => {
-      const x = lerp(...o.rain, d.u), by = Math.abs(x - o.hero.x), z = by < 1.3 ? (i % 2 ? -1.1 : 0) : lerp(-1.3, .9, d.z);      // near the star, fall behind it or on it, never across its face
-      const gap = Math.hypot(x - top.x, (z - o.base.z) / o.flat) / (o.r * wide), dry = o.shelter && x > o.shelter.x && x < o.shelter.to && gap >= 1;      // no rain across the copy, even with the umbrella folded
+      const x = lerp(-rainy, rainy, d.u), by = Math.abs(x - o.hero.x), z = by < 1.3 ? (i % 2 ? -1.1 : 0) : lerp(-1.3, .9, d.z);      // near the star, fall behind it or on it, never across its face
+      const gap = Math.hypot(x - top.x, (z - o.base.z) / o.flat) / (r * wide), dry = o.shelter && x > o.shelter.x && x < reach + .2 && gap >= 1;      // no rain across the copy, even with the umbrella folded
       const stop = gap < 1 ? top.y - o.rise * gap * gap + (x - top.x) * Math.sin(a) : dry ? o.shelter.y : by < .5 && z === 0 ? o.hero.y + 1.75 : by < 1.25 && z === 0 ? o.hero.y + .5 : o.floor + .05 - z * .1;
       const y = o.sky - (t / 10 * d.laps + d.off) % 1 * (o.sky - o.floor + 1), past = (stop - y) / .8, land = !dry && (stop > o.floor + .3 || Math.abs(x - ground.position.x) < o.slab[0] * .9);
       put.position.set(x, y, z); put.scale.setScalar(past < 0 ? show : 0); put.updateMatrix(); drops.setMatrixAt(i, put.matrix);

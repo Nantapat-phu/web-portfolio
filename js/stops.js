@@ -1,18 +1,24 @@
+// Three layouts, kept in step with the media queries in css/site.css:
+// wide (scene beside the copy), narrow (scene above a white card) and low (a phone on its side: scene left, white card right).
+export const narrow = matchMedia('(max-aspect-ratio: 11/10), (max-width: 767px) and (min-height: 601px)');
+export const low = matchMedia('(min-aspect-ratio: 11/10) and (max-height: 600px)');
+
 // Resting points: where the page should stop so that a section's card and scene are both in view.
-// Wide screens rest with the section centred. Narrow screens rest with the scene on top and the card below it;
+// Wide screens rest with the section centred, low screens with the top of the card under the menu. Narrow screens rest with the scene on top and the card below it;
 // a card that is too tall starts under the scene and can be scrolled to its end before the scene moves on.
 export const STAGE = .44;      // share of a narrow screen kept for the scene
 export const DOCK = 84;        // matches --dock in css/site.css
 
-const cardOf = s => s.querySelector('.copy, .postcard'), narrow = matchMedia('(max-width: 767px), (max-aspect-ratio: 11/10)');
+const cardOf = s => s.querySelector('.copy, .postcard');
 let cache = null;
 export function stops(sections) {
   if (cache) return cache;
   const H = innerHeight;
   return cache = sections.map((s, i) => {
     const middle = s.offsetTop + s.offsetHeight / 2 - H / 2;
-    if (!i || !narrow.matches) return { from: middle, to: middle };
+    if (!i || !(narrow.matches || low.matches)) return { from: middle, to: middle };
     const card = cardOf(s), top = s.offsetTop + (card.offsetParent === s ? card.offsetTop : card.offsetParent.offsetTop + card.offsetTop), end = top + card.offsetHeight;
+    if (!narrow.matches) { const at = top - Math.max(76, (H - card.offsetHeight) / 2); return { from: at, to: Math.max(at, end - H + 16) }; }
     if (s.id === 'contact') { const free = H - DOCK - card.offsetHeight, at = top - Math.max(8, free / 2); return { from: at, to: Math.max(at, end - (H - DOCK)) }; }
     const to = end - (H - DOCK); return { from: Math.min(to, top - STAGE * H), to };
   });

@@ -2,6 +2,7 @@
 //   ?at=2.5 freezes the picture at 2.5 seconds
 //   ?check  the tab title becomes PASS when the same input gives the same state and picture, and the scene's own tests hold
 import * as THREE from 'three';
+import { narrow as narrowQuery } from '../js/stops.js';
 export { THREE };
 export const H = 1 / 120, $ = s => document.querySelector(s);
 export const { clamp, lerp } = THREE.MathUtils;
@@ -19,7 +20,6 @@ key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.normalBias
 Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, far: 30 });
 scene.add(key);
 
-const narrowQuery = matchMedia('(max-width: 767px), (max-aspect-ratio: 11/10)');
 // box: size of the scene in units, use: share of the screen it may fill, x y: shift right and up as a share of the screen
 export function run({ box, make, step, draw, targets, say, act, tap, test }) {
   let state, W, HGT, narrow;

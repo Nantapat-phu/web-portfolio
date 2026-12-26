@@ -3,6 +3,9 @@ import { THREE, H, $, scene, camera, run, clamp, lerp } from './kit.js';
 import { script, sparkle, puff, soft, chrome, BLUE, YELLOW, NAVY, WHITE } from './cast.js';
 import { badges } from './icons.js';
 import { star, outline, rest, live, pose } from './star.js';
+import { anchors } from './anchor.js';
+import { ease } from './sets/parts.js';
+import { about } from './sets/about.js';
 const IDS = ['home', 'about', 'projects', 'competition', 'activities', 'contact'], sections = IDS.map(id => document.getElementById(id));
 const PROJECTS = [['coin', 'Money Pocker', 'Personal project', 'A web app for logging income and spending. I took it from project charter to release 1.0.0.'],
   ['ticket', 'Thai Ticket Major', 'Course project, team of 5', 'Database design for a ticket booking service, from business rules and ER diagram to normalization and data dictionary.'],
@@ -10,7 +13,7 @@ const PROJECTS = [['coin', 'Money Pocker', 'Personal project', 'A web app for lo
   ['tee', 'SAITOR', 'Course project, team of 5', 'A second-hand fashion web app with a product catalog and admin tools, built with Node.js, Express and MySQL.'],
   ['football', 'BookMatch', 'Course project, team of 6', 'Business plan and web prototype for booking sports courts and finding people to play with.']];
 const NAMES = Object.keys(badges), HOME = { cap: 1, umbrella: 3, die: 4, mail: 5 }, DOORS = ['cap', 'coin', 'umbrella', 'die', 'mail'], LABEL = { cap: 'About', coin: 'Projects', umbrella: 'Competition', die: 'Activities', mail: 'Contact' };   // ไอคอนนี้เป็นของช่วงไหน ที่เหลือเป็นของ projects
-const ease = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }, near = (c, i) => ease(1 - Math.abs(c - i));
+const near = (c, i) => ease(1 - Math.abs(c - i));
 const back = k => { k = clamp(k, 0, 1) - 1; return 1 + 2.2 * k ** 3 + 1.2 * k ** 2; };
 
 const hero = star(), BIG = 1.4; scene.add(hero.root, hero.pops, ...NAMES.map(n => badges[n]));
@@ -64,9 +67,20 @@ const TOYS = [['ball', YELLOW, -.47, -.4, -.5, -.44, 2.4, .85], ['ring', BLUE, .
 const toyAt = (o, narrow) => { const h = 2 * (camera.position.z - o.z) * Math.tan(camera.fov * Math.PI / 360); return [(narrow ? o.nx : o.x) * h * camera.aspect, (narrow ? o.ny : o.y) * h]; };
 const tag = $('#tag'), intro = $('#home .copy'), spot = new THREE.Vector3();
 
+// ฉากของแต่ละหน้า (ดูหน้าตาร่วมใน sets/parts.js) ลำดับตรงกับ IDS
+const SETS = [null, about, null, null, null], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
+for (const o of SETS) if (o) scene.add(o.root);
+const setHit = (i, set) => PARTS[i - BASE]?.set === set ? PARTS[i - BASE].hit : -1;      // เลขเป้าของ kit -> ชิ้นที่เท่าไรของฉากนี้
 const WIDE = [{ x: 0, y: -.012, s: .82, ry: 0 }, { x: -.25, y: .02, s: 1.3, ry: .25 }, { x: -.28, y: .02, s: 1.2, ry: .25 }, { x: .25, y: .02, s: 1.3, ry: -.25 }, { x: -.25, y: -.06, s: 1.15, ry: .25 }];
 const TALL = [{ x: 0, y: .035, s: 1, ry: 0 }, { x: 0, y: .2, s: 1.05, ry: .15 }, { x: 0, y: .22, s: 1, ry: .15 }, { x: 0, y: .22, s: 1, ry: -.15 }, { x: 0, y: .2, s: 1.05, ry: .15 }];
-const GROUND = [BLUE, '#1239b0', BLUE, '#1239b0', YELLOW, BLUE].map(c => new THREE.Color(c)), tone = new THREE.Color(), canvas = $('canvas');
+// วัดที่ว่างข้างข้อความ (จอกว้าง) หรือเหนือการ์ด (จอแคบ) แล้วคืนจุดกลางกับอัตราย่อของฉาก
+const NAV = 76, FOOT = 84;      // เว้นให้แถบเมนูด้านบน และระยะใต้การ์ดบนจอแคบ ตรงกับ 5.25rem ใน d.html
+function place(i, narrow) {
+  const W = canvas.clientWidth, HGT = canvas.clientHeight, u = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / HGT, copy = sections[i].querySelector('.copy'), box = SETS[i].box, left = copy.offsetLeft, right = left + copy.offsetWidth;
+  const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(NAV + 160, HGT - FOOT - copy.offsetHeight - 10)] : left > W - right ? [W * .02, left - W * .02, NAV, HGT * .97] : [right + W * .02, W * .98, NAV, HGT * .97];
+  return { x: ((x0 + x1) / 2 - W / 2) * u, y: (HGT / 2 - (y0 + y1) / 2) * u, k: Math.min((x1 - x0) * u / box.w, (y1 - y0) * u / box.h) };
+}
+const GROUND = [BLUE, '#cfe4ff', BLUE, '#1239b0', YELLOW, BLUE].map(c => new THREE.Color(c)), tone = new THREE.Color(), canvas = $('canvas');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, skip = calm || location.hash.length > 1;
 
 // ตำแหน่งเลื่อนเป็นเลขช่วง 0..5 แต่ละช่วงมีจังหวะนิ่งให้อ่าน
@@ -91,13 +105,14 @@ function showProject(i) {
   $('#p-kind').textContent = kind; $('#p-name').textContent = name; $('#p-text').textContent = text; $('#p-no').textContent = `0${i + 1} / 0${PROJECTS.length}`;
   cards.forEach((c, j) => c.setAttribute('aria-pressed', j === i));
 }
+showProject(0); anchors(sections);
 const at = new THREE.Vector3(), side = new THREE.Vector3();
 run({
   box: { wide: { w: 10.6, h: 7, use: [1, 1], x: 0, y: 0 }, tall: { w: 5.6, h: 9, use: [1, 1], x: 0, y: 0 } },
-  targets: [hero.root, ...NAMES.map(n => badges[n]), ...TOYS.map(o => o.m)],
-  make: narrow => ({ narrow, t: 0, sky: 0, hand: [0, 0, 0], idle: 1, intro: skip ? 1 : 0, c: chapter(), ring: 0, spin: 0, drag: 0, over: -1, lift: DOORS.map(() => 0), toys: TOYS.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0 })), sel: 0, w: PROJECTS.map((_, i) => +!i), ...rest() }),
+  targets: [hero.root, ...NAMES.map(n => badges[n]), ...TOYS.map(o => o.m), ...PARTS.map(p => p.m)],
+  make: narrow => ({ narrow, t: 0, sky: 0, hand: [0, 0, 0], idle: 1, intro: skip ? 1 : 0, c: chapter(), ring: 0, spin: 0, drag: 0, over: -1, lift: DOORS.map(() => 0), toys: TOYS.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0 })), sel: 0, sets: SETS.map(o => o ? o.make() : 0), w: PROJECTS.map((_, i) => +!i), ...rest() }),
   step(s, input) {
-    for (const e of input.events) { if (e === 'skip') s.intro = Math.max(s.intro, PART / INTRO); else if (e === 'poke') s.toys.forEach((q, j) => { const [hx, hy] = toyAt(TOYS[j], s.narrow), d = Math.hypot(hx, hy) || 1; q.vx += hx / d * 5; q.vy += hy / d * 5; q.va += 6; }); else if (e >= 100) s.toys[e - 100].va += 14; else s.sel = e; }
+    for (const e of input.events) { if (e === 'skip') s.intro = Math.max(s.intro, PART / INTRO); else if (e === 'poke') s.toys.forEach((q, j) => { const [hx, hy] = toyAt(TOYS[j], s.narrow), d = Math.hypot(hx, hy) || 1; q.vx += hx / d * 5; q.vy += hy / d * 5; q.va += 6; }); else if (e.set) continue; else if (e >= 100) s.toys[e - 100].va += 14; else s.sel = e; }
     s.intro = Math.min(1, s.intro + H / INTRO); if (!input.paused) s.sky += H; { const e = 1 - Math.exp(-H / .22), on = input.near && !input.paused; if (s.hand[2] < .02) { s.hand[0] = input.x; s.hand[1] = input.y; } s.hand[0] += (input.x - s.hand[0]) * e; s.hand[1] += (input.y - s.hand[1]) * e; s.hand[2] += (on - s.hand[2]) * (1 - Math.exp(-H / .5)); }
     s.c += ((input.c ?? chapter()) - s.c) * (calm ? 1 : 1 - Math.exp(-H / .13));
     s.w = s.w.map((w, i) => w + ((i === s.sel) - w) * (1 - Math.exp(-H / .12)));
@@ -116,10 +131,14 @@ run({
       }
       q.x += q.vx * H; q.y += q.vy * H; q.va += (q.vx * .8 - q.a * 9 - q.va * 1.8) * H; q.a += q.va * H;
     });
+    SETS.forEach((o, i) => { if (!o) return; const held = setHit(input.held, i), k = held < 0 ? 1 : place(i, s.narrow).k, pick = o.step(s.sets[i], { held, dx: input.dx / k, dy: input.dy / k, hits: input.events.filter(e => e.set === i).map(e => e.hit), paused: input.paused, sel: s.sel }); if (pick !== undefined) s.sel = pick; });
     live(s, input, input.events.find(e => e === 'poke'), [2.5, 2], -.5);
   },
   draw(s, { W, HGT }) {
-    const vh = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360), vw = vh * W / HGT, c = s.c, poses = s.narrow ? TALL : WIDE;
+    const vh = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360), vw = vh * W / HGT, c = s.c;
+    // จุดที่ดาวยืนในแต่ละหน้า: ถ้ามีฉาก ให้ฉากบอก
+    const spots = SETS.map((o, i) => o && place(i, s.narrow)), poses = (s.narrow ? TALL : WIDE).map((p, i) => { const o = SETS[i], at = spots[i]; if (!o) return p; const ride = o.ride?.(s.sets[i]) ?? { x: 0, y: 0 }; return { x: (at.x + (o.hero.x + ride.x) * at.k) / vw, y: (at.y + (o.hero.y + ride.y) * at.k) / vh, s: o.hero.s * at.k, ry: o.hero.ry }; });
+    SETS.forEach((o, i) => { if (!o) return; const show = ease(2 * near(c, i) - 1), at = spots[i]; o.root.visible = show > .01; if (!o.root.visible) return; o.root.position.set(at.x, at.y - (1 - show) * 1.2, 0); o.root.scale.setScalar(at.k * show); o.draw(s.sets[i], { show, t: s.t, idle: s.idle }); });
     const i = Math.min(3, Math.floor(c)), f = clamp(c - i, 0, 1), P = Object.fromEntries(['x', 'y', 's', 'ry'].map(k => [k, lerp(poses[i][k], poses[i + 1][k], f)]));
     const post = ease(c - 4), r = stamp.getBoundingClientRect(), fit = r.height / HGT * vh / 4.4;     // ช่วงสุดท้ายย่อตัวเป็นแสตมป์
     const home = near(c, 0), a = s.intro * INTRO, opening = a < HOMEY, land = ease((a - PART) / (INTRO - PART)), pop = back((a - .5) / .55), yay = ease((a - 3.05) / .25) * (1 - ease((a - 3.6) / .35)), hop = .55 * Math.sin(Math.PI * clamp((a - 3.1) / .55, 0, 1));
@@ -129,7 +148,7 @@ run({
     hero.root.position.set(x + s.x + p.x * K, y + jump + hop + walk * .2 + s.y + p.y * K, 0); hero.root.scale.set(K * k, K * p.squash, K * k); hero.pops.position.set(x + s.x, y + s.y, 0); hero.pops.scale.setScalar(K);
     hero.root.rotation.set(-s.lookY * .1 * (1 - post), lerp(P.ry, 0, post) * land + s.lookX * .25 * (1 - post) + p.turn, p.tilt);
     gate.visible = a < .95; gate.scale.setScalar(.02 * Math.exp(7 * ease(a / .95)));
-    const mat0 = home * land; shade.visible = post < .9; const lift = clamp((jump + hop + s.y + p.y * K) / 2, 0, 1); shade.position.set(x + s.x + p.x * K, y - 1.68 * size, -.8); shade.scale.set(1.3 * size * (1 - lift * .5), .12 * size, 1); shade.material.opacity = .24 * (1 - post) * (1 - clamp(mat0, 0, 1)) * (1 - lift * .6);
+    const mat0 = home * land; shade.visible = post < .9; const lift = clamp((jump + hop + s.y + p.y * K) / 2, 0, 1); shade.position.set(x + s.x + p.x * K, y - 1.68 * size, -.8); shade.scale.set(1.3 * size * (1 - lift * .5), .12 * size, 1); shade.material.opacity = .24 * (1 - post) * (1 - clamp(mat0, 0, 1)) * (1 - lift * .6) * (1 - Math.max(...SETS.map((o, i) => o ? near(c, i) : 0)));
     // คำทักเริ่มสองข้างของดาว แล้วเลื่อนขึ้นไปเป็นหัวเรื่องของหน้าแรก เลื่อนหน้าแล้วลอยออกด้านบน
     const Ks = s.narrow ? Math.min(vw / 8.2, vh * .058) : (vw / 2 - 2.35) / 8.1, Kh = s.narrow ? Math.min(vw * .82 / 12.9, vh * .055) : Math.min(.43, vw * .05), K2 = lerp(Ks, Kh, land), ink = [ease((a - 1) / 1.1), ease((a - 2) / 1.05)], gone = 1 - home;
     words.forEach(({ root, write }, i) => {
@@ -156,14 +175,16 @@ run({
       const p = PROJECTS.findIndex(q => q[0] === n), k = n === 'mail' ? 0 : (p < 0 ? near(c, HOME[n]) : near(c, 2) * s.w[p]) * land, o = badges[n], u = s.ring + j / NAMES.length * Math.PI * 2, d = DOORS.indexOf(n), ring = d < 0 ? 0 : home * back((a - PART - .35 - d * .08) / .6), show = Math.max(k, ring);
       o.visible = show > .01; if (!o.visible) return;
       o.position.copy(at.set(x + R[0] * Math.cos(u), y + R[1] * Math.sin(u) + Math.sin(s.t * Math.PI * .4 + j) * .07 * s.idle, .3).lerp(side, k));
+      const set = p < 0 ? HOME[n] : 2, shelf = SETS[set]?.spot?.(p, ease(s.w[p])) ?? SETS[set]?.badge, big = shelf ? shelf.s * spots[set].k : s.narrow ? 1.1 : 1.45;
+      if (shelf && k > 0) { const b = spots[set]; o.position.copy(at.set(x + R[0] * Math.cos(u), y + R[1] * Math.sin(u), .3)).lerp(spot.set(b.x + shelf.x * b.k + s.x, b.y + shelf.y * b.k + s.y, shelf.z * b.k), p < 0 ? k : 1); }
       if (ring > 0) {      // วงสามมิติของหน้าแรก: ครึ่งหนึ่งอ้อมหลังดาว อีกครึ่งผ่านด้านหน้า
         const v = s.ring + d / DOORS.length * Math.PI * 2, up = s.lift[d], front = -Math.sin(v);
         spot.set(RX * Math.cos(v) + s.lookX * .15, y + (s.narrow ? .1 : .05) - .8 * front + .28 * Math.cos(v) + .22 * up + .06 * Math.sin(s.t * Math.PI * .4 + d) * s.idle, RZ * front); o.position.lerpVectors(spot, o.position, k);
-        o.rotation.set(0, .35 * Math.cos(v) + up * .5 * Math.sin(s.t * Math.PI * 2), 0); o.scale.setScalar(Math.max(.001, lerp(ring * (s.narrow ? .72 : .86) * (1 + .18 * up), 1.45, k)));
+        o.rotation.set(0, .35 * Math.cos(v) + up * .5 * Math.sin(s.t * Math.PI * 2), 0); o.scale.setScalar(Math.max(.001, lerp(ring * (s.narrow ? .72 : .86) * (1 + .18 * up), big, k)));
         const rank = front + 5 * up; if (rank > best) { best = rank; close = n; }
         return;
       }
-      o.rotation.set(0, lerp(.12 * Math.sin(u * 2), turn, k), 0); o.scale.setScalar(show * lerp(s.narrow ? .78 : .84, s.narrow ? 1.1 : 1.45, k));
+      o.rotation.set(0, lerp(.12 * Math.sin(u * 2), turn, k), 0); o.scale.setScalar(show * lerp(s.narrow ? .78 : .84, big, k));
     });
     const read = 1 - clamp((scrollY / HGT - .08) / .2, 0, 1); intro.style.opacity = read; intro.style.visibility = read ? '' : 'hidden';      // เลื่อนแล้วข้อความจางก่อนฉากขยับ
     tag.hidden = !close || home < .9 || a < INTRO; if (!tag.hidden) { spot.copy(badges[close].position); spot.y -= .42 * badges[close].scale.y; spot.project(camera); tag.textContent = LABEL[close]; tag.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${((1 - spot.y) / 2 * HGT).toFixed(1)}px) translate(-50%, 0)`; }
@@ -173,8 +194,8 @@ run({
     canvas.style.pointerEvents = post > .5 ? 'none' : '';          // โปสการ์ดอยู่ใต้ฉาก ต้องกดลิงก์และเลือกข้อความได้
     showProject(s.sel);
   },
-  act: a => a === 'skip' ? 'skip' : Number(a.slice(1)),
-  tap: t => { if (t < 0) return; if (!t) return 'poke'; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1], p = PROJECTS.findIndex(q => q[0] === n); if (p >= 0) cards[p].click(); jumping = true; sections[p >= 0 ? 2 : HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
+  act: a => a === 'skip' ? 'skip' : /^p\d$/.test(a) ? Number(a.slice(1)) : { set: IDS.indexOf(a), hit: -1 },
+  tap: t => { if (t < 0) return; if (!t) return 'poke'; if (t >= BASE) return PARTS[t - BASE]; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1], p = PROJECTS.findIndex(q => q[0] === n); if (p >= 0) cards[p].click(); jumping = true; sections[p >= 0 ? 2 : HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
   say: () => '',
   test: {
     input: n => ({ c: Math.min(5, n / 290), events: n === 700 ? [3] : n === 60 ? ['poke'] : [], held: n > 450 && n < 520 ? 0 : -1, dx: 1, dy: 1 }),

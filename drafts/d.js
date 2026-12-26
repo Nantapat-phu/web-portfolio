@@ -8,6 +8,7 @@ import { ease } from './sets/parts.js';
 import { about } from './sets/about.js';
 import { projects } from './sets/projects.js';
 import { competition } from './sets/competition.js';
+import { activities } from './sets/activities.js';
 const IDS = ['home', 'about', 'projects', 'competition', 'activities', 'contact'], sections = IDS.map(id => document.getElementById(id));
 const PROJECTS = [['coin', 'Money Pocker', 'Personal project', 'A web app for logging income and spending. I took it from project charter to release 1.0.0.'],
   ['ticket', 'Thai Ticket Major', 'Course project, team of 5', 'Database design for a ticket booking service, from business rules and ER diagram to normalization and data dictionary.'],
@@ -70,7 +71,7 @@ const toyAt = (o, narrow) => { const h = 2 * (camera.position.z - o.z) * Math.ta
 const tag = $('#tag'), intro = $('#home .copy'), spot = new THREE.Vector3();
 
 // ฉากของแต่ละหน้า (ดูหน้าตาร่วมใน sets/parts.js) ลำดับตรงกับ IDS
-const SETS = [null, about, projects, competition, null], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
+const SETS = [null, about, projects, competition, activities], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
 for (const o of SETS) if (o) scene.add(o.root);
 const setHit = (i, set) => PARTS[i - BASE]?.set === set ? PARTS[i - BASE].hit : -1;      // เลขเป้าของ kit -> ชิ้นที่เท่าไรของฉากนี้
 const WIDE = [{ x: 0, y: -.012, s: .82, ry: 0 }, { x: -.25, y: .02, s: 1.3, ry: .25 }, { x: -.28, y: .02, s: 1.2, ry: .25 }, { x: .25, y: .02, s: 1.3, ry: -.25 }, { x: -.25, y: -.06, s: 1.15, ry: .25 }];
@@ -198,7 +199,7 @@ run({
     showProject(s.sel);
   },
   act: a => a === 'skip' ? 'skip' : /^p\d$/.test(a) ? Number(a.slice(1)) : { set: IDS.indexOf(a), hit: -1 },
-  tap: t => { if (t < 0) return; if (!t) return 'poke'; if (t >= BASE) return PARTS[t - BASE]; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1], p = PROJECTS.findIndex(q => q[0] === n); if (p >= 0) cards[p].click(); jumping = true; sections[p >= 0 ? 2 : HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
+  tap: t => { if (t < 0) return; if (!t) return 'poke'; if (t >= BASE) return PARTS[t - BASE]; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1], p = PROJECTS.findIndex(q => q[0] === n); if (n === 'die' && Math.round(chapter()) === 4) return { set: 4, hit: -1 }; if (p >= 0) cards[p].click(); jumping = true; sections[p >= 0 ? 2 : HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
   say: () => '',
   test: {
     input: n => ({ c: Math.min(5, n / 290), events: n === 700 ? [3] : n === 60 ? ['poke'] : [], held: n > 450 && n < 520 ? 0 : -1, dx: 1, dy: 1 }),

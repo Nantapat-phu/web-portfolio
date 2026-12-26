@@ -28,5 +28,5 @@ export function postcard() {
     catch { getSelection().selectAllChildren($('#mail')); said.textContent = 'Could not copy. The address is selected, so you can copy it yourself.'; }
   });
 }
-// Called by the scene only: without it the stamp stays a plain blue square
+// Called by the scene only: without it the stamp stays a flat picture of the star
 export function openStamp() { card.classList.add('cut'); new ResizeObserver(cut).observe(card); }

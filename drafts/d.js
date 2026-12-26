@@ -7,6 +7,7 @@ import { anchors } from './anchor.js';
 import { ease } from './sets/parts.js';
 import { about } from './sets/about.js';
 import { projects } from './sets/projects.js';
+import { competition } from './sets/competition.js';
 const IDS = ['home', 'about', 'projects', 'competition', 'activities', 'contact'], sections = IDS.map(id => document.getElementById(id));
 const PROJECTS = [['coin', 'Money Pocker', 'Personal project', 'A web app for logging income and spending. I took it from project charter to release 1.0.0.'],
   ['ticket', 'Thai Ticket Major', 'Course project, team of 5', 'Database design for a ticket booking service, from business rules and ER diagram to normalization and data dictionary.'],
@@ -69,7 +70,7 @@ const toyAt = (o, narrow) => { const h = 2 * (camera.position.z - o.z) * Math.ta
 const tag = $('#tag'), intro = $('#home .copy'), spot = new THREE.Vector3();
 
 // ฉากของแต่ละหน้า (ดูหน้าตาร่วมใน sets/parts.js) ลำดับตรงกับ IDS
-const SETS = [null, about, projects, null, null], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
+const SETS = [null, about, projects, competition, null], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
 for (const o of SETS) if (o) scene.add(o.root);
 const setHit = (i, set) => PARTS[i - BASE]?.set === set ? PARTS[i - BASE].hit : -1;      // เลขเป้าของ kit -> ชิ้นที่เท่าไรของฉากนี้
 const WIDE = [{ x: 0, y: -.012, s: .82, ry: 0 }, { x: -.25, y: .02, s: 1.3, ry: .25 }, { x: -.28, y: .02, s: 1.2, ry: .25 }, { x: .25, y: .02, s: 1.3, ry: -.25 }, { x: -.25, y: -.06, s: 1.15, ry: .25 }];
@@ -78,7 +79,7 @@ const TALL = [{ x: 0, y: .035, s: 1, ry: 0 }, { x: 0, y: .2, s: 1.05, ry: .15 },
 const NAV = 76, FOOT = 84;      // เว้นให้แถบเมนูด้านบน และระยะใต้การ์ดบนจอแคบ ตรงกับ 5.25rem ใน d.html
 function place(i, narrow) {
   const W = canvas.clientWidth, HGT = canvas.clientHeight, u = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / HGT, copy = sections[i].querySelector('.copy'), box = SETS[i].box, left = copy.offsetLeft, right = left + copy.offsetWidth;
-  const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(NAV + 160, HGT - FOOT - copy.offsetHeight - 10)] : left > W - right ? [W * .02, left - W * .02, NAV, HGT * .97] : [right + W * .02, W * .98, NAV, HGT * .97];
+  const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(NAV + 160, HGT - FOOT - copy.offsetHeight - 10)] : left > W - right ? [W * .02, left - W * .02, NAV, HGT * .97] : [right + W * .02, W * .98, NAV, HGT - 88];
   return { x: ((x0 + x1) / 2 - W / 2) * u, y: (HGT / 2 - (y0 + y1) / 2) * u, k: Math.min((x1 - x0) * u / box.w, (y1 - y0) * u / box.h) };
 }
 const GROUND = [BLUE, '#cfe4ff', BLUE, '#1239b0', YELLOW, BLUE].map(c => new THREE.Color(c)), tone = new THREE.Color(), canvas = $('canvas');
@@ -140,7 +141,7 @@ run({
     const vh = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360), vw = vh * W / HGT, c = s.c;
     // จุดที่ดาวยืนในแต่ละหน้า: ถ้ามีฉาก ให้ฉากบอก
     const spots = SETS.map((o, i) => o && place(i, s.narrow)), poses = (s.narrow ? TALL : WIDE).map((p, i) => { const o = SETS[i], at = spots[i]; if (!o) return p; const ride = o.ride?.(s.sets[i]) ?? { x: 0, y: 0 }; return { x: (at.x + (o.hero.x + ride.x) * at.k) / vw, y: (at.y + (o.hero.y + ride.y) * at.k) / vh, s: o.hero.s * at.k, ry: o.hero.ry }; });
-    SETS.forEach((o, i) => { if (!o) return; const show = ease(2 * near(c, i) - 1), at = spots[i]; o.root.visible = show > .01; if (!o.root.visible) return; o.root.position.set(at.x, at.y - (1 - show) * 1.2, 0); o.root.scale.setScalar(at.k * show); o.draw(s.sets[i], { show, t: s.t, idle: s.idle }); });
+    SETS.forEach((o, i) => { if (!o) return; const show = ease(2 * near(c, i) - 1), at = spots[i], word = o.say?.(s.sets[i]), play = sections[i].querySelector('.play'); if (word && play.textContent !== word) play.textContent = word; o.root.visible = show > .01; if (!o.root.visible) return; o.root.position.set(at.x, at.y - (1 - show) * 1.2, 0); o.root.scale.setScalar(at.k * show); o.draw(s.sets[i], { show, t: s.t, idle: s.idle }); });
     const i = Math.min(3, Math.floor(c)), f = clamp(c - i, 0, 1), P = Object.fromEntries(['x', 'y', 's', 'ry'].map(k => [k, lerp(poses[i][k], poses[i + 1][k], f)]));
     const post = ease(c - 4), r = stamp.getBoundingClientRect(), fit = r.height / HGT * vh / 4.4;     // ช่วงสุดท้ายย่อตัวเป็นแสตมป์
     const home = near(c, 0), a = s.intro * INTRO, opening = a < HOMEY, land = ease((a - PART) / (INTRO - PART)), pop = back((a - .5) / .55), yay = ease((a - 3.05) / .25) * (1 - ease((a - 3.6) / .35)), hop = .55 * Math.sin(Math.PI * clamp((a - 3.1) / .55, 0, 1));

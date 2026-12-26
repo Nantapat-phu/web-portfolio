@@ -1,37 +1,112 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[ชื่อของคุณ] | สมัครฝึกงาน Project Manager</title>
-<meta name="description" content="Portfolio สมัครฝึกงานตำแหน่ง Project Manager">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<title>Frame | Project Manager Intern</title>
+<meta name="description" content="Frame is an ICT student at Mahidol University looking for a Project Manager internship. Projects, a hackathon award and a 50-person event, told by a small white star.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Frame | Project Manager Intern">
+<meta property="og:description" content="ICT student at Mahidol University, looking for a Project Manager internship.">
+<meta property="og:image" content="media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b5cff">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/site.css">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" },
   "integrity": {
     "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js": "sha384-T/E3B9AvPtLn5PKD7aTSFqizQcA4kHDfU0lub7u0fvM4w9BMGcSb3yI7r5LqMAMn",
     "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "sha384-drH6BueSlcvoXCwAqWkNJvXwu2Ax3mnGOmZnIXaomedIw+uXSP9Bf/XIUINgLUW+" } }
 </script>
-<script type="module" src="scene.js"></script>
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
+<nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#competition">Competition</a><a href="#activities">Activities</a><a href="#contact">Contact</a></nav>
+<canvas aria-hidden="true"></canvas>
+<span id="tag" aria-hidden="true" hidden></span>
 <main>
-  <section class="stage" aria-label="การ์ดงานที่กระจัดกระจายค่อย ๆ เรียงเป็นบอร์ดตามการเลื่อนหน้า">
-    <div class="pin">
-      <canvas aria-hidden="true"></canvas>
-      <!-- data-w = เริ่มเข้า, เข้าเต็ม, เริ่มออก, หายหมด (หน่วยเป็นสัดส่วนการเลื่อน 0..1) -->
-      <div class="line" data-w="-1 0 .16 .24"><h1>[ชื่อของคุณ]</h1><p>สมัครฝึกงานตำแหน่ง Project Manager</p></div>
-      <div class="line" data-w=".32 .4 .58 .66"><h2>งานที่กระจาย<br>ต้องมีคนเรียง</h2><p>[วิธีทำงานของคุณ 1 ประโยค]</p></div>
-      <div class="line" data-w=".8 .9 2 3"><h2>เป็นแผนที่<br>ทีมเห็นตรงกัน</h2><p>[ผลงานเด่นที่สุด 1 ประโยค]</p></div>
-    </div>
-  </section>
-  <section class="block" id="projects">
-    <h2>ผลงาน</h2>
-    <article><h3>[ชื่อโปรเจกต์]</h3><p>[ปัญหา บทบาทของคุณ สิ่งที่ตัดสินใจ และผลลัพธ์จริง]</p></article>
-  </section>
-  <section class="block" id="about"><h2>เกี่ยวกับ</h2><p>[สาขา มหาวิทยาลัย และช่วงเวลาที่ฝึกงานได้]</p></section>
-  <section class="block" id="contact"><h2>ติดต่อ</h2><p>[อีเมลหรือ LinkedIn ที่ยินดีเผยแพร่]</p></section>
+<section id="home"><div class="copy"><h1 class="sr">Hi, I’m Frame.</h1><p>ICT student at Mahidol University, looking for a Project Manager internship.</p><a class="go" href="#projects">See my projects</a></div></section>
+
+<section id="about"><div class="copy">
+  <h2>I study how software gets made.</h2>
+  <p>I am an ICT student at Mahidol University. Knowing how software is built helps me plan with the people who build it.</p>
+  <dl class="facts">
+    <div><dt>Code</dt><dd>Python, Java, data structures and algorithms</dd></div>
+    <div><dt>Data</dt><dd>Databases and SQL, statistics with R</dd></div>
+    <div><dt>Systems</dt><dd>Computer networks, computer architecture and operating systems</dd></div>
+    <div><dt>Web</dt><dd>HTML, CSS, JavaScript, Node.js, React</dd></div>
+    <div><dt>Practice</dt><dd>Software engineering, <span class="nw">e-commerce</span> systems</dd></div>
+  </dl>
+  <button type="button" class="play" data-act="about">Shake the blocks</button>
+</div></section>
+
+<section id="projects"><div class="copy">
+  <div class="cards" role="group" aria-label="Choose a project"><button type="button" data-act="p0">Money Pocker</button><button type="button" data-act="p1">Thai Ticket Major</button><button type="button" data-act="p2">Ananta Airport</button><button type="button" data-act="p3">SAITOR</button><button type="button" data-act="p4">BookMatch</button></div>
+  <div class="works" aria-live="polite">
+    <article><h2>Money Pocker</h2><p class="kind">Personal project, owner and project manager</p>
+      <p>A web app that turns logged spending into one answer: how much can I spend a day and still save?</p>
+      <dl class="facts"><div><dt>Result</dt><dd>Taken from project charter to a live release. 456 test cases were written before the first line of the site; there are 578 now.</dd></div>
+      <div><dt>Tools</dt><dd>Next.js, React, TypeScript, Supabase (PostgreSQL), Tailwind CSS, Python, scikit-learn, Playwright, Vitest, Vercel, GitHub</dd></div>
+      <div><dt>Links</dt><dd><a href="https://money-pocker.vercel.app" target="_blank" rel="noopener">Open the app</a> <a href="https://github.com/nantapat-phu/money-pocker" target="_blank" rel="noopener">See the code</a></dd></div></dl></article>
+    <article><h2>Thai Ticket Major</h2><p class="kind">Course project, team of 5</p>
+      <p>Database design for a ticket-selling service, covering events, membership and booking. A study exercise, not work for the company.</p>
+      <dl class="facts"><div><dt>Result</dt><dd>We turned business rules into an EER diagram, mapped it to a relational schema and normalized it to third normal form, with a full data dictionary.</dd></div>
+      <div><dt>Tools</dt><dd>EER modelling in Chen notation, relational mapping, normalization, SQL, draw.io</dd></div></dl></article>
+    <article><h2>Ananta Airport</h2><p class="kind">Course project, team of 6</p>
+      <p>Requirements and design for an airport operations system: flights, gates, baggage carousels, aircraft stands and ground staff.</p>
+      <dl class="facts"><div><dt>Result</dt><dd>We wrote 67 functional and 12 non-functional requirements, use cases, data flow diagrams, a mock-up and test cases for the main flows. I designed and ran the test cases for adding flights.</dd></div>
+      <div><dt>Tools</dt><dd>Use case and data flow diagrams, test case design, Figma</dd></div></dl></article>
+    <article><h2>SAITOR</h2><p class="kind">Course project, team of 5</p>
+      <p>A second-hand fashion web app with a public catalog and an admin side.</p>
+      <dl class="facts"><div><dt>Result</dt><dd>We built a working app and tested all 13 API routes for success and failure cases. It has hashed passwords, role limits and parameterized queries.</dd></div>
+      <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Node.js, Express, MySQL, Postman</dd></div></dl></article>
+    <article><h2>BookMatch</h2><p class="kind">Course project, team of 6</p>
+      <p>A plan and prototype for booking sports pitches and finding a time friends share.</p>
+      <dl class="facts"><div><dt>Result</dt><dd>We wrote a business plan with a three-year financial model, payback projected in month 8, and made a clickable prototype for phone, tablet and desktop in Thai and English.</dd></div>
+      <div><dt>Tools</dt><dd>Lean Canvas, personas, SWOT, MoSCoW, HTML, CSS, JavaScript, Excel</dd></div></dl></article>
+  </div>
+</div></section>
+
+<section id="competition"><div class="copy">
+  <h2>MUbrella</h2>
+  <p>A campus umbrella-sharing concept: borrow by QR code, return to stations that check the umbrella by RFID.</p>
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Project manager and team lead, Mahidol Hackathon 2026, January to March 2026</dd></div>
+    <div><dt>Result</dt><dd>One of 10 teams selected for the final pitch, and an Appreciation Award</dd></div>
+    <div><dt>My work</dt><dd>Built the team workspace, led the design thinking work, planned the revenue model, wrote the proposal, made every slide, pitched</dd></div>
+    <div><dt>Tools</dt><dd>Notion, design thinking, revenue planning, Canva</dd></div>
+  </dl>
+  <button type="button" class="play" data-act="competition">Close the umbrella</button>
+</div></section>
+
+<section id="activities"><div class="copy">
+  <div><h2>Six games, 50+ crew.</h2>
+  <p>As the only head of activities for our freshman welcome event, I designed and ran six game stations with a crew of more than 50 people.</p>
+  <button type="button" class="play" data-act="activities">Call the crew</button></div>
+  <dl class="facts">
+    <div><dt>Games</dt><dd>Rules, flow, scoring and documents for all six</dd></div>
+    <div><dt>Rooms</dt><dd>Layouts, equipment and decoration lists</dd></div>
+    <div><dt>Budget</dt><dd>Planning and purchasing</dd></div>
+    <div><dt>Crew</dt><dd>Recruiting, assigning, leading, and running the day</dd></div>
+    <div><dt>Tools</dt><dd>Google Sheets, run sheets, budget tracking</dd></div>
+  </dl>
+</div></section>
+
+<section id="contact"><div class="lift"><form class="postcard" novalidate>
+  <div class="stamp" aria-hidden="true"></div>
+  <header><h2>Keep in touch</h2><p>Write on the card. It opens as an email in your own mail app.</p></header>
+  <div class="message"><label for="note">Your message</label><textarea id="note" name="note" maxlength="500" rows="7" placeholder="Hi Frame," aria-describedby="left"></textarea><p id="left">500 characters left</p></div>
+  <div class="address">
+    <p class="to"><b>To</b> <span id="mail">nantapat.phu@gmail.com</span> <button type="button" id="copy">Copy address</button></p>
+    <p class="from"><label for="who">From</label><input id="who" name="who" type="text" maxlength="60" autocomplete="name" placeholder="Your name"></p>
+    <button type="submit" id="send">Open in mail app</button>
+    <p id="said" role="status"></p>
+  </div>
+</form></div></section>
 </main>
+<div class="corner"><output></output><button type="button" id="skip" data-act="skip">Skip intro</button><button type="button" id="now" data-act="now" hidden></button><button type="button" id="pause">Pause motion</button></div>
 </body>
 </html>

@@ -1,11 +1,10 @@
-// โครงร่วมของแบบร่างทั้ง 3 แนว: กล้อง แสง มือ และเวลาแบบก้าวคงที่ (input เดิมได้ state เดิม)
-//   ?at=2.5 หยุดภาพที่วินาที 2.5
-//   ?check  ชื่อแท็บเป็น PASS เมื่อ input เดิมได้ state และภาพเดิม และเงื่อนไขของแนวนั้นผ่าน
+// Shared base: camera, light, pointer input, and time in fixed steps (same input, same state)
+//   ?at=2.5 freezes the picture at 2.5 seconds
+//   ?check  the tab title becomes PASS when the same input gives the same state and picture, and the scene's own tests hold
 import * as THREE from 'three';
 export { THREE };
 export const H = 1 / 120, $ = s => document.querySelector(s);
 export const { clamp, lerp } = THREE.MathUtils;
-export const mat = (color, roughness = .6) => new THREE.MeshStandardMaterial({ color, roughness });
 export const mesh = (geometry, material) => { const m = new THREE.Mesh(geometry, material); m.castShadow = m.receiveShadow = true; return m; };
 
 const q = new URLSearchParams(location.search), canvas = $('canvas');
@@ -21,7 +20,7 @@ Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, far: 
 scene.add(key);
 
 const narrowQuery = matchMedia('(max-width: 767px), (max-aspect-ratio: 11/10)');
-// box: พื้นที่ฉาก w x h หน่วย, use: สัดส่วนจอที่ฉากใช้ได้, x y: เลื่อนฉากไปทางขวาและขึ้นกี่ส่วนของจอ
+// box: size of the scene in units, use: share of the screen it may fill, x y: shift right and up as a share of the screen
 export function run({ box, make, step, draw, targets, say, act, tap, test }) {
   let state, W, HGT, narrow;
   const input = { held: -1, over: -1, x: 0, y: 0, dx: 0, dy: 0, near: false, events: [], paused: matchMedia('(prefers-reduced-motion: reduce)').matches };
@@ -43,7 +42,7 @@ export function run({ box, make, step, draw, targets, say, act, tap, test }) {
     ray.setFromCamera(ndc.set(e.clientX / W * 2 - 1, 1 - e.clientY / HGT * 2), camera);
     ray.ray.intersectPlane(plane, at); input.x = at.x; input.y = at.y;
   }
-  const shown = o => !o || (o.visible && shown(o.parent));      // ของที่ซ่อนอยู่ต้องแตะไม่โดน
+  const shown = o => !o || (o.visible && shown(o.parent));      // hidden things must not catch taps
   function pick(e) {
     point(e);
     let o = ray.intersectObjects(targets.filter(shown), true)[0]?.object;
@@ -51,7 +50,7 @@ export function run({ box, make, step, draw, targets, say, act, tap, test }) {
     return o ? targets.indexOf(o) : -1;
   }
   let grabX = 0, grabY = 0, far = 0;
-  // แตะโดนของ = เล่น, แตะที่ว่าง = เลื่อนหน้าตามปกติ
+  // Touching an object plays with it; touching empty space scrolls the page as usual
   if (getComputedStyle(canvas).touchAction === 'auto') canvas.addEventListener('touchstart', e => { if (pick(e.touches[0]) >= 0) e.preventDefault(); }, { passive: false });
   canvas.addEventListener('pointerdown', e => {
     if (e.button || input.held >= 0) return;
@@ -67,11 +66,11 @@ export function run({ box, make, step, draw, targets, say, act, tap, test }) {
   for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(n, drop);
   canvas.addEventListener('pointerleave', () => { input.near = false; input.over = -1; });
   for (const b of document.querySelectorAll('[data-act]')) b.addEventListener('click', () => input.events.push(act(b.dataset.act)));
-  const pause = $('#pause'), label = () => { pause.textContent = (document.documentElement.lang === 'en' ? ['Pause motion', 'Play motion'] : ['หยุดขยับ', 'ให้ขยับต่อ'])[+input.paused]; };
+  const pause = $('#pause'), label = () => { pause.textContent = input.paused ? 'Play motion' : 'Pause motion'; };
   pause.addEventListener('click', () => { input.paused = !input.paused; label(); }); label();
 
   const advance = (s, i) => {
-    if (!i.paused) s.t = (s.t + H) % 10;                 // ลูปขยับเอง 10 วินาที
+    if (!i.paused) s.t = (s.t + H) % 10;                 // idle motion loops every 10 seconds
     s.idle += ((i.paused || i.held >= 0 ? 0 : 1) - s.idle) * (1 - Math.exp(-H / .4));
     step(s, i);
   };
@@ -79,13 +78,13 @@ export function run({ box, make, step, draw, targets, say, act, tap, test }) {
     const blank = { held: -1, over: -1, x: 0, y: 0, dx: 0, dy: 0, near: false, events: [], paused: false };
     const once = () => { const s = make(narrow), log = []; for (let n = 0; n < 1800; n++) { advance(s, { ...blank, ...test.input(n) }); test.watch?.(s, log); } paint(s); return { s, log, pic: canvas.toDataURL() }; };
     const a = once(), b = once(), json = JSON.stringify(a.s);
-    const result = { 'input เดิม state เดิม': json === JSON.stringify(b.s), 'state เดิม ภาพเดิม': a.pic === b.pic, 'ไม่มีค่าพัง': !/null/.test(json.replace(/"to":null/g, '')), ...test.expect(a.s, a.log) };
+    const result = { 'same input, same state': json === JSON.stringify(b.s), 'same state, same picture': a.pic === b.pic, 'no broken numbers': !/null/.test(json.replace(/"to":null/g, '')), ...test.expect(a.s, a.log) };
     console.log(JSON.stringify(result));
     document.title = Object.values(result).every(Boolean) ? 'PASS' : 'FAIL ' + Object.keys(result).filter(k => !result[k]);
     return;
   }
-  if (q.has('at')) { window.seek = t => { state = make(narrow); for (let n = 0; n < t / H; n++) advance(state, input); paint(state); }; seek(+q.get('at')); return; }      // หยุดภาพที่วินาทีนั้นไว้ตรวจ
-  canvas.addEventListener('click', e => { if (far > .12) return; const event = tap?.(pick(e)); if (event !== undefined) input.events.push(event); });   // ลากแล้วปล่อยไม่นับเป็นแตะ
+  if (q.has('at')) { window.seek = t => { state = make(narrow); for (let n = 0; n < t / H; n++) { advance(state, input); input.events.length = 0; } paint(state); }; seek(+q.get('at')); return; }      // freeze at that second, for checking
+  canvas.addEventListener('click', e => { if (far > .12) return; const event = tap?.(pick(e)); if (event !== undefined) input.events.push(event); });   // letting go after a drag is not a tap
   const out = $('output'); let before = 0, debt = 0;
   requestAnimationFrame(function loop(now) {
     debt = Math.min(debt + (now - before) / 1000, 30 * H); before = now;
@@ -94,9 +93,4 @@ export function run({ box, make, step, draw, targets, say, act, tap, test }) {
     const text = say(state); if (out.textContent !== text) out.textContent = text;
     requestAnimationFrame(loop);
   });
-}
-// ฉากหลังรับเงาอย่างเดียว
-export function shadowWall(z, opacity = .16) {
-  const w = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity }));
-  w.position.z = z; w.receiveShadow = true; scene.add(w); return w;
 }

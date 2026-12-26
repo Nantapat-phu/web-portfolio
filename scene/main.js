@@ -193,7 +193,7 @@ run({
     });
     const read = 1 - clamp((scrollY / HGT - .08) / .2, 0, 1); intro.style.opacity = read; intro.style.visibility = read ? '' : 'hidden';      // the text fades before the scene moves
     tag.hidden = !close || home < .9 || a < INTRO; if (!tag.hidden) { spot.copy(badges[close].position); spot.y -= .42 * badges[close].scale.y; spot.project(camera); tag.textContent = LABEL[close]; tag.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${((1 - spot.y) / 2 * HGT).toFixed(1)}px) translate(-50%, 0)`; }
-    const g = Math.min(4, Math.floor(c)), way = clamp(c - g, 0, 1), page = Math.round(c); GROUND[2].setRGB(0, 0, 0); s.w.forEach((k, j) => { GROUND[2].r += PAINT[j].r * k; GROUND[2].g += PAINT[j].g * k; GROUND[2].b += PAINT[j].b * k; }); bend(GROUND[2], PALE, clamp(s.w[4], 0, 1));
+    const g = Math.min(4, Math.floor(c)), way = clamp(c - g, 0, 1), page = Math.round(c); GROUND[2].setRGB(0, 0, 0); s.w.forEach((k, j) => { GROUND[2].r += PAINT[j].r * k; GROUND[2].g += PAINT[j].g * k; GROUND[2].b += PAINT[j].b * k; }); GROUND[2].lerp(SKY, clamp(3.4 * (s.w[0] + s.w[3]) * (s.w[1] + s.w[2]), 0, 1)); bend(GROUND[2], PALE, clamp(s.w[4], 0, 1));
     if (yellowish(GROUND[g]) !== yellowish(GROUND[g + 1])) dawn(tone, GROUND[g], GROUND[g + 1], way); else { tone.lerpColors(GROUND[g], GROUND[g + 1], way); if (g < 2) bend(tone, SKY, way); } document.body.style.backgroundColor = `#${tone.getHexString()}`; document.body.style.setProperty('--ground', `#${tone.getHexString()}`);
     document.body.classList.toggle('opening', opening);
     links.forEach(l => l.hash === `#${IDS[page]}` ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));

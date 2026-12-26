@@ -26,7 +26,7 @@ export function run({ box, make, step, draw, targets, say, act, tap, test }) {
   const input = { held: -1, over: -1, x: 0, y: 0, dx: 0, dy: 0, near: false, events: [], paused: matchMedia('(prefers-reduced-motion: reduce)').matches };
   function resize() {
     W = canvas.clientWidth; HGT = canvas.clientHeight;
-    if (narrow !== narrowQuery.matches) { narrow = narrowQuery.matches; state = make(narrow); input.held = -1; }
+    if (narrow !== narrowQuery.matches) { narrow = narrowQuery.matches; state = make(narrow); if (input.paused) state.idle = 0; input.held = -1; }
     const b = box[narrow ? 'tall' : 'wide'];
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, HGT, false);
     camera.aspect = W / HGT;

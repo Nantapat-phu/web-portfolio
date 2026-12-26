@@ -63,7 +63,7 @@ button:hover, .go:hover { background: #fff; } button:active, .go:active { transf
 .postcard { position: relative; width: min(86vw, 62rem); background: #fff; border-radius: 8px; padding: 2.4rem 2.6rem 2.2rem; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-areas: "head stamp" "message address"; grid-template-rows: auto 1fr; gap: 1.1rem 3.2rem; border: 10px solid; border-image: repeating-linear-gradient(135deg, var(--blue) 0 18px, #fff 18px 32px, var(--yellow) 32px 50px, #fff 50px 64px) 10; }
 .nw { white-space: nowrap; }
 .postcard header { grid-area: head; align-self: center; } .postcard h2 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); } .postcard header p { margin-top: .7rem; font-size: var(--text); line-height: 1.4; max-width: 32ch; }
-.stamp { grid-area: stamp; justify-self: end; width: 12rem; aspect-ratio: 1 / 1.16; background: var(--blue); } .cut .stamp { background: none; }
+.stamp { grid-area: stamp; justify-self: end; width: 12rem; aspect-ratio: 1 / 1.16; background: var(--blue) url(../media/favicon.svg) center / 78% no-repeat; } .cut .stamp { background: none; }
 .message { grid-area: message; display: flex; flex-direction: column; } .address { grid-area: address; border-left: 2px solid #0b1f5c26; margin-left: -1.6rem; padding-left: 1.6rem; display: flex; flex-direction: column; gap: .8rem; justify-content: flex-end; font-size: var(--text); }
 .postcard label, .postcard b { font-weight: 700; font-size: var(--text); }
 .postcard textarea, .postcard input { width: 100%; border: 0; border-radius: 0; background: none; color: #1746c4; font: 500 1.25rem/2.25rem Gabarito, sans-serif; caret-color: var(--blue); } .postcard ::placeholder { color: #5c6c99; opacity: 1; }
@@ -106,5 +106,5 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   .stamp { width: 5.6rem; } .postcard textarea { min-height: 11.25rem; } .address { border: 0; margin: 0; padding: 0; gap: .5rem; } #send { width: 100%; } #said { min-height: 1.4em; }
 }
 /* No WebGL or no Three.js: the same pages on plain grounds */
-.flat canvas, .flat #pause, .flat .play, .flat .corner { display: none; } .flat section { background: var(--paper); min-height: 0; padding-block: 6rem; } .flat #home { background: var(--pale); } .flat #home .copy { position: static; margin: 0; } .flat #home h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 4rem; } .flat .copy { margin: 0 auto !important; justify-self: center !important; width: min(88vw, 44rem) !important; } .flat #activities .copy { display: block; }
+.flat canvas, .flat #pause, .flat .play, .flat .corner { display: none; } .flat section { background: var(--paper); min-height: 0; padding-block: 6rem; } .flat #home { background: var(--pale); } .flat #home .copy { position: static; margin: 0; } .flat #home h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 4rem; } .flat .copy { margin: 0 auto !important; justify-self: center !important; width: min(88vw, 44rem) !important; } .flat #activities .copy { display: block; } .flat #activities .facts { margin-top: 1.4rem; }
 .flat #contact { background: var(--deep); }

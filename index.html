@@ -23,7 +23,8 @@
 </script>
 <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<!-- Plain page by default. It stays that way without scripts or when opened straight from the disk; js/main.js also returns to it if the scene fails. -->
+<body class="flat"><script>if (location.protocol !== 'file:') document.body.classList.remove('flat');</script>
 <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#competition">Competition</a><a href="#activities">Activities</a><a href="#contact">Contact</a></nav>
 <canvas aria-hidden="true"></canvas>
 <span id="tag" aria-hidden="true" hidden></span>
@@ -95,7 +96,7 @@
   </dl>
 </div></section>
 
-<section id="contact"><div class="lift"><form class="postcard" novalidate>
+<section id="contact"><div class="lift"><form class="postcard" novalidate action="mailto:nantapat.phu@gmail.com" method="post" enctype="text/plain">
   <div class="stamp" aria-hidden="true"></div>
   <header><h2>Keep in touch</h2><p>Write on the card. It opens as an email in your own mail app.</p></header>
   <div class="message"><label for="note">Your message</label><textarea id="note" name="note" maxlength="500" rows="7" placeholder="Hi Frame," aria-describedby="left"></textarea><p id="left">500 characters left</p></div>

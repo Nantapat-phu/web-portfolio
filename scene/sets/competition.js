@@ -32,9 +32,9 @@ export const competition = {
   step(q, { held, dx, hits }) { for (const _ of hits) q.open = 1 - q.open; spring(q, 'k', q.open, 120, 11); spring(q, 'lean', held === 0 ? clamp(dx / 5, -.2, .2) : 0, 60, 6); },
   say: q => q.open ? 'Close the umbrella' : 'Open the umbrella',
   draw(q, { show, t, narrow, reach, side }) {
-    const o = narrow ? TALL : WIDE, grow = pop(show), k = clamp(q.k, 0, 1.12) * ease((show - .3) / .7), wide = lerp(.17, 1, k), r = narrow ? o.r : Math.max(o.r, (reach - o.base.x) / .96), size = r / UNIT, rainy = narrow ? o.rain : Math.max(o.rain, side + .3), a = o.lean - q.lean * (narrow ? 1 : .35), fold = narrow ? 2.1 : 2.7;
+    const o = narrow ? TALL : WIDE, grow = pop(show), k = clamp(q.k, 0, 1.12) * ease((show - .3) / .7), r = narrow ? o.r : Math.max(o.r, (reach - o.base.x) / .96), shut = narrow ? .17 : .42 / r, wide = lerp(shut, 1, k), size = r / UNIT, rainy = narrow ? o.rain : Math.max(o.rain, side + .3), a = o.lean - q.lean * (narrow ? 1 : .35), fold = narrow ? 2.1 : 2.7;
     ground.position.set(o.slab[2] + (narrow ? 0 : .55), o.floor, 0); ground.rotation.x = .1; ground.scale.set(o.slab[0] * grow, 1, o.slab[1] * grow); foot.position.set(o.base.x, o.floor + .12, o.base.z); foot.scale.setScalar(grow);
-    tilt.position.set(o.base.x, o.floor, o.base.z); tilt.rotation.z = a; pole.scale.set(1, o.pole * Math.min(1.03, grow), 1); tip.position.y = dome.position.y = o.pole * Math.min(1.03, grow); dome.scale.set(size * wide, lerp(fold, o.rise, k), size * lerp(.17, o.flat, k));
+    tilt.position.set(o.base.x, o.floor, o.base.z); tilt.rotation.z = a; pole.scale.set(1, o.pole * Math.min(1.03, grow), 1); tip.position.y = dome.position.y = o.pole * Math.min(1.03, grow); dome.scale.set(size * wide, lerp(fold, o.rise, k), size * lerp(shut, o.flat, k));
     const top = { x: o.base.x - o.pole * Math.sin(a), y: o.floor + o.pole * Math.cos(a) };
     rain.forEach((d, i) => {
       const x = lerp(-rainy, rainy, d.u), by = Math.abs(x - o.hero.x), z = by < 1.3 ? (i % 2 ? -1.1 : 0) : lerp(-1.3, .9, d.z);      // near the star, fall behind it or on it, never across its face

@@ -6,6 +6,7 @@ import { star, outline, rest, live, pose } from './star.js';
 import { anchors } from './anchor.js';
 import { ease } from './sets/parts.js';
 import { about } from './sets/about.js';
+import { projects } from './sets/projects.js';
 const IDS = ['home', 'about', 'projects', 'competition', 'activities', 'contact'], sections = IDS.map(id => document.getElementById(id));
 const PROJECTS = [['coin', 'Money Pocker', 'Personal project', 'A web app for logging income and spending. I took it from project charter to release 1.0.0.'],
   ['ticket', 'Thai Ticket Major', 'Course project, team of 5', 'Database design for a ticket booking service, from business rules and ER diagram to normalization and data dictionary.'],
@@ -68,7 +69,7 @@ const toyAt = (o, narrow) => { const h = 2 * (camera.position.z - o.z) * Math.ta
 const tag = $('#tag'), intro = $('#home .copy'), spot = new THREE.Vector3();
 
 // ฉากของแต่ละหน้า (ดูหน้าตาร่วมใน sets/parts.js) ลำดับตรงกับ IDS
-const SETS = [null, about, null, null, null], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
+const SETS = [null, about, projects, null, null], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
 for (const o of SETS) if (o) scene.add(o.root);
 const setHit = (i, set) => PARTS[i - BASE]?.set === set ? PARTS[i - BASE].hit : -1;      // เลขเป้าของ kit -> ชิ้นที่เท่าไรของฉากนี้
 const WIDE = [{ x: 0, y: -.012, s: .82, ry: 0 }, { x: -.25, y: .02, s: 1.3, ry: .25 }, { x: -.28, y: .02, s: 1.2, ry: .25 }, { x: .25, y: .02, s: 1.3, ry: -.25 }, { x: -.25, y: -.06, s: 1.15, ry: .25 }];
@@ -104,6 +105,7 @@ function showProject(i) {
   if (i === shown) return; shown = i; const [, name, kind, text] = PROJECTS[i];
   $('#p-kind').textContent = kind; $('#p-name').textContent = name; $('#p-text').textContent = text; $('#p-no').textContent = `0${i + 1} / 0${PROJECTS.length}`;
   cards.forEach((c, j) => c.setAttribute('aria-pressed', j === i));
+  const row = cards[i].parentElement; row.scrollLeft = cards[i].offsetLeft - row.offsetLeft - 40;      // จอแคบ: เลื่อนแถวให้เห็นใบที่เลือก
 }
 showProject(0); anchors(sections);
 const at = new THREE.Vector3(), side = new THREE.Vector3();

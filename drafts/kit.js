@@ -43,9 +43,10 @@ export function run({ box, make, step, draw, targets, say, act, tap, test }) {
     ray.setFromCamera(ndc.set(e.clientX / W * 2 - 1, 1 - e.clientY / HGT * 2), camera);
     ray.ray.intersectPlane(plane, at); input.x = at.x; input.y = at.y;
   }
+  const shown = o => !o || (o.visible && shown(o.parent));      // ของที่ซ่อนอยู่ต้องแตะไม่โดน
   function pick(e) {
     point(e);
-    let o = ray.intersectObjects(targets, true)[0]?.object;
+    let o = ray.intersectObjects(targets.filter(shown), true)[0]?.object;
     while (o && !targets.includes(o)) o = o.parent;
     return o ? targets.indexOf(o) : -1;
   }

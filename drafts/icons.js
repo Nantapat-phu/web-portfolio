@@ -3,7 +3,7 @@ import { THREE } from './kit.js';
 import { add, blob, tube, puff, soft, sparkle, BLUE, YELLOW, NAVY, WHITE } from './cast.js';
 import { outline } from './star.js';
 const SKY = '#8cbcff', blue = soft(BLUE), yellow = soft(YELLOW), navy = soft(NAVY), white = soft(WHITE), sky = soft(SKY), PI = Math.PI;
-const round = (w, h, r) => { const s = new THREE.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.absarc(x - r, -y + r, r, -PI / 2, 0); s.absarc(x - r, y - r, r, 0, PI / 2); s.absarc(-x + r, y - r, r, PI / 2, PI); s.absarc(-x + r, -y + r, r, PI, PI * 1.5); return s; };
+export const round = (w, h, r) => { const s = new THREE.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.absarc(x - r, -y + r, r, -PI / 2, 0); s.absarc(x - r, y - r, r, 0, PI / 2); s.absarc(-x + r, y - r, r, PI / 2, PI); s.absarc(-x + r, -y + r, r, PI, PI * 1.5); return s; };
 const star = r => outline().map(p => [p.x * r, p.y * r]), make = (build, tilt = [0, 0, 0]) => { const g = new THREE.Group(), o = new THREE.Group(); build(o); o.rotation.set(...tilt); g.add(o); return g; };
 const FOLDER = [[-.56, -.4], [.56, -.4], [.56, .28], [.02, .28], [-.1, .42], [-.56, .42]];
 

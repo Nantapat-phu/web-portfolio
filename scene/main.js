@@ -179,7 +179,7 @@ run({
       if (ring > 0) {      // the 3D ring at home: half of it passes behind the star, half in front
         const v = s.ring + d / DOORS.length * Math.PI * 2, up = s.lift[d], front = -Math.sin(v);
         spot.set(RX * Math.cos(v) + s.lookX * .15, y + (s.narrow ? .1 : .05) - .8 * front + .28 * Math.cos(v) + .22 * up + .06 * Math.sin(s.t * Math.PI * .4 + d) * s.idle, RZ * front); o.position.lerpVectors(spot, o.position, k);
-        o.rotation.set(0, .35 * Math.cos(v) + up * .5 * Math.sin(s.t * Math.PI * 2), 0); o.scale.setScalar(Math.max(.001, lerp(ring * (s.narrow ? .72 : .86) * (1 + .18 * up), big, k)));
+        o.rotation.set(0, lerp(.35 * Math.cos(v) + up * .5 * Math.sin(s.t * Math.PI * 2), turn, k), 0); o.scale.setScalar(Math.max(.001, lerp(ring * (s.narrow ? .72 : .86) * (1 + .18 * up), big, k)));
         const rank = front + 5 * up; if (rank > best) { best = rank; close = n; }
         return;
       }

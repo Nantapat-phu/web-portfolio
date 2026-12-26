@@ -32,7 +32,7 @@ ul { list-style: none; padding: 0; margin-top: 1.5rem; } li { padding: .6rem 0; 
 button, .go { font: 600 1.0625rem/1.2 Gabarito, sans-serif; min-height: 48px; padding: .8rem 1.3rem; border: 0; border-radius: 12px; background: var(--yellow); color: var(--navy); cursor: pointer; text-decoration: none; display: inline-block; }
 button:hover, .go:hover { background: #fff; } :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .go, .play { margin-top: 1.75rem; }
-#projects .copy { width: min(48vw, 44rem); } #p-text { min-height: 6.4em; } #p-kind { font-weight: 600; color: var(--yellow); }
+#projects .copy { width: min(46.5vw, 44rem); } #p-text { min-height: 6.4em; } #p-kind { font-weight: 600; color: var(--yellow); }
 #contact { z-index: 0; }
 .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin-top: 1.5rem; }
 .cards button { background: #fff; color: var(--navy); min-height: 6.5rem; padding: .8rem; text-align: left; display: flex; align-items: flex-end; font-size: 1rem; }
@@ -58,6 +58,7 @@ output { position: absolute; }
   .cards { display: flex; overflow-x: auto; } .cards button { flex: 0 0 8rem; background: #eaf3ff; min-height: 4.5rem; }
   .postcard { aspect-ratio: auto; grid-template-columns: 1fr; align-self: center; } .postcard > div + div { border-left: 0; padding: 0; }
 }
+@media (min-width: 600px) and (max-aspect-ratio: 11/10) { #p-text { min-height: 3em; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" },

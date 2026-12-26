@@ -1,7 +1,7 @@
 // Three layouts, kept in step with the media queries in css/site.css:
-// wide (scene beside the copy), narrow (scene above a white card) and low (a phone on its side: scene left, white card right).
+// wide (scene beside the copy), narrow (scene above a white card) and low (a phone on its side or a small window: scene left, white card right).
 export const narrow = matchMedia('(max-aspect-ratio: 11/10), (max-width: 767px) and (min-height: 601px)');
-export const low = matchMedia('(min-aspect-ratio: 11/10) and (max-height: 600px)');
+export const low = matchMedia('(min-aspect-ratio: 11/10) and (max-height: 600px), (min-aspect-ratio: 11/10) and (min-width: 768px) and (max-width: 1000px)');
 
 // Resting points: where the page should stop so that a section's card and scene are both in view.
 // Wide screens rest with the section centred, low screens with the top of the card under the menu. Narrow screens rest with the scene on top and the card below it;

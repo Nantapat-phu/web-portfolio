@@ -89,9 +89,12 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   #competition .copy { font-size: 1rem; } #competition h2 { font-size: 2.75rem; } #competition .facts { font-size: .9375rem; } .cards { margin-bottom: 1.5rem; } .cards button { min-height: 4.4rem; }
   .postcard { padding: 1.6rem 2.2rem; row-gap: .7rem; } .stamp { width: 10rem; } .postcard textarea { min-height: 11.25rem; }
 }
-@media (min-aspect-ratio: 11/10) and (max-height: 700px) { .postcard { width: min(86vw, 55rem); } }      /* keeps the card clear of the pause button */
+@media (min-aspect-ratio: 11/10) and (max-height: 700px), (min-aspect-ratio: 11/10) and (max-width: 1150px) {
+  .postcard { width: min(86vw, 55rem); }      /* keeps the card clear of the pause button */
+  #activities .copy { margin-top: calc(17.5svh + 5rem); } #activities .facts { font-size: .9375rem; } #activities .facts div { padding: .35rem 0; }      /* and the list clear of the megaphone */
+}
 /* Narrow and low screens (same queries as js/stops.js): the copy moves onto a white card and its button goes next to the pause button */
-@media (max-width: 767px), (max-aspect-ratio: 11/10), (max-height: 600px) {
+@media (max-width: 1000px), (max-aspect-ratio: 11/10), (max-height: 600px) {
   section:not(#home) .copy, #competition .copy, #activities .copy { --ink: var(--navy); --paper: #fff; position: relative; width: 100%; max-width: none; margin: 0; align-self: end; justify-self: stretch; display: block; background: #fff; color: var(--navy); border-radius: 20px; padding: 1.25rem; font-size: 1.0625rem; line-height: 1.45; }
   .copy p, #competition .copy p { margin-top: .6rem; max-width: 64ch; } .facts, #activities .facts, #competition .facts { margin-top: .8rem; font-size: 1rem; line-height: 1.4; } .facts div, #competition .facts div { padding: .45rem 0; grid-template-columns: 4.4rem minmax(0, 1fr); }
   h2, #competition h2 { font-size: 2rem; }
@@ -112,12 +115,12 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   .postcard { width: calc(100vw - 1.5rem); padding: .9rem .9rem .8rem; grid-template-columns: 1fr auto; grid-template-areas: "head stamp" "message message" "address address"; gap: .8rem 1rem; } .postcard h2 { font-size: 2rem; } .postcard header { align-self: start; } .postcard header p { font-size: 1rem; }
   .stamp { width: 5.6rem; } .postcard textarea { min-height: 11.25rem; } .address { border: 0; margin: 0; padding: 0; gap: .5rem; } #send { width: 100%; } #said { min-height: 1.4em; }
 }
-/* Low: a phone on its side. Scene on the left, card on the right */
-@media (min-aspect-ratio: 11/10) and (max-height: 600px) {
+/* Low: a phone on its side or a small window. Scene on the left, card on the right */
+@media (min-aspect-ratio: 11/10) and (max-height: 600px), (min-aspect-ratio: 11/10) and (min-width: 768px) and (max-width: 1000px) {
   section:not(#home) { padding: 20svh 2vw 20svh 0; } section:not(#home) .copy, #competition .copy, #activities .copy { width: 50vw; justify-self: end; }
   .corner { right: 50vw; height: 70px; padding: 0 .75rem; gap: .5rem; pointer-events: none; } .corner button { pointer-events: auto; white-space: nowrap; font-size: 1rem; padding-inline: .9rem; } .corner #pause, .corner #skip { margin-right: auto; } .corner #now:not([hidden]) { margin-right: 0; }
   .lift { justify-self: end; } .postcard { width: min(100vw - 12.5rem, 55rem); }
 }
 /* No WebGL or no Three.js: the same pages on plain grounds */
-.flat canvas, .flat #pause, .flat .play, .flat .corner { display: none; } .flat section { background: var(--paper); min-height: 0; padding-block: 6rem; } .flat #home { background: var(--pale); } .flat #home .copy { position: static; margin: 0; } .flat #home h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 4rem; } .flat .copy { margin: 0 auto !important; justify-self: center !important; width: min(88vw, 44rem) !important; } .flat #activities .copy { display: block; } .flat #activities .facts { margin-top: 1.4rem; }
-.flat #contact { background: var(--deep); }
+.flat canvas, .flat #pause, .flat .play, .flat .corner { display: none; } .flat section { background: var(--paper); min-height: 0; padding-block: 6rem; } .flat #home { background: var(--pale); padding-top: 8rem; } .flat #home .copy { position: static; margin: 0; } .flat #home h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 4rem; } .flat .copy { margin: 0 auto !important; justify-self: center !important; width: min(88vw, 44rem) !important; } .flat #activities .copy { display: block; } .flat #activities .facts { margin-top: 1.4rem; }
+.flat #contact { background: var(--deep); } .flat #projects:not(.picked) .cards { display: none; }      /* no script: all five projects are listed, so there is nothing to pick */

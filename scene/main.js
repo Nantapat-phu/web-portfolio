@@ -79,10 +79,13 @@ const NAV = 76;
 function place(i, narrow) {
   const W = canvas.clientWidth, HGT = canvas.clientHeight, u = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / HGT, copy = sections[i].querySelector('.copy'), { box, area } = SETS[i].look(compact(narrow)), left = copy.offsetLeft, right = left + copy.offsetWidth;
   const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(STAGE * HGT, HGT - DOCK - copy.offsetHeight) - 8] : low.matches ? [left * .13, left * .94, 8, HGT - 70] : area === 'full' ? [W * .01, W * .99, NAV, HGT - 14] : left > W - right ? [W * .02, left - W * .02, NAV, HGT * .97] : [right + W * .02, W * .98, NAV, HGT - 88];
-  const k = Math.min((x1 - x0) * u / box.w, (y1 - y0) * u / box.h), mid = (x0 + x1) / 2;
-  return { x: (mid - W / 2) * u, y: (HGT / 2 - (y0 + y1) / 2) * u, k, reach: (right - mid) * u / k, side: W / 2 * u / k };      // reach: right edge of the copy, side: edge of the screen, both in the set's own units
+  const k = Math.min((x1 - x0) * u / box.w, (y1 - y0) * u / box.h), mid = (x0 + x1) / 2, gone = narrow || low.matches ? 0 : scrollY - stops(sections)[i].from;      // on wide screens the set travels with its copy, so text never crosses it
+  return { x: (mid - W / 2) * u, y: (HGT / 2 - (y0 + y1) / 2 + gone) * u, k, reach: (right - mid) * u / k, side: W / 2 * u / k };      // reach: right edge of the copy, side: edge of the screen, both in the set's own units
 }
 const GROUND = [BLUE, '#cfe4ff', BLUE, '#1239b0', YELLOW, BLUE].map(c => new THREE.Color(c)), PAINT = GROUNDS.map(c => new THREE.Color(c)), tone = new THREE.Color(), canvas = $('canvas');
+// Blue mixed straight into yellow turns to mud, and pale into blue turns violet. So blue and yellow meet the way a morning sky does, and the rest bends through sky blue.
+const PALE = new THREE.Color('#dcecff'), SKY = new THREE.Color('#7db8ff'), DAWN = ['#6cadff', '#dcecff', '#fff0ad'].map(c => new THREE.Color(c)), yellowish = k => k.r - k.b > .3, bend = (color, via, f) => color.lerp(via, 3.4 * f * (1 - f));
+function dawn(color, a, b, f) { const way = yellowish(b) ? [a, ...DAWN, b] : [a, ...[...DAWN].reverse(), b], i = Math.min(3, Math.floor(f * 4)); color.lerpColors(way[i], way[i + 1], f * 4 - i); }
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, skip = calm || location.hash.length > 1;
 
 // Scroll position as a page number 0..5. It holds still around every resting point, so the scene is calm while people read.
@@ -140,7 +143,8 @@ run({
     // Where the star stands on each page: the page's set decides
     const looks = SETS.map(o => o?.look(compact(s.narrow))), spots = SETS.map((o, i) => o && place(i, s.narrow)), poses = SETS.map((o, i) => { if (!o) return START[s.narrow ? 'tall' : 'wide']; const { hero } = looks[i], at = spots[i], ride = o.ride?.(s.sets[i]) ?? { x: 0, y: 0 }; return { x: (at.x + (hero.x + ride.x) * at.k) / vw, y: (at.y + (hero.y + ride.y) * at.k) / vh, s: hero.s * at.k, ry: hero.ry }; });
     SETS.forEach((o, i) => { if (!o) return; const show = clamp(2 * near(c, i) - 1, 0, 1), at = spots[i], word = o.say?.(s.sets[i]), play = sections[i].querySelector('.play'); if (word && play.textContent !== word) play.textContent = word; o.root.visible = show > .01; if (!o.root.visible) return; o.root.position.set(at.x, at.y, 0); o.root.scale.setScalar(at.k); o.draw(s.sets[i], { show, t: s.t, idle: s.idle, narrow: compact(s.narrow), w: s.w, reach: at.reach, side: at.side }); });
-    const i = Math.min(3, Math.floor(c)), f = clamp(c - i, 0, 1), P = Object.fromEntries(['x', 'y', 's', 'ry'].map(k => [k, lerp(poses[i][k], poses[i + 1][k], f)]));
+    const i = Math.min(3, Math.floor(c)), f = THREE.MathUtils.smoothstep(c - i, .2, .8), P = Object.fromEntries(['x', 'y', 's', 'ry'].map(k => [k, lerp(poses[i][k], poses[i + 1][k], f)]));      // it waits on one set, then leaps to the next
+    if (!compact(s.narrow)) P.y += .13 * Math.sin(Math.PI * f);
     const post = ease(c - 4), r = stamp.getBoundingClientRect(), fit = r.height / HGT * vh / 4.4;     // on the last page the star shrinks into the stamp
     const home = near(c, 0), a = s.intro * INTRO, opening = a < HOMEY, land = ease((a - PART) / (INTRO - PART)), pop = back((a - .5) / .55), yay = ease((a - 3.05) / .25) * (1 - ease((a - 3.6) / .35)), hop = .55 * Math.sin(Math.PI * clamp((a - 3.1) / .55, 0, 1));
     const walk = Math.sin(Math.PI * clamp(c - Math.floor(c), 0, 1)) * (1 - post), jump = near(c, 4) * s.idle * Math.abs(Math.sin(s.t * Math.PI * .8)) * .5;
@@ -189,7 +193,8 @@ run({
     });
     const read = 1 - clamp((scrollY / HGT - .08) / .2, 0, 1); intro.style.opacity = read; intro.style.visibility = read ? '' : 'hidden';      // the text fades before the scene moves
     tag.hidden = !close || home < .9 || a < INTRO; if (!tag.hidden) { spot.copy(badges[close].position); spot.y -= .42 * badges[close].scale.y; spot.project(camera); tag.textContent = LABEL[close]; tag.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${((1 - spot.y) / 2 * HGT).toFixed(1)}px) translate(-50%, 0)`; }
-    const g = Math.min(4, Math.floor(c)), page = Math.round(c); GROUND[2].setRGB(0, 0, 0); s.w.forEach((k, j) => { GROUND[2].r += PAINT[j].r * k; GROUND[2].g += PAINT[j].g * k; GROUND[2].b += PAINT[j].b * k; }); tone.lerpColors(GROUND[g], GROUND[g + 1], clamp(c - g, 0, 1)); document.body.style.backgroundColor = `#${tone.getHexString()}`; document.body.style.setProperty('--ground', `#${tone.getHexString()}`);
+    const g = Math.min(4, Math.floor(c)), way = clamp(c - g, 0, 1), page = Math.round(c); GROUND[2].setRGB(0, 0, 0); s.w.forEach((k, j) => { GROUND[2].r += PAINT[j].r * k; GROUND[2].g += PAINT[j].g * k; GROUND[2].b += PAINT[j].b * k; }); bend(GROUND[2], PALE, clamp(s.w[4], 0, 1));
+    if (yellowish(GROUND[g]) !== yellowish(GROUND[g + 1])) dawn(tone, GROUND[g], GROUND[g + 1], way); else { tone.lerpColors(GROUND[g], GROUND[g + 1], way); if (g < 2) bend(tone, SKY, way); } document.body.style.backgroundColor = `#${tone.getHexString()}`; document.body.style.setProperty('--ground', `#${tone.getHexString()}`);
     document.body.classList.toggle('opening', opening);
     links.forEach(l => l.hash === `#${IDS[page]}` ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
     // Narrow screens: the strip under the card takes the ground colour, and holds this page's play button

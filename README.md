@@ -40,7 +40,7 @@ node server.mjs
 
 Then open <http://localhost:5180>. Opening `index.html` straight from the disk shows the text but not the 3D scene, because browsers block modules on `file://`.
 
-To publish the site, copy `index.html`, `css`, `js`, `scene` and `media` to any static host. The link preview needs a full web address, so change `media/share.jpg` in the `og:image` tag to the real URL once there is one.
+To publish the site, copy `index.html`, `css`, `js`, `scene` and `media` to any static host. This copy is set up for GitHub Pages at <https://nantapat-phu.github.io/web-portfolio/>. If it moves, change the address in the two `og:` tags in `index.html`, because link previews need a full web address.
 
 ## Check it
 

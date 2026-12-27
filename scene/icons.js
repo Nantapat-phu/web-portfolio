@@ -1,10 +1,11 @@
-// ไอคอนแบบของเล่นไวนิล ขนาดราว 1 หน่วย
+// Vinyl-toy icons, about 1 unit in size
 import { THREE } from './kit.js';
 import { add, blob, tube, puff, soft, sparkle, BLUE, YELLOW, NAVY, WHITE } from './cast.js';
 import { outline } from './star.js';
 const SKY = '#8cbcff', blue = soft(BLUE), yellow = soft(YELLOW), navy = soft(NAVY), white = soft(WHITE), sky = soft(SKY), PI = Math.PI;
-const round = (w, h, r) => { const s = new THREE.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.absarc(x - r, -y + r, r, -PI / 2, 0); s.absarc(x - r, y - r, r, 0, PI / 2); s.absarc(-x + r, y - r, r, PI / 2, PI); s.absarc(-x + r, -y + r, r, PI, PI * 1.5); return s; };
+export const round = (w, h, r) => { const s = new THREE.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.absarc(x - r, -y + r, r, -PI / 2, 0); s.absarc(x - r, y - r, r, 0, PI / 2); s.absarc(-x + r, y - r, r, PI / 2, PI); s.absarc(-x + r, -y + r, r, PI, PI * 1.5); return s; };
 const star = r => outline().map(p => [p.x * r, p.y * r]), make = (build, tilt = [0, 0, 0]) => { const g = new THREE.Group(), o = new THREE.Group(); build(o); o.rotation.set(...tilt); g.add(o); return g; };
+export const TEE = [[-.24, -.42], [.24, -.42], [.24, .08], [.36, -.02], [.5, .16], [.24, .42], [.12, .42], [0, .32], [-.12, .42], [-.24, .42], [-.5, .16], [-.36, -.02], [-.24, .08]];
 const FOLDER = [[-.56, -.4], [.56, -.4], [.56, .28], [.02, .28], [-.1, .42], [-.56, .42]];
 
 const lathe = pts => new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(p => new THREE.Vector2(...p))).getPoints(48), 64);
@@ -17,7 +18,7 @@ const icons = {
   ticket: make(g => { const s = new THREE.Shape(); s.moveTo(-.48, -.27); s.lineTo(.48, -.27); s.lineTo(.48, -.1); s.absarc(.48, 0, .1, -Math.PI / 2, Math.PI / 2, true); s.lineTo(.48, .27); s.lineTo(-.48, .27); s.lineTo(-.48, .1); s.absarc(-.48, 0, .1, Math.PI / 2, -Math.PI / 2, true); s.lineTo(-.48, -.27);
     add(g, puff(s, .05, .03), yellow); for (let i = 0; i < 4; i++) add(g, new THREE.BoxGeometry(.03, .07, .02), navy, .2, -.2 + i * .135, .06); const k = sparkle(.2); k.material = blue; k.position.set(-.13, 0, .08); g.add(k); }, [0, 0, -.25]),
   plane: make(g => { add(g, new THREE.CapsuleGeometry(.13, .6, 12, 32), white); add(g, puff([[-.5, -.16], [0, .12], [.5, -.16], [.5, -.24], [0, -.08], [-.5, -.24]], .02, .025), sky); add(g, puff([[-.2, -.42], [0, -.28], [.2, -.42], [.2, -.47], [0, -.4], [-.2, -.47]], .02, .02), yellow); add(g, new THREE.BoxGeometry(.03, .16, .2), blue, 0, -.34, .14); blob(g, navy, 0, .3, .08, .08, .07, .07); }, [-.35, .2, -.7]),
-  tee: make(g => { add(g, puff([[-.24, -.42], [.24, -.42], [.24, .08], [.36, -.02], [.5, .16], [.24, .42], [.12, .42], [0, .32], [-.12, .42], [-.24, .42], [-.5, .16], [-.36, -.02], [-.24, .08]], .07, .035), yellow); blob(g, blue, 0, .02, .07, .1, .1, .03); }, [0, 0, 0]),
+  tee: make(g => { add(g, puff(TEE, .07, .035), yellow); blob(g, blue, 0, .02, .07, .1, .1, .03); }, [0, 0, 0]),
   football: make(g => { blob(g, white, 0, 0, 0, .45); const v = new THREE.IcosahedronGeometry(1).attributes.position, seen = new Set(); for (let i = 0; i < v.count; i++) { const p = new THREE.Vector3(v.getX(i), v.getY(i), v.getZ(i)), k = p.toArray().map(n => n.toFixed(2)).join(); if (seen.has(k)) continue; seen.add(k); const d = add(g, new THREE.CylinderGeometry(.13, .15, .03, 5), navy); d.position.copy(p).multiplyScalar(.44); d.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1), p); } }, [.3, .2, 0]),
 };
 for (const n of ['ticket', 'plane', 'tee', 'football']) icons[n].children[0].scale.setScalar(1.25);

@@ -1,4 +1,4 @@
-// เซิร์ฟเวอร์ดูงานในเครื่องเท่านั้น ใช้ Node เพราะ macOS บล็อก Python ของระบบไม่ให้อ่านโฟลเดอร์ OneDrive ในแผง preview
+// Local preview only: a tiny static file server with no dependencies
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -9,7 +9,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 
 createServer(async (req, res) => {
   try {
-    const { pathname } = new URL(req.url, 'http://localhost'); // URL ยุบ ../ ให้แล้ว
+    const { pathname } = new URL(req.url, 'http://localhost'); // URL already collapses ../
     const path = decodeURIComponent(pathname);
     if (path.includes('..')) throw new Error('outside root');
     const file = join(root, path.endsWith('/') ? path + 'index.html' : path);

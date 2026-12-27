@@ -1,26 +1,93 @@
-# Web Portfolio
+# Hi, I'm Frame
 
-Portfolio แบบ motion 3D สำหรับสมัครฝึกงานตำแหน่ง Project Manager
+![A small white star in a yellow cap walks through the six pages of the site](media/readme/tour.webp)
 
-## เปิดดู
+This is my portfolio for a Project Manager internship. A small white star in a yellow cap walks you through it: who I am, five projects, a hackathon, an event I ran, and a postcard you can write to me on.
+
+Everything you see in 3D is modelled in code. There are no model files, no stock pictures and no build step.
+
+## Things to play with
+
+Every page has one thing to touch, and no two pages share the same trick.
+
+| Page | Try this |
+| --- | --- |
+| Home | Pull the star and let go. Turn the ring of icons; it is also the menu. Throw the floating toys around. |
+| About | The star stands on my courses. Pull a block and the tower sways, or press **Shake the blocks**. |
+| Projects | Open a drawer or pick a card. The scenery, the colours and the copy all change with it. |
+| Competition | The rain really stops at the umbrella. Drag to tilt it, tap to fold it. |
+| Activities | Tap a station and its crew hops. The megaphone calls all six stations in turn. |
+| Contact | Write on the ruled lines. The button opens your own mail app with the card filled in. |
+
+| | |
+| --- | --- |
+| ![About: the star stands on a pyramid of course blocks](media/readme/about.jpg) | ![Projects: a cabinet with one drawer per project](media/readme/projects.jpg) |
+| ![Competition: an umbrella keeps the copy dry](media/readme/competition.jpg) | ![Activities: six stations with their crews](media/readme/activities.jpg) |
+
+![Contact: a postcard with the star as its stamp](media/readme/contact.jpg)
+
+On a phone the scene moves to the top and the text sits on a white card below it.
+
+![Home, Projects, Competition and Contact on a phone](media/readme/phone.jpg)
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 20.11 or newer for the small preview server, and an internet connection, because Three.js and the font load from their CDNs.
 
 ```bash
 node server.mjs
 ```
 
-แล้วเปิด http://localhost:5180 (เปิดไฟล์ `index.html` ตรง ๆ ฉาก 3D จะไม่ขึ้น และต้องต่อเน็ตเพื่อโหลด Three.js)
+Then open <http://localhost:5180>. Opening `index.html` straight from the disk shows the text but not the 3D scene, because browsers block modules on `file://`.
 
-## ไฟล์
+To publish the site, copy `index.html`, `css`, `js`, `scene` and `media` to any static host. The link preview needs a full web address, so change `media/share.jpg` in the `og:image` tag to the real URL once there is one.
 
-- `index.html` เนื้อหา ข้อความใน `[ ]` คือจุดที่ต้องใส่ข้อมูลจริง
-- `style.css` หน้าตา
-- `scene.js` ฉาก 3D ที่ขยับตามการเลื่อน
-- `server.mjs` เซิร์ฟเวอร์ดูงานในเครื่อง ไม่ใช้ตอนขึ้นเว็บจริง
-- `drafts/` แบบร่าง แนวที่กำลังทำคือ `/drafts/d.html` (ตัวละครดาว `star.js`, ขนกับไอคอน `cast.js`, การเดินเรื่อง `d.js`) ลองเล่นเฉพาะตัวละครที่ `/drafts/star.html` ส่วน a, b, c คือแนวที่ไม่ได้เลือก
-- `assets/` รูป เรซูเม่ และไฟล์ผลงาน
+## Check it
 
-ตรวจฉาก: `/?check` ชื่อแท็บต้องเป็น PASS, `/?p=0.5` หยุดฉากที่ 50%
+| Address | What it does |
+| --- | --- |
+| `/?check` | Runs the scene's own tests. The tab title turns to `PASS` or `FAIL`, and the console lists each result. |
+| `/?at=5.6` | Freezes the picture 5.6 seconds in, just after the intro. Handy for screenshots. |
+| `/#projects` | Skips the intro and goes straight to a page. |
 
-ไลบรารี: Three.js 0.187.0 (MIT) ฟอนต์: Gabarito (Google Fonts, OFL)
+`?check` plays the same 15 seconds of input twice and compares both the numbers and the pixels. It also drags the star, taps it, picks a project card and scrolls to the last page.
 
-บันทึกโครงการอยู่ใน Obsidian: `FRAMEWork/Projects/Peronsal Web Portfolio`
+## How it is built
+
+Plain HTML, CSS and JavaScript, with [Three.js](https://threejs.org) as the only library.
+
+- **The page comes first.** `index.html` holds all the content. If WebGL or the CDN is missing, the scene is left out and the page still reads from top to bottom.
+- **One scene, six pages.** A single canvas sits behind the page. Scrolling moves a number from 0 to 5, and the star, the sets and the ground colour follow it. The number holds still around each page, so nothing moves while you read.
+- **Each page is a set.** The files in `scene/sets` all have the same shape: where the star stands, what can be touched, how to move one step, how to draw. Adding a page means adding a file.
+- **Same input, same picture.** The scene moves in fixed steps of 1/120 second and uses no random numbers. That makes it testable, and it is why scrolling down and back up gives you the same view.
+- **The library cannot change under us.** The version is pinned and the browser checks its hash before running it.
+- **Motion is optional.** There is a pause button on every page. If your system asks for reduced motion, the site starts paused.
+- **The postcard is private.** What you write goes into a `mailto:` link and nowhere else.
+
+## Where things are
+
+```
+index.html          all the content
+css/site.css        colours, type and layout for wide, narrow and sideways screens
+js/                 the page without the scene
+  main.js             starts the page, then loads the scene if it can
+  stops.js            where each page comes to rest
+  picker.js           project cards
+  postcard.js         the postcard and its email
+scene/              the 3D part
+  kit.js              camera, light, pointer, fixed time step, ?check and ?at
+  main.js             the story: how the star moves from page to page
+  star.js             the star: shape, cap, faces, poses
+  cast.js             fur, materials, lettering, small props
+  icons.js            the toy icons
+  sets/               one file per page, plus shared parts
+media/              favicon, share image, pictures for this file
+server.mjs          local preview only
+```
+
+## Credits
+
+- [Three.js](https://github.com/mrdoob/three.js) 0.187.0, MIT licence
+- [Gabarito](https://fonts.google.com/specimen/Gabarito) from Google Fonts, SIL Open Font License 1.1
+
+The star, the icons and the scenery were made for this site.

@@ -3,7 +3,7 @@ import { THREE, H, $, scene, camera, run, clamp, lerp } from './kit.js';
 import { script, sparkle, puff, soft, chrome, BLUE, YELLOW, NAVY, WHITE } from './cast.js';
 import { badges } from './icons.js';
 import { star, outline, rest, live, pose } from './star.js';
-import { stops, low, DOCK, STAGE } from '../js/stops.js';
+import { stops, low, dock, STAGE } from '../js/stops.js';
 import { showProject } from '../js/picker.js';
 import { showPage } from '../js/nav.js';
 import { openStamp } from '../js/postcard.js';
@@ -47,7 +47,7 @@ const compact = narrow => narrow || low.matches;      // both use the smaller ve
 const NAV = 104;      // room for the menu
 function place(i, narrow) {
   const W = canvas.clientWidth, HGT = canvas.clientHeight, u = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / HGT, copy = sections[i].querySelector('.copy'), { box, area } = SETS[i].look(compact(narrow)), left = copy.offsetLeft, right = left + copy.offsetWidth;
-  const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(STAGE * HGT, HGT - DOCK - copy.offsetHeight) - 8] : low.matches ? [left * .13, left * .94, 8, HGT - 70] : area === 'full' ? [W * .01, W * .99, NAV, HGT - 14] : left > W - right ? [W * .02, left - W * .02, NAV, HGT * .97] : [right + W * .02, W * .98, NAV, HGT - 88];
+  const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(STAGE * HGT, HGT - dock(sections[i]) - copy.offsetHeight) - 8] : low.matches ? [left * .13, left * .94, 8, HGT - 70] : area === 'full' ? [W * .01, W * .99, NAV, HGT - 14] : left > W - right ? [W * .02, left - W * .02, NAV, HGT * .97] : [right + W * .02, W * .98, NAV, HGT - 88];
   const k = Math.min((x1 - x0) * u / box.w, (y1 - y0) * u / box.h), mid = (x0 + x1) / 2, gone = narrow || low.matches ? 0 : scrollY - stops(sections)[i].from;      // on wide screens the set travels with its copy, so text never crosses it
   return { x: (mid - W / 2) * u, y: (HGT / 2 - (y0 + y1) / 2 + gone) * u, k, reach: (right - mid) * u / k, side: W / 2 * u / k };      // reach: right edge of the copy, side: edge of the screen, both in the set's own units
 }
@@ -178,7 +178,7 @@ run({
     showPage(page);
     // Narrow screens: the strip under the card takes the ground colour, and holds this page's play button
     const long = stops(sections)[5];      // a postcard taller than the screen also gets the strip, so the button never sits on it
-    corner.classList.toggle('solid', c > .5 && (c < 4.5 || long.to > long.from + 1)); const play = sections[page].querySelector('.play'); now.hidden = !play; now.classList.toggle('dark', page === 4); if (play && now.textContent !== play.textContent) now.textContent = play.textContent;
+    corner.classList.toggle('solid', c > .5 && (c < 4.5 || long.to > long.from + 1) && !!sections[page].querySelector('.play')); const play = sections[page].querySelector('.play'); now.hidden = !play; now.classList.toggle('dark', page === 4); if (play && now.textContent !== play.textContent) now.textContent = play.textContent;
     if (chosen !== s.sel) showProject(chosen = s.sel);
   },
   act: a => a === 'skip' ? 'skip' : a === 'now' ? { set: Math.round(chapter()), hit: -1 } : /^p\d$/.test(a) ? Number(a.slice(1)) : { set: IDS.indexOf(a), hit: -1 },

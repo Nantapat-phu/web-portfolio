@@ -70,8 +70,6 @@ export function run({ box, make, step, draw, targets, say, act, tap, test }) {
   for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(n, drop);
   canvas.addEventListener('pointerleave', () => { input.near = false; input.over = -1; });
   for (const b of document.querySelectorAll('[data-act]')) b.addEventListener('click', () => input.events.push(act(b.dataset.act)));
-  const pause = $('#pause'), label = () => { pause.textContent = input.paused ? 'Play motion' : 'Pause motion'; document.body.classList.toggle('paused', input.paused); };
-  pause.addEventListener('click', () => { input.paused = !input.paused; label(); }); label();
 
   const advance = (s, i) => {
     if (!i.paused) s.t = (s.t + H) % 10;                 // idle motion loops every 10 seconds

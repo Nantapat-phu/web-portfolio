@@ -3,7 +3,7 @@
   --navy: #0b1f5c; --blue: #1b5cff; --deep: #1239b0; --pale: #cfe4ff; --yellow: #ffcf24; --white: #fff;
   --ink: var(--navy); --panel: inset 0 -5px 0 #d3e2fb, 0 5px 0 #0b2a80;      /* the edge that makes a white slab look thick */
   --text: 1.0625rem; --small: .9375rem;
-  --dock: 84px;                       /* strip under the cards on narrow screens, also read by js/stops.js */
+  --dock: 84px;                       /* strip under the cards on narrow screens for the button of the page, see dock() in js/stops.js */
 }
 * { box-sizing: border-box; margin: 0; }
 body { background: #8fcbff; color: var(--ink); font: 400 1.1875rem/1.55 Gabarito, system-ui, sans-serif; overflow-x: clip; }
@@ -78,11 +78,11 @@ button:hover, .go:hover { background: #ffdc5c; } button:active, .go:active { tra
 #copy { min-height: 44px; padding: .5rem .8rem; font-size: var(--small); background: #e3eeff; } #copy:hover, #send:hover { background: #cfe0fb; } #send:hover { background: #ffdc5c; } .to { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; }
 
 /* Fixed controls */
-.corner { position: fixed; z-index: 4; right: 5vw; bottom: 1.25rem; } .corner #pause, .corner #skip { background: #fff; color: var(--navy); box-shadow: inset 0 -4px 0 #d3e2fb; } .corner button:hover { background: #dbe7ff; } .corner #now { display: none; }
+.corner { position: fixed; z-index: 4; right: 5vw; bottom: 1.25rem; } .corner #skip { background: #fff; color: var(--navy); box-shadow: inset 0 -4px 0 #d3e2fb; } .corner button:hover { background: #dbe7ff; } .corner #now { display: none; }
 /* Mouse pointer: a blue arrow on a yellow edge. Over anything you can press or drag the two colours swap. Text fields keep the normal one */
 html { cursor: url(../media/cursor.png) 3 3, auto; cursor: image-set(url(../media/cursor.png) 1x, url(../media/cursor@2x.png) 2x) 3 3, auto; }
 a, button, canvas.on, canvas.held { cursor: url(../media/cursor-link.png) 3 3, pointer; cursor: image-set(url(../media/cursor-link.png) 1x, url(../media/cursor-link@2x.png) 2x) 3 3, pointer; }
-.opening nav, .opening section { visibility: hidden; } body:not(.opening) #skip, body:not([data-scene]) #skip, .opening #pause { display: none; } .opening { overflow: hidden; }
+.opening nav, .opening section { visibility: hidden; } body:not(.opening) #skip, body:not([data-scene]) #skip { display: none; } .opening { overflow: hidden; }
 output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #tags span { position: fixed; z-index: 3; left: 0; top: 0; padding: .4rem .8rem .55rem; border-radius: 12px; background: #fff; box-shadow: inset 0 -4px 0 #d3e2fb; font-weight: 600; font-size: 1rem; line-height: 1.3; pointer-events: none; transition: opacity .15s; }
 @media (prefers-reduced-motion: no-preference) { body:not(.opening) #home .copy > * { animation: rise .55s cubic-bezier(.2, .8, .3, 1) both; } #home .copy > :nth-child(n + 2) { animation-delay: .08s !important; } }
@@ -98,11 +98,11 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   .postcard { padding: 1.6rem 2.2rem; row-gap: .7rem; } .stamp { width: 10rem; } .postcard textarea { min-height: 11.25rem; }
 }
 @media (min-aspect-ratio: 11/10) and (max-height: 700px), (min-aspect-ratio: 11/10) and (max-width: 1150px) {
-  .postcard { width: min(86vw, 55rem); }      /* keeps the card clear of the pause button */
+  .postcard { width: min(86vw, 55rem); }      /* leaves room for the toys at the sides */
   #activities .copy { margin-top: calc(17.5svh + 6.8rem); } #activities .facts { font-size: .9375rem; } #activities .facts div { padding: .35rem 0; }      /* and the list clear of the megaphone */
 }
-/* Narrow and low screens (same queries as js/stops.js): the copy moves onto a white card and its button goes next to the pause button */
-/* A laptop window with toolbars: tighter panels, so none reaches the menu or the Pause button */
+/* Narrow and low screens (same queries as js/stops.js): the copy moves onto a white card and its button goes to the bottom of the screen */
+/* A laptop window with toolbars: tighter panels, so none reaches the menu */
 @media (min-aspect-ratio: 11/10) and (max-height: 700px) {
   section:not(#home, #activities) .copy { padding: 1.1rem 1.4rem 1.3rem; } .copy h2, #competition h2 { font-size: 2.3rem; } #competition .copy { font-size: .9375rem; padding: .8rem 1.3rem 1rem; } #competition .facts div { padding-block: .35rem; } #competition .play { margin-top: .7rem; min-height: 44px; padding-block: .6rem; } .corner { right: auto; left: 1rem; bottom: .75rem; }
 }
@@ -116,6 +116,7 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
 }
 /* Narrow or upright: the scene on top, the card below, the buttons in a strip under it */
 @media (max-aspect-ratio: 11/10), (max-width: 767px) and (min-height: 601px) {
+  #projects, #contact { --dock: 20px; }      /* no button there */
   section { align-items: end; padding: 46svh .75rem calc(17.5svh + var(--dock)); }
   #home { padding: 0 .75rem; } #home .copy { --top: calc(100svh - 15rem); height: calc(15rem - 1.2rem); display: flex; flex-direction: column; justify-content: space-between; } #home .card { padding: .7rem .75rem .5rem; margin-top: auto; } #home .card, #home .card .me { font-size: clamp(.92rem, 4.35vw, 1.0625rem); } #home .me { gap: 0 .8rem; } #home .go { align-self: flex-start; margin-left: .25rem; }      /* the button shares a row with Pause motion */
   /* Not quite opaque: a fully opaque strip over the canvas makes Chromium's compositor trim the wrong edge of the picture */
@@ -135,9 +136,9 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
 /* Low: a phone on its side or a small window. Scene on the left, card on the right */
 @media (min-aspect-ratio: 11/10) and (max-height: 600px), (min-aspect-ratio: 11/10) and (min-width: 768px) and (max-width: 1000px) {
   section:not(#home) { padding: 20svh 2vw 20svh 0; } section:not(#home) .copy, #competition .copy, #activities .copy { width: 50vw; justify-self: end; }
-  .corner { right: 50vw; height: 70px; padding: 0 .75rem; gap: .5rem; pointer-events: none; } .corner button { pointer-events: auto; white-space: nowrap; font-size: 1rem; padding-inline: .9rem; } .corner #pause, .corner #skip { margin-right: auto; } .corner #now:not([hidden]) { margin-right: 0; }
+  .corner { right: 50vw; height: 70px; padding: 0 .75rem; gap: .5rem; pointer-events: none; } .corner button { pointer-events: auto; white-space: nowrap; font-size: 1rem; padding-inline: .9rem; } .corner #skip { margin-right: auto; } .corner #now:not([hidden]) { margin-inline: auto; }
   .lift { justify-self: end; } .postcard { width: min(100vw - 12.5rem, 55rem); }
 }
 /* No WebGL or no Three.js: the same pages on plain grounds */
-.flat canvas, .flat #pause, .flat .play, .flat .corner { display: none; } .flat section { background: var(--pale); min-height: 0; padding-block: 6rem; } .flat #home { background: var(--pale); padding-top: 8rem; } .flat #home .copy { position: static; margin: 0; } .flat #home h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 4rem; } .flat .copy { margin: 0 auto !important; justify-self: center !important; width: min(88vw, 44rem) !important; } .flat #activities .copy { display: block; } .flat #activities .facts { margin-top: 1.4rem; }
+.flat canvas, .flat .play, .flat .corner { display: none; } .flat section { background: var(--pale); min-height: 0; padding-block: 6rem; } .flat #home { background: var(--pale); padding-top: 8rem; } .flat #home .copy { position: static; margin: 0; } .flat #home h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 4rem; } .flat .copy { margin: 0 auto !important; justify-self: center !important; width: min(88vw, 44rem) !important; } .flat #activities .copy { display: block; } .flat #activities .facts { margin-top: 1.4rem; }
 .flat #projects:not(.picked) .cards { display: none; }      /* no script: all five projects are listed, so there is nothing to pick */

@@ -104,7 +104,7 @@ const free = () => { jumping = false; };
 for (const e of ['scrollend', 'wheel', 'touchmove']) addEventListener(e, free, { passive: true });
 addEventListener('scroll', () => { const d = scrollY - last; if (Math.abs(d) < 4) return; last = scrollY; document.body.classList.toggle('menu', scrollY > innerHeight * .5 && (jumping || d < 0)); }, { passive: true });
 document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) jumping = true; });
-// Signals from the postcard: the star hops along while someone writes, and does a trick when the card is opened as an email
+// Signals from the postcard: the star hops along while someone writes, and does a trick when the card is sent
 const queue = []; $('#note').addEventListener('input', () => queue.push('hop')); addEventListener('posted', () => queue.push('poke'));
 const corner = $('.corner'), now = $('#now');
 let chosen = 0;

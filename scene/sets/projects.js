@@ -4,7 +4,6 @@ import { add, blob, puff, soft, tube, BLUE, YELLOW, NAVY, WHITE } from '../cast.
 import { round, TEE } from '../icons.js';
 import { brick, slab, pop, back } from './parts.js';
 const PI = Math.PI;
-export const GROUNDS = [BLUE, '#e9f2ff', '#a5d2ff', NAVY, YELLOW];      // same values as --paper in css/site.css
 const FLOORS = ['#1746c4', '#ffffff', '#e8f4ff', '#1b5cff', '#ffe48a'].map(c => new THREE.Color(c));
 const FLOOR = -2.55, SHIFT = .85;      // SHIFT: the scenery stands left of the middle, so the icon has room on the right
 

@@ -11,10 +11,14 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; touch
 canvas.on { cursor: grab; } canvas.held { cursor: grabbing; }
 
 /* Menu: a plain white slab with thickness, hidden until an icon is pressed, the page scrolls up, or Tab reaches it */
-nav { position: fixed; z-index: 4; top: 1rem; left: 50%; max-width: calc(100vw - 1.5rem); display: flex; gap: .2rem; padding: .35rem .35rem calc(.35rem + 5px); border-radius: 18px; overflow-x: auto; scrollbar-width: none; background: #fff; color: var(--navy); box-shadow: inset 0 -5px 0 #d3e2fb, 0 5px 0 #0b2a80, 0 14px 22px #0b1f5c40; transform: translate(-50%, -180%); transition: transform .32s cubic-bezier(.4, 0, .8, .4); }
+/* Menu: names above a dotted path, with the star standing on the current page (js/nav.js). --step is the width of one stop, --at the current one */
+nav { --step: min(140px, calc((100vw - 11rem) / 5)); position: fixed; z-index: 4; top: 14px; left: 50%; display: flex; padding: 0 8px 5px; border-radius: 18px; background: #fff; box-shadow: var(--panel); transform: translate(-50%, -180%); transition: transform .32s cubic-bezier(.4, 0, .8, .4); }
 .menu nav, nav:focus-within, .flat nav { transform: translate(-50%, 0); transition: transform .45s cubic-bezier(.2, 1.3, .4, 1); }
-nav a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 13px; color: inherit; font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
-nav a:hover { background: #e6effd; } nav a[aria-current] { background: var(--yellow); box-shadow: inset 0 3px 0 #dba400; } nav a:active { background: #d3e2fb; } nav a:focus-visible { outline-offset: -4px; }
+nav a { position: relative; width: var(--step); height: 78px; padding-top: 12px; border-radius: 14px; color: inherit; font-weight: 600; font-size: 1rem; line-height: 1.2; text-align: center; text-decoration: none; }
+nav::before { content: ""; position: absolute; top: 53px; left: calc(8px + var(--step) / 2); right: calc(8px + var(--step) / 2); border-top: 4px dotted #8cbcff; }
+nav a::after { content: ""; position: absolute; box-sizing: border-box; left: calc(50% - 9px); top: 46px; width: 18px; height: 18px; border-radius: 50%; border: 4px solid var(--blue); background: #fff; }
+nav a:hover::after { background: var(--blue); } nav a[aria-current] { font-weight: 800; } nav a:hover { color: #1746c4; } nav a:focus-visible { outline-offset: -4px; }
+.walker { display: none; --size: 64px; position: absolute; left: calc(8px + var(--step) / 2 - var(--size) / 2); top: 28px; width: var(--size); height: var(--size); background: url(../media/star-walk.webp) 0 0 / 600% 300%; pointer-events: none; transform: translateX(calc(var(--step) * var(--at))); transition: transform .7s cubic-bezier(.4, 0, .2, 1); } nav:has([aria-current]) .walker { display: block; }
 
 /* Logo: the way back home, top left on every page but home (js/logo.js sets .away) */
 #logo { position: fixed; z-index: 4; top: 1rem; left: clamp(.75rem, 2vw, 2rem); display: block; border-radius: 15px; box-shadow: 0 0 0 3px #fff, 0 6px 0 #0b2a80, 0 10px 18px #0b1f5c40; visibility: hidden; transform: translateY(-180%); transition: transform .32s cubic-bezier(.4, 0, .8, .4), visibility 0s .32s; }
@@ -75,7 +79,7 @@ button:hover, .go:hover { background: #ffdc5c; } button:active, .go:active { tra
 #send:disabled { background: #e3eeff; cursor: progress; } #copy { min-height: 44px; padding: .5rem .8rem; font-size: var(--small); background: #e3eeff; } #copy:hover, #send:hover { background: #cfe0fb; } #send:hover { background: #ffdc5c; } .to { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; }
 
 /* Fixed controls */
-.corner { position: fixed; z-index: 4; right: 5vw; bottom: 1.25rem; } .corner #pause, .corner #skip { background: #fff; color: var(--navy); } .corner button:hover { background: #dbe7ff; } .corner #now { display: none; }
+.corner { position: fixed; z-index: 4; right: 5vw; bottom: 1.25rem; } .corner #pause, .corner #skip { background: #fff; color: var(--navy); box-shadow: inset 0 -4px 0 #d3e2fb; } .corner button:hover { background: #dbe7ff; } .corner #now { display: none; }
 /* The star cursor (js/cursor.js). The arrow marks the exact spot, the star keeps it company */
 #buddy { position: fixed; z-index: 9; left: 0; top: 0; pointer-events: none; visibility: hidden; color: var(--navy); font-weight: 800; line-height: 1; } .star-cursor #buddy { visibility: visible; }
 .star-cursor, .star-cursor *:not(input, textarea) { cursor: none !important; }
@@ -90,10 +94,14 @@ button:hover, .go:hover { background: #ffdc5c; } button:active, .go:active { tra
 output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #tags span { position: fixed; z-index: 3; left: 0; top: 0; padding: .4rem .8rem .55rem; border-radius: 12px; background: #fff; box-shadow: inset 0 -4px 0 #d3e2fb; font-weight: 600; font-size: 1rem; line-height: 1.3; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { body:not(.opening) #home .copy > * { animation: rise .55s cubic-bezier(.2, .8, .3, 1) both; } #home .copy > :nth-child(n + 2) { animation-delay: .08s !important; } }
-@media (prefers-reduced-motion: reduce) { #buddy .zzz i { animation: none; } #buddy .body { transition: none; } nav, .menu nav, #logo, .away #logo { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .walker { transition: none; } #buddy .zzz i { animation: none; } #buddy .body { transition: none; } nav, .menu nav, #logo, .away #logo { transition: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
 
 /* Big monitors: grow the type with the screen, or it looks lost beside the scene */
+/* Low windows: one line, with the star in front of the current name */
+@media (min-aspect-ratio: 11/10) and (max-height: 760px) {
+  nav { top: 10px; } nav a { height: 48px; padding: 14px 0 0 30px; } nav::before, nav a::after { display: none; } .walker { --size: 42px; left: 6px; top: 1px; }
+}
 @media (min-width: 1600px) and (min-height: 900px) and (min-aspect-ratio: 11/10) { html { font-size: clamp(16px, 16px + (100vw - 1600px) * .0125, 24px); } }
 /* Large screens held on their side but short: tighten type so the copy still fits */
 @media (min-aspect-ratio: 11/10) and (max-height: 860px), (min-aspect-ratio: 11/10) and (max-width: 1150px) {
@@ -106,13 +114,17 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   #activities .copy { margin-top: calc(17.5svh + 6.8rem); } #activities .facts { font-size: .9375rem; } #activities .facts div { padding: .35rem 0; }      /* and the list clear of the megaphone */
 }
 /* Narrow and low screens (same queries as js/stops.js): the copy moves onto a white card and its button goes next to the pause button */
+/* A laptop window with toolbars: tighter panels, so none reaches the menu or the Pause button */
+@media (min-aspect-ratio: 11/10) and (max-height: 700px) {
+  section:not(#home, #activities) .copy { padding: 1.1rem 1.4rem 1.3rem; } .copy h2, #competition h2 { font-size: 2.3rem; } #competition .copy { font-size: .9375rem; padding: .8rem 1.3rem 1rem; } #competition .facts div { padding-block: .35rem; } #competition .play { margin-top: .7rem; min-height: 44px; padding-block: .6rem; } .corner { right: auto; left: 1rem; bottom: .75rem; }
+}
 @media (max-width: 1000px), (max-aspect-ratio: 11/10), (max-height: 600px) {
   section:not(#home) .copy, #competition .copy, #activities .copy { position: relative; width: 100%; max-width: none; margin: 0; align-self: end; justify-self: stretch; display: block; background: #fff; border-radius: 18px; box-shadow: var(--panel); padding: 1.25rem 1.25rem 1.5rem; font-size: 1.0625rem; line-height: 1.45; }
   .copy p, #competition .copy p { margin-top: .6rem; max-width: 64ch; } .facts, #activities .facts, #competition .facts { margin-top: .8rem; font-size: 1rem; line-height: 1.4; } .facts div, #competition .facts div { padding: .45rem 0; grid-template-columns: 4.4rem minmax(0, 1fr); }
   h2, #competition h2 { font-size: 2rem; }
   .copy .play { display: none; } #activities .copy > * { background: none; box-shadow: none; padding: 0; }
   .cards { display: flex; overflow-x: auto; margin: 0 -1.25rem 1rem; padding: .5rem 1.25rem 0; scrollbar-width: none; } .cards button { flex: 0 0 7.4rem; min-height: 4rem; }
-  .corner { left: 0; right: 0; bottom: 0; height: var(--dock); padding: 0 1rem; display: flex; align-items: center; justify-content: flex-end; gap: .75rem; } .corner #now:not([hidden]) { display: block; margin-right: auto; }
+  .corner { left: 0; right: 0; bottom: 0; height: var(--dock); padding: 0 1rem; display: flex; align-items: center; justify-content: flex-end; gap: .75rem; } .corner:not(.solid) { pointer-events: none; } .corner button { pointer-events: auto; } .corner #now:not([hidden]) { display: block; margin-right: auto; }
 }
 /* Narrow or upright: the scene on top, the card below, the buttons in a strip under it */
 @media (max-aspect-ratio: 11/10), (max-width: 767px) and (min-height: 601px) {
@@ -123,7 +135,9 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   #contact { align-items: center; padding: calc(17.5svh + 1rem) .75rem calc(17.5svh + var(--dock)); }
 }
 @media (max-width: 767px) {
-  #logo img { width: 44px; height: 44px; } nav { left: calc(.75rem + 44px + .5rem); gap: 0; max-width: calc(100vw - 44px - 1.75rem); transform: translate(0, -180%); } .menu nav, nav:focus-within, .flat nav { transform: none; } nav a { padding: 0 .31rem; font-size: .8125rem; }
+  #logo img { width: 44px; height: 44px; } nav { --step: calc((100vw - 44px - 2.25rem - 6px) / 5); padding: 0 3px 5px; left: calc(.75rem + 44px + .75rem); transform: translate(0, -180%); } .menu nav, nav:focus-within, .flat nav { transform: none; }
+  /* room for one name at a time: the current page's, in the middle */
+  nav a { position: static; padding: 0; display: grid; place-items: end center; } nav a::after { position: relative; left: auto; top: auto; margin-bottom: 14px; } nav a span { position: absolute; top: 9px; left: 0; right: 0; font-size: 1.0625rem; opacity: 0; } nav a[aria-current] span { opacity: 1; } nav::before { left: calc(3px + var(--step) / 2); right: calc(3px + var(--step) / 2); } .walker { --size: 58px; left: calc(3px + var(--step) / 2 - var(--size) / 2); top: 31px; }
   .postcard { width: calc(100vw - 1.5rem); padding: .9rem .9rem .8rem; grid-template-columns: 1fr auto; grid-template-areas: "head stamp" "message message" "address address"; gap: .8rem 1rem; } .postcard h2 { font-size: 2rem; } .postcard header { align-self: start; } .postcard header p { font-size: 1rem; }
   .stamp { width: 5.6rem; } .postcard textarea { flex: none; height: 11.25rem; } .address { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: .5rem .9rem; } .address > :not(.from) { grid-column: 1 / -1; } #said { min-height: 1.4em; }
 }

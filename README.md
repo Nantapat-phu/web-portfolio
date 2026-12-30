@@ -14,7 +14,7 @@ Every page has one thing to touch, and no two pages share the same trick.
 | --- | --- |
 | Home | Pull the star and let go. Turn the ring of icons; it is also the menu. Throw the floating toys around. |
 | About | The star stands on my courses. Pull a block and the tower sways, or press **Shake the blocks**. |
-| Projects | Open a drawer or pick a card. The scenery, the colours and the copy all change with it. |
+| Projects | Pick a card. The scenery, the colours and the copy all change with it. |
 | Competition | The rain really stops at the umbrella. Drag to tilt it, tap to fold it. |
 | Activities | Tap a station and its crew hops. The megaphone calls all six stations in turn. |
 | Contact | Write on the ruled lines. The button sends the card straight to my inbox. |

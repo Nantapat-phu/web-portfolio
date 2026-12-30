@@ -37,7 +37,7 @@ Money Pocker keeps its savings in a piggy bank. Thai Ticket Major has seats to b
 | [Thai Ticket Major](https://nantapat-phu.github.io/web-portfolio/#thai-ticket-major) | Project manager, team of 5 | A database design in third normal form with a full data dictionary. A study exercise, not work for the company |
 | [Ananta Airport](https://nantapat-phu.github.io/web-portfolio/#ananta-airport) | Project manager, team of 6 | 67 functional and 12 non-functional requirements, diagrams, a mock-up and test cases |
 | [SAITOR](https://nantapat-phu.github.io/web-portfolio/#saitor) | Project manager, team of 5 | A working second-hand fashion app, released function by function |
-| [BookMatch](https://nantapat-phu.github.io/web-portfolio/#bookmatch) | Project manager, team of 6 | A business plan and a clickable prototype in Thai and English |
+| [BookMatch](https://nantapat-phu.github.io/web-portfolio/#bookmatch) | Assistant project manager, team of 6 | A business plan and a clickable prototype in Thai and English |
 | [MUbrella](https://nantapat-phu.github.io/web-portfolio/#mubrella) | Project manager and team lead | Appreciation Award at Mahidol Hackathon 2026 |
 | [Freshman welcome event](https://nantapat-phu.github.io/web-portfolio/#freshman-event) | Head of activities | Six game stations, run by a crew of more than 50 |
 

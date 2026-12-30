@@ -17,7 +17,7 @@ Every page has one thing to touch, and no two pages share the same trick.
 | Projects | Open a drawer or pick a card. The scenery, the colours and the copy all change with it. |
 | Competition | The rain really stops at the umbrella. Drag to tilt it, tap to fold it. |
 | Activities | Tap a station and its crew hops. The megaphone calls all six stations in turn. |
-| Contact | Write on the ruled lines. The button opens your own mail app with the card filled in. |
+| Contact | Write on the ruled lines. The button sends the card straight to my inbox. |
 
 | | |
 | --- | --- |
@@ -40,7 +40,7 @@ node server.mjs
 
 Then open <http://localhost:5180>. Opening `index.html` straight from the disk shows the text but not the 3D scene, because browsers block modules on `file://`.
 
-To publish the site, copy `index.html`, `css`, `js`, `scene` and `media` to any static host. The link preview needs a full web address, so change `media/share.jpg` in the `og:image` tag to the real URL once there is one.
+To publish the site, copy `index.html`, `css`, `js`, `scene` and `media` to any static host. This copy is set up for GitHub Pages at <https://nantapat-phu.github.io/web-portfolio/>. If it moves, change the address in the two `og:` tags in `index.html`, because link previews need a full web address.
 
 ## Check it
 
@@ -62,7 +62,7 @@ Plain HTML, CSS and JavaScript, with [Three.js](https://threejs.org) as the only
 - **Same input, same picture.** The scene moves in fixed steps of 1/120 second and uses no random numbers. That makes it testable, and it is why scrolling down and back up gives you the same view.
 - **The library cannot change under us.** The version is pinned and the browser checks its hash before running it.
 - **Motion is optional.** There is a pause button on every page. If your system asks for reduced motion, the site starts paused.
-- **The postcard is private.** What you write goes into a `mailto:` link and nowhere else.
+- **The postcard is sent by a service.** A static site cannot send email, so [FormSubmit](https://formsubmit.co) receives the message, name and address on the card and passes them on to me. If it cannot be reached, the card opens in your own mail app instead.
 
 ## Where things are
 
@@ -73,6 +73,7 @@ js/                 the page without the scene
   main.js             starts the page, then loads the scene if it can
   stops.js            where each page comes to rest
   picker.js           project cards
+  logo.js             the logo that leads back home
   postcard.js         the postcard and its email
 scene/              the 3D part
   kit.js              camera, light, pointer, fixed time step, ?check and ?at

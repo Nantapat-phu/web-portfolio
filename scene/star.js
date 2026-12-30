@@ -64,7 +64,7 @@ export function star() {
   const grin = new THREE.Group(); grin.position.set(0, -.185, 0); face.add(grin);
   mouth(grin);
 
-  const cap = new THREE.Group(), worn = hat(); cap.add(worn); worn.rotation.set(.2, .13, 0, 'YXZ'); root.add(cap);          // worn slightly to one side
+  const cap = new THREE.Group(), worn = hat(); cap.add(worn); worn.rotation.set(.2, 0, 0, 'YXZ'); root.add(cap);          // tipped back a little, the letters face the front
 
   // Little stars that burst out on a tap; enough for four quick taps
   const pops = new THREE.Group(), five = puff(Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + i * TAU / 10, r = i % 2 ? .5 : .95; return [r * Math.cos(a), r * Math.sin(a)]; }), .16, .16), tints = [soft(YELLOW), soft(WHITE), soft('#8cbcff')];

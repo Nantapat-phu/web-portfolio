@@ -86,7 +86,7 @@ const GROUND = [BLUE, '#cfe4ff', BLUE, '#1239b0', YELLOW, BLUE].map(c => new THR
 // Blue mixed straight into yellow turns to mud, and pale into blue turns violet. So blue and yellow meet the way a morning sky does, and the rest bends through sky blue.
 const PALE = new THREE.Color('#dcecff'), SKY = new THREE.Color('#7db8ff'), DAWN = ['#6cadff', '#dcecff', '#fff0ad'].map(c => new THREE.Color(c)), yellowish = k => k.r - k.b > .3, bend = (color, via, f) => color.lerp(via, 3.4 * f * (1 - f));
 function dawn(color, a, b, f) { const way = yellowish(b) ? [a, ...DAWN, b] : [a, ...[...DAWN].reverse(), b], i = Math.min(3, Math.floor(f * 4)); color.lerpColors(way[i], way[i + 1], f * 4 - i); }
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, skip = calm || location.hash.length > 1;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, skip = !document.body.classList.contains('opening');      // index.html decides whether the intro plays
 
 // Scroll position as a page number 0..5. It holds still around every resting point, so the scene is calm while people read.
 function chapter() {

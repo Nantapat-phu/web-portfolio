@@ -1,96 +1,114 @@
-# Hi, I'm Frame
+<p align="center">
+  <a href="https://nantapat-phu.github.io/web-portfolio/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/readme/wordmark-dark.svg">
+    <img src="media/readme/wordmark-light.svg" alt="Nantapat Phudanngua" width="440">
+  </picture></a>
+</p>
 
-![A small white star in a yellow cap walks through the six pages of the site](media/readme/tour.webp)
+<p align="center">
+  <a href="https://nantapat-phu.github.io/web-portfolio/"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/readme/cover.jpg">
+    <img src="media/readme/tour.webp" alt="A small white star in a yellow PM cap walks through the site: hello, a pass with my courses, five projects, an umbrella in the rain, six game stations and a postcard." width="100%">
+  </picture></a>
+</p>
 
-This is my portfolio for a Project Manager internship. A small white star in a yellow cap walks you through it: who I am, five projects, a hackathon, an event I ran, and a postcard you can write to me on.
+<p align="center">
+  <a href="https://nantapat-phu.github.io/web-portfolio/"><b>Open the portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://nantapat-phu.github.io/web-portfolio/#projects">Projects</a> &nbsp;·&nbsp;
+  <a href="https://nantapat-phu.github.io/web-portfolio/#competition">Competition</a> &nbsp;·&nbsp;
+  <a href="https://nantapat-phu.github.io/web-portfolio/#activities">Activities</a> &nbsp;·&nbsp;
+  <a href="#how-it-is-built">How it is built</a> &nbsp;·&nbsp;
+  <a href="https://nantapat-phu.github.io/web-portfolio/#contact">Write to me</a>
+</p>
 
-Everything you see in 3D is modelled in code. There are no model files, no stock pictures and no build step.
+Hi, I'm Frame. I study ICT at Mahidol University and I'm looking for a Project Manager internship. This is my portfolio, and the star in the PM cap is your guide.
 
-## Things to play with
+It walks from page to page as you scroll: who I am, five projects, a hackathon, an event I ran, and a postcard you can write to me on. Everything in 3D is modelled in code, with no model files.
 
-Every page has one thing to touch, and no two pages share the same trick. The mouse pointer is a blue arrow that turns yellow over anything you can press or drag. Tap an empty bit of sky too.
+## Every project gets its own stage
 
-| Page | Try this |
-| --- | --- |
-| Home | Pull the star and let go. Turn the ring of icons; it is also the menu. Throw the floating toys around. |
-| About | The star stands on my courses. Pull a block and the tower sways, or press **Shake the blocks**. |
-| Projects | Pick a card and the whole scene changes. Feed the piggy bank, book a seat, send the plane round, tap the box of shirts, find a time that suits everyone. Coins, tables, clouds and shirts can be pulled. |
-| Competition | The rain really stops at the umbrella. Drag to tilt it, tap to fold it. |
-| Activities | Tap a station and its crew hops. The megaphone calls all six stations in turn. |
-| Contact | Write on the ruled lines. The button opens the card in Gmail, ready to send to me. |
+<a href="https://nantapat-phu.github.io/web-portfolio/#projects"><img src="media/readme/stages.jpg" alt="The star on five stages: coins and a piggy bank for Money Pocker, database tables and seats for Thai Ticket Major, a control tower and suitcases for Ananta Airport, a rail of shirts for SAITOR, and a goal with a week board for BookMatch" width="100%"></a>
 
-| | |
-| --- | --- |
-| ![About: the star stands on a pyramid of course blocks](media/readme/about.jpg) | ![Projects: the star between stacks of coins, beside the project cards](media/readme/projects.jpg) |
-| ![Competition: an umbrella keeps the copy dry](media/readme/competition.jpg) | ![Activities: six stations with their crews](media/readme/activities.jpg) |
+Money Pocker keeps its savings in a piggy bank. Thai Ticket Major has seats to book, Ananta Airport has a plane that takes off, SAITOR has a rail of second-hand shirts, and BookMatch has a goal to shoot at. Try pressing them.
 
-![Contact: a postcard with the star as its stamp](media/readme/contact.jpg)
+| Project | My role | What came out of it |
+|---|---|---|
+| [Money Pocker](https://nantapat-phu.github.io/web-portfolio/#money-pocker) | Owner and project manager | A live web app, taken all the way from a project charter ([code](https://github.com/Nantapat-phu/money-pocker)) |
+| [Thai Ticket Major](https://nantapat-phu.github.io/web-portfolio/#thai-ticket-major) | Project manager, team of 5 | A database design in third normal form with a full data dictionary. A study exercise, not work for the company |
+| [Ananta Airport](https://nantapat-phu.github.io/web-portfolio/#ananta-airport) | Project manager, team of 6 | 67 functional and 12 non-functional requirements, diagrams, a mock-up and test cases |
+| [SAITOR](https://nantapat-phu.github.io/web-portfolio/#saitor) | Project manager, team of 5 | A working second-hand fashion app, released function by function |
+| [BookMatch](https://nantapat-phu.github.io/web-portfolio/#bookmatch) | Project manager, team of 6 | A business plan and a clickable prototype in Thai and English |
+| [MUbrella](https://nantapat-phu.github.io/web-portfolio/#mubrella) | Project manager and team lead | Appreciation Award at Mahidol Hackathon 2026 |
+| [Freshman welcome event](https://nantapat-phu.github.io/web-portfolio/#freshman-event) | Head of activities | Six game stations, run by a crew of more than 50 |
 
-On a phone the scene moves to the top and the text sits on a white panel below it.
+## Then there is the work behind it
 
-![Home, Projects, Competition and Contact on a phone](media/readme/phone.jpg)
+<a href="https://nantapat-phu.github.io/web-portfolio/#money-pocker"><img src="media/readme/case.jpg" alt="The Money Pocker page: the project, my role, the result and the tools on the left, and a screen from the app with a short explanation on the right" width="100%"></a>
 
-## Run it
+**View project** clears the stage and shows what we made: diagrams, screens, boards, slides and results. The project stays on the left while the work scrolls past on the right.
 
-You need [Node.js](https://nodejs.org) 20.11 or newer for the small preview server, and an internet connection, because Three.js and the font load from their CDNs.
+## Out of the rain
 
-```bash
-node server.mjs
-```
+<a href="https://nantapat-phu.github.io/web-portfolio/#competition"><img src="media/readme/mubrella.jpg" alt="The MUbrella page: a large yellow and white umbrella keeps the star and the text dry. A yellow label says Appreciation Award, one of 10 teams in the final pitch" width="100%"></a>
 
-Then open <http://localhost:5180>. Opening `index.html` straight from the disk shows the text but not the 3D scene, because browsers block modules on `file://`.
+MUbrella is an umbrella-sharing idea for the campus. We were one of 10 teams in the final pitch and took home an Appreciation Award. On the page, the rain really stops at the umbrella. Drag to tilt it, or tap to fold it and see what happens.
 
-To publish the site, copy `index.html`, `css`, `js`, `scene` and `media` to any static host. This copy is set up for GitHub Pages at <https://nantapat-phu.github.io/web-portfolio/>. If it moves, change the address in the two `og:` tags in `index.html`, because link previews need a full web address.
+## Six games, more than 50 crew
 
-## Check it
+<a href="https://nantapat-phu.github.io/web-portfolio/#activities"><img src="media/readme/activities.jpg" alt="The Activities page: the star with a megaphone behind six game stations, each with its own crew" width="100%"></a>
 
-| Address | What it does |
-| --- | --- |
-| `/?check` | Runs the scene's own tests. The tab title turns to `PASS` or `FAIL`, and the console lists each result. |
-| `/?at=5.6` | Freezes the picture 5.6 seconds in, just after the intro. Handy for screenshots. |
-| `/#projects` | Skips the intro and goes straight to a page. |
+I was the only head of activities for our freshman welcome event. Tap a station and its crew hops. The megaphone calls all six.
 
-`?check` plays the same 15 seconds of input twice and compares both the numbers and the pixels. It also drags the star, taps it, picks a project card and scrolls to the last page.
+## On a phone
+
+<img src="media/readme/phones.jpg" alt="Three phones showing the home page, a project and the postcard" width="100%">
+
+The stage moves to the top and the text sits below it, within reach of a thumb. The postcard opens as a finished email. You still press Send yourself, and nothing you write passes through another service.
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript, with [Three.js](https://threejs.org) as the only library.
+Plain HTML, CSS and JavaScript. There is no build step, so the files here are the files the browser gets.
 
-- **The page comes first.** `index.html` holds all the content. If WebGL or the CDN is missing, the scene is left out and the page still reads from top to bottom.
-- **One scene, six pages.** A single canvas sits behind the page. Scrolling moves a number from 0 to 5, and the star, the sets and the sky follow it. The number holds still around each page, so nothing moves while you read.
-- **Each page is a set.** The files in `scene/sets` all have the same shape: where the star stands, what can be touched, how to move one step, how to draw. Adding a page means adding a file.
-- **Same input, same picture.** The scene moves in fixed steps of 1/120 second and uses no random numbers. That makes it testable, and it is why scrolling down and back up gives you the same view.
-- **The library cannot change under us.** The version is pinned and the browser checks its hash before running it.
-- **Motion is optional.** If your system asks for reduced motion, the scene stands still until you touch it.
-- **You press Send yourself.** A static site cannot send email, so the card opens as a finished message in Gmail, addressed to me. On a phone, or without Gmail, it opens in your own mail app. Nothing you write passes through another service.
+**The page comes first.** All the content is in [`index.html`](index.html). If the 3D scene can't start, the site still reads from top to bottom.
 
-## Where things are
+**One scene, six pages.** A single canvas sits behind the text. Scrolling moves a number from 0 to 5, and the star, the stages and the sky follow it.
 
+**Same input, same picture.** The scene moves in fixed steps of 1/120 second and uses no random numbers, so it can be tested. Add `?check` to the address and the tab title turns to `PASS` or `FAIL`.
+
+**Motion is optional.** If your device asks for less motion, the scene stands still until you touch it.
+
+### The stack
+
+| Part | Used | For |
+|---|---|---|
+| **Page** | HTML, CSS, JavaScript modules | Text, layout, menu, project pages and the postcard |
+| **Scene** | [Three.js](https://threejs.org) 0.187.0, from a CDN with its hash checked | The star, the stages and the sky |
+| **Type** | [Gabarito](https://fonts.google.com/specimen/Gabarito) | The text on the site |
+| **Hosting** | GitHub Pages | Each merge to `main` goes live |
+
+### Around the repository
+
+| Folder | What is in it |
+|---|---|
+| [`index.html`](index.html) | All the content |
+| [`css`](css) | Colours, type and layout: the site, the About pass, the projects and their figures |
+| [`js`](js) | The page without the scene: menu, project picker, project pages, pass and postcard |
+| [`scene`](scene) | The 3D part: camera and light, the star, the sky and the props |
+| [`scene/sets`](scene/sets) | One file for each page, and one for each project |
+| [`media`](media) | Pictures of the projects, the mouse pointer and the pictures on this page |
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 20.11 or newer for the small preview server, and an internet connection for Three.js and the font.
+
+```bash
+git clone https://github.com/Nantapat-phu/web-portfolio.git
+cd web-portfolio
+node server.mjs
 ```
-index.html          all the content
-css/site.css        colours, type and layout for wide, narrow and sideways screens
-js/                 the page without the scene
-  main.js             starts the page, then loads the scene if it can
-  stops.js            where each page comes to rest
-  picker.js           project cards
-  logo.js             the logo that leads back home
-  nav.js              the menu: a slim bar, or one button on phones
-  postcard.js         the postcard, and how it opens in Gmail
-scene/              the 3D part
-  kit.js              camera, light, pointer, fixed time step, ?check and ?at
-  main.js             the story: how the star moves from page to page
-  sky.js              the sky behind every page
-  star.js             the star: shape, cap, faces, poses
-  cast.js             fur, materials, lettering, small props
-  icons.js            the toy icons
-  sets/               one file per page, plus shared parts
-media/              favicon, the mouse pointer, share image, pictures for this file
-server.mjs          local preview only
-```
+
+Then open http://localhost:5180. Add `?at=5.6` to freeze the picture 5.6 seconds in, which is handy for screenshots.
 
 ## Credits
 
-- [Three.js](https://github.com/mrdoob/three.js) 0.187.0, MIT licence
-- [Gabarito](https://fonts.google.com/specimen/Gabarito) from Google Fonts, SIL Open Font License 1.1
-
-The star, the icons and the scenery were made for this site.
+[Three.js](https://github.com/mrdoob/three.js) (MIT) and [Gabarito](https://fonts.google.com/specimen/Gabarito) (SIL Open Font License 1.1). The star, the icons and the scenery were made for this site.

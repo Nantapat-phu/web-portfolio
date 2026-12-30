@@ -114,7 +114,7 @@ run({
     const post = ease(c - 4), r = stamp.getBoundingClientRect(), fit = r.height / HGT * vh / 4.4;     // on the last page the star shrinks into the stamp
     const home = near(c, 0), a = s.intro * INTRO, opening = a < HOMEY, land = ease((a - PART) / (INTRO - PART)), pop = back((a - .5) / .55), yay = ease((a - 3.05) / .25) * (1 - ease((a - 3.6) / .35)), hop = .55 * Math.sin(Math.PI * clamp((a - 3.1) / .55, 0, 1));
     const walk = Math.sin(Math.PI * clamp(c - Math.floor(c), 0, 1)) * (1 - post), jump = near(c, 4) * s.idle * Math.abs(Math.sin(s.t * Math.PI * .8)) * .5;
-    const x = lerp(0, lerp(P.x * vw, ((r.left + r.width / 2) / W - .5) * vw, post), land), y = lerp(-.1, lerp(P.y * vh, (.5 - (r.top + r.height / 2) / HGT) * vh, post), land), size = Math.max(.001, lerp(1, lerp(P.s, fit, post), land) * pop);
+    const x = lerp(0, lerp(P.x * vw, ((r.left + r.width / 2) / W - .5) * vw, post), land), y = lerp(-.1, lerp(P.y * vh, (.5 - (r.top + r.height * .545) / HGT) * vh, post), land), size = Math.max(.001, lerp(1, lerp(P.s, fit, post), land) * pop);
     const hello = Math.max(near(c, 0), 1 - land), p = pose(hero, s, { greet: hello, cheer: Math.max(near(c, 4) * .5 + jump, yay), walk: Math.sin(c * Math.PI * 6) * walk, calm: post }), K = size * BIG, k = 1 / Math.sqrt(p.squash);
     hero.root.position.set(x + s.x + p.x * K, y + jump + hop + walk * .2 + s.y + p.y * K, 0); hero.root.scale.set(K * k, K * p.squash, K * k); hero.pops.position.set(x + s.x, y + s.y, 0); hero.pops.scale.setScalar(K);
     hero.root.rotation.set(-s.lookY * .1 * (1 - post), lerp(P.ry, 0, post) * land + s.lookX * .25 * (1 - post) + p.turn, p.tilt);

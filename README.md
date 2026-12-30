@@ -61,7 +61,7 @@ Plain HTML, CSS and JavaScript, with [Three.js](https://threejs.org) as the only
 - **Each page is a set.** The files in `scene/sets` all have the same shape: where the star stands, what can be touched, how to move one step, how to draw. Adding a page means adding a file.
 - **Same input, same picture.** The scene moves in fixed steps of 1/120 second and uses no random numbers. That makes it testable, and it is why scrolling down and back up gives you the same view.
 - **The library cannot change under us.** The version is pinned and the browser checks its hash before running it.
-- **Motion is optional.** There is a pause button on every page. If your system asks for reduced motion, the site starts paused.
+- **Motion is optional.** If your system asks for reduced motion, the scene stands still until you touch it.
 - **You press Send yourself.** A static site cannot send email, so the card opens as a finished message in Gmail, addressed to me. On a phone, or without Gmail, it opens in your own mail app. Nothing you write passes through another service.
 
 ## Where things are

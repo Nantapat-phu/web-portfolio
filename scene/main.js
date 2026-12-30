@@ -41,7 +41,7 @@ const tags = Object.fromEntries(DOORS.map(n => { const m = document.createElemen
 const SETS = [null, about, projects, competition, activities], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
 for (const o of SETS) if (o) scene.add(o.root);
 const setHit = (i, set) => PARTS[i - BASE]?.set === set ? PARTS[i - BASE].hit : -1;      // kit's target number -> piece number in this set
-const START = { wide: { x: 0, y: -.012, s: .82, ry: 0 }, tall: { x: 0, y: .035, s: 1, ry: 0 } };      // the star on the home page
+const START = { wide: { x: 0, y: -.012, s: .82 }, tall: { x: 0, y: .035, s: 1 } };      // the star on the home page
 const compact = narrow => narrow || low.matches;      // both use the smaller version of a set
 // Measure the free space beside the copy, above the card or across the page, then return its centre and the scale that fits the set in it
 const NAV = 104;      // room for the menu
@@ -107,17 +107,21 @@ run({
     const vh = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360), vw = vh * W / HGT, c = s.c;
     const hp = Math.max(near(c, 0), ease(c - 4));      // home and contact share the floating toys
     // Where the star stands on each page: the page's set decides
-    const looks = SETS.map(o => o?.look(compact(s.narrow))), spots = SETS.map((o, i) => o && place(i, s.narrow)), poses = SETS.map((o, i) => { if (!o) return START[s.narrow ? 'tall' : 'wide']; const { hero } = looks[i], at = spots[i], ride = o.ride?.(s.sets[i]) ?? { x: 0, y: 0 }; return { x: (at.x + (hero.x + ride.x) * at.k) / vw, y: (at.y + (hero.y + ride.y) * at.k) / vh, s: hero.s * at.k, ry: hero.ry }; });
+    const looks = SETS.map(o => o?.look(compact(s.narrow))), spots = SETS.map((o, i) => o && place(i, s.narrow)), poses = SETS.map((o, i) => { if (!o) return START[s.narrow ? 'tall' : 'wide']; const { hero } = looks[i], at = spots[i], ride = o.ride?.(s.sets[i]) ?? { x: 0, y: 0 }; return { x: (at.x + (hero.x + ride.x) * at.k) / vw, y: (at.y + (hero.y + ride.y) * at.k) / vh, s: hero.s * at.k }; });
     SETS.forEach((o, i) => { if (!o) return; const show = clamp(2 * near(c, i) - 1, 0, 1), at = spots[i], word = o.say?.(s.sets[i]), play = sections[i].querySelector('.play'); if (word && play.textContent !== word) play.textContent = word; o.root.visible = show > .01; if (!o.root.visible) return; o.root.position.set(at.x, at.y, 0); o.root.scale.setScalar(at.k); o.draw(s.sets[i], { show, t: s.t, idle: s.idle, narrow: compact(s.narrow), w: s.w, reach: at.reach, side: at.side }); });
-    const i = Math.min(3, Math.floor(c)), f = THREE.MathUtils.smoothstep(c - i, .2, .8), P = Object.fromEntries(['x', 'y', 's', 'ry'].map(k => [k, lerp(poses[i][k], poses[i + 1][k], f)]));      // it waits on one set, then leaps to the next
+    const i = Math.min(3, Math.floor(c)), f = THREE.MathUtils.smoothstep(c - i, .2, .8), P = Object.fromEntries(['x', 'y', 's'].map(k => [k, lerp(poses[i][k], poses[i + 1][k], f)]));      // it waits on one set, then leaps to the next
     if (!compact(s.narrow)) P.y += .13 * Math.sin(Math.PI * f);
     const post = ease(c - 4), r = stamp.getBoundingClientRect(), fit = r.height / HGT * vh / 4.4;     // on the last page the star shrinks into the stamp
     const home = near(c, 0), a = s.intro * INTRO, opening = a < HOMEY, land = ease((a - PART) / (INTRO - PART)), pop = back((a - .5) / .55), yay = ease((a - 3.05) / .25) * (1 - ease((a - 3.6) / .35)), hop = .55 * Math.sin(Math.PI * clamp((a - 3.1) / .55, 0, 1));
     const walk = Math.sin(Math.PI * clamp(c - Math.floor(c), 0, 1)) * (1 - post), jump = near(c, 4) * s.idle * Math.abs(Math.sin(s.t * Math.PI * .8)) * .5;
     const x = lerp(0, lerp(P.x * vw, ((r.left + r.width / 2) / W - .5) * vw, post), land), y = lerp(-.1, lerp(P.y * vh, (.5 - (r.top + r.height * .545) / HGT) * vh, post), land), size = Math.max(.001, lerp(1, lerp(P.s, fit, post), land) * pop);
-    const hello = Math.max(near(c, 0), 1 - land), p = pose(hero, s, { greet: hello, cheer: Math.max(near(c, 4) * .5 + jump, yay), walk: Math.sin(c * Math.PI * 6) * walk, calm: post }), K = size * BIG, k = 1 / Math.sqrt(p.squash);
+    // Which way the pointer is, seen from where the star stands: -1 left or below, 1 right or above
+    const gaze = { x: clamp((s.eye[0] - x - s.x) / 3, -1, 1) * s.eye[2] * (1 - .5 * post), y: clamp((s.eye[1] - y - s.y) / 2.4, -1, 1) * s.eye[2] * (1 - .5 * post) };
+    const hello = Math.max(near(c, 0), 1 - land), p = pose(hero, s, { greet: hello, cheer: Math.max(near(c, 4) * .5 + jump, yay), walk: Math.sin(c * Math.PI * 6) * walk, calm: post, gaze }), K = size * BIG, k = 1 / Math.sqrt(p.squash);
     hero.root.position.set(x + s.x + p.x * K, y + jump + hop + walk * .2 + s.y + p.y * K, 0); hero.root.scale.set(K * k, K * p.squash, K * k); hero.pops.position.set(x + s.x, y + s.y, 0); hero.pops.scale.setScalar(K);
-    hero.root.rotation.set(-s.lookY * .1 * (1 - post), lerp(P.ry, 0, post) * land + s.lookX * .25 * (1 - post) + p.turn, p.tilt);
+    // Turned to the camera first, or the star would look away from the middle at the sides of the screen; then towards the pointer
+    const eye = camera.position.z;
+    hero.root.rotation.set(Math.atan2(y + s.y, eye) - gaze.y * .2, -Math.atan2(x + s.x, eye) + gaze.x * .4 + p.turn, p.tilt);
     gate.visible = a < .95; gate.scale.setScalar(.02 * Math.exp(7 * ease(a / .95)));
     const mat0 = home * land; shade.visible = post < .9; const lift = clamp((jump + hop + s.y + p.y * K) / 2, 0, 1); shade.position.set(x + s.x + p.x * K, y - 1.68 * size, -.8); shade.scale.set(1.3 * size * (1 - lift * .5), .12 * size, 1); shade.material.opacity = .24 * (1 - post) * (1 - clamp(mat0, 0, 1)) * (1 - lift * .6) * (1 - Math.max(...SETS.map((o, i) => o ? near(c, i) : 0)));
     // The greeting starts on both sides of the star, moves up to become the headline, and floats off the top on scroll

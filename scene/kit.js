@@ -23,7 +23,7 @@ scene.add(key);
 // box: size of the scene in units, use: share of the screen it may fill, x y: shift right and up as a share of the screen
 export function run({ box, make, step, draw, targets, say, act, tap, test }) {
   let state, W, HGT, narrow;
-  const input = { held: -1, over: -1, x: 0, y: 0, dx: 0, dy: 0, near: false, events: [], paused: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  const input = { held: -1, over: -1, x: 0, y: 0, dx: 0, dy: 0, near: false, look: null, events: [], paused: matchMedia('(prefers-reduced-motion: reduce)').matches };
   function resize() {
     W = canvas.clientWidth; HGT = canvas.clientHeight;
     if (narrow !== narrowQuery.matches) { narrow = narrowQuery.matches; state = make(narrow); if (input.paused) state.idle = 0; input.held = -1; }
@@ -49,6 +49,10 @@ export function run({ box, make, step, draw, targets, say, act, tap, test }) {
     while (o && !targets.includes(o)) o = o.parent;
     return o ? targets.indexOf(o) : -1;
   }
+  // Where the pointer is anywhere on the page, also over the cards and buttons, so the star can look at it. null: no pointer
+  const look = e => { ndc.set(e.clientX / W * 2 - 1, 1 - e.clientY / HGT * 2); ray.setFromCamera(ndc, camera); ray.ray.intersectPlane(plane, at); input.look = [at.x, at.y]; }, away = () => { input.look = null; };
+  for (const n of ['pointermove', 'pointerdown']) addEventListener(n, look, { passive: true });
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') away(); }); addEventListener('pointercancel', away); document.documentElement.addEventListener('pointerleave', away);
   let grabX = 0, grabY = 0, far = 0;
   // Touching an object plays with it; touching empty space scrolls the page as usual
   if (getComputedStyle(canvas).touchAction === 'auto') canvas.addEventListener('touchstart', e => { if (pick(e.touches[0]) >= 0) e.preventDefault(); }, { passive: false });

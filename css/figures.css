@@ -20,3 +20,4 @@
   .pan { overflow-x: auto; margin-inline: -1.25rem; padding-inline: 1.25rem; } .drawn { width: 44rem; max-height: none; } .bars li { grid-template-columns: 1fr 3.4rem; gap: .3rem 1rem; } .bars li > i { grid-row: 2; } .bars b { grid-row: 2; } .bars li > span { grid-column: 1 / -1; }
   .plan { display: block; } .plan li { display: grid; grid-template-columns: 6.4rem 1fr; align-items: center; gap: .8rem; margin-top: 4px; } .plan b { margin: 0; min-height: calc(var(--m) * 6px + 2.6rem); padding: .6rem .8rem; }
 }
+@media (max-height: 720px) and (min-width: 901px) and (min-aspect-ratio: 11/10) { .told .facts { font-size: 1.0625rem; line-height: 1.4; } }

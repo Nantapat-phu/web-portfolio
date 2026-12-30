@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/projects.css">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" },
   "integrity": {
@@ -63,48 +64,56 @@ if (location.protocol !== 'file:') {
 </div></section>
 
 <section id="projects"><div class="copy">
-  <div class="cards" role="group" aria-label="Choose a project"><button type="button" data-act="p0">Money Pocker</button><button type="button" data-act="p1">Thai Ticket Major</button><button type="button" data-act="p2">Ananta Airport</button><button type="button" data-act="p3">SAITOR</button><button type="button" data-act="p4">BookMatch</button></div>
   <div class="works" aria-live="polite">
-    <article><h2>Money Pocker</h2><p class="kind">Personal project, owner and project manager</p>
+    <article><p class="kind">Personal project, owner and project manager</p><h2>Money Pocker</h2>
       <p>A web app that turns logged spending into one answer: how much can I spend a day and still save?</p>
+      <p class="acts"><a class="go" href="#money-pocker">View project</a> <a class="site" href="https://money-pocker.vercel.app" target="_blank" rel="noopener">Open the app</a></p>
       <dl class="facts"><div><dt>Result</dt><dd>Taken from project charter to a live release. 456 test cases were written before the first line of the site; there are 578 now.</dd></div>
       <div><dt>Tools</dt><dd>Next.js, React, TypeScript, Supabase (PostgreSQL), Tailwind CSS, Python, scikit-learn, Playwright, Vitest, Vercel, GitHub</dd></div>
       <div><dt>Links</dt><dd><a href="https://money-pocker.vercel.app" target="_blank" rel="noopener">Open the app</a> <a href="https://github.com/nantapat-phu/money-pocker" target="_blank" rel="noopener">See the code</a></dd></div></dl></article>
-    <article><h2>Thai Ticket Major</h2><p class="kind">Project manager, course team of 5</p>
+    <article data-more="thai-ticket-major"><p class="kind">Project manager, course team of 5</p><h2>Thai Ticket Major</h2>
       <p>Database design for a ticket-selling service, covering events, membership and booking. A study exercise, not work for the company.</p>
+      <p class="acts"><a class="go" href="#thai-ticket-major">View project</a></p>
       <dl class="facts"><div><dt>Result</dt><dd>We turned business rules into an EER diagram, mapped it to a relational schema and normalized it to third normal form, with a full data dictionary.</dd></div>
       <div><dt>Tools</dt><dd>EER modelling in Chen notation, relational mapping, normalization, draw.io</dd></div></dl></article>
-    <article><h2>Ananta Airport</h2><p class="kind">Project manager, course team of 6</p>
+    <article data-more="ananta-airport"><p class="kind">Project manager, course team of 6</p><h2>Ananta Airport</h2>
       <p>Requirements and design for an airport operations system: flights, gates, baggage carousels, aircraft stands and ground staff.</p>
+      <p class="acts"><a class="go" href="#ananta-airport">View project</a></p>
       <dl class="facts"><div><dt>Result</dt><dd>We wrote 67 functional and 12 non-functional requirements, use cases, data flow diagrams, a mock-up and test cases for the main flows. I designed and ran the test cases for adding flights.</dd></div>
       <div><dt>Tools</dt><dd>Use case and data flow diagrams, test case design, Figma</dd></div></dl></article>
-    <article><h2>SAITOR</h2><p class="kind">Project manager, course team of 5</p>
+    <article data-more="saitor"><p class="kind">Project manager, course team of 5</p><h2>SAITOR</h2>
       <p>A second-hand fashion web app with a public catalog and an admin side.</p>
+      <p class="acts"><a class="go" href="#saitor">View project</a></p>
       <dl class="facts"><div><dt>Result</dt><dd>We built a working app and tested all 13 API routes for success and failure cases. It has hashed passwords, role limits and parameterized queries.</dd></div>
       <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Node.js, Express, MySQL, Postman</dd></div></dl></article>
-    <article><h2>BookMatch</h2><p class="kind">Project manager, course team of 6</p>
+    <article data-more="bookmatch"><p class="kind">Project manager, course team of 6</p><h2>BookMatch</h2>
       <p>A plan and prototype for booking sports pitches and finding a time friends share.</p>
+      <p class="acts"><a class="go" href="#bookmatch">View project</a></p>
       <dl class="facts"><div><dt>Result</dt><dd>We wrote a business plan with a three-year financial model, payback projected in month 8, and made a clickable prototype for phone, tablet and desktop in Thai and English.</dd></div>
       <div><dt>Tools</dt><dd>Lean Canvas, personas, SWOT, MoSCoW, HTML, CSS, JavaScript</dd></div></dl></article>
+    <svg class="lead" width="170" height="64" viewBox="0 0 170 64" aria-hidden="true"><path d="M7 57 104 14h66"/><circle cx="7" cy="57" r="6"/></svg>
   </div>
+  <div class="picker"><button type="button" class="step" data-step="-1" aria-label="Previous project"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M9 3 3 9l6 6"/></svg></button>
+    <div class="cards" role="group" aria-label="Choose a project"><button type="button" data-act="p0"><i>1</i> Money Pocker</button><button type="button" data-act="p1"><i>2</i> Thai Ticket Major</button><button type="button" data-act="p2"><i>3</i> Ananta Airport</button><button type="button" data-act="p3"><i>4</i> SAITOR</button><button type="button" data-act="p4"><i>5</i> BookMatch</button></div>
+    <button type="button" class="step" data-step="1" aria-label="Next project"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="m3 3 6 6-6 6"/></svg></button></div>
 </div></section>
 
-<section id="competition"><div class="copy">
-  <h2>MUbrella</h2>
+<section id="competition"><div class="copy" data-more="mubrella">
+  <p class="kind">Project manager and team lead, Mahidol Hackathon 2026</p><h2>MUbrella</h2>
   <p>A campus umbrella-sharing concept: borrow by QR code, return to stations that check the umbrella by RFID.</p>
+  <p class="acts"><a class="go" href="#mubrella">View project</a> <button type="button" class="play" data-act="competition">Close the umbrella</button></p>
   <dl class="facts">
     <div><dt>Role</dt><dd>Project manager and team lead, Mahidol Hackathon 2026, January to March 2026</dd></div>
     <div><dt>Result</dt><dd>One of 10 teams selected for the final pitch, and an Appreciation Award</dd></div>
     <div><dt>My work</dt><dd>Built the team workspace, led the design thinking work, planned the revenue model, wrote the proposal, made every slide, pitched</dd></div>
     <div><dt>Tools</dt><dd>Notion, design thinking, revenue planning</dd></div>
   </dl>
-  <button type="button" class="play" data-act="competition">Close the umbrella</button>
 </div></section>
 
-<section id="activities"><div class="copy">
-  <div><h2>Six games, 50+ crew.</h2>
+<section id="activities"><div class="copy" data-more="freshman-event" data-name="Freshman event">
+  <div><p class="kind">Head of activities, freshman welcome event</p><h2>Six games, 50+ crew.</h2>
   <p>As the only head of activities for our freshman welcome event, I designed and ran six game stations with a crew of more than 50 people.</p>
-  <button type="button" class="play" data-act="activities">Call the crew</button></div>
+  <p class="acts"><a class="go" href="#freshman-event">View project</a> <button type="button" class="play" data-act="activities">Call the crew</button></p></div>
   <dl class="facts">
     <div><dt>Games</dt><dd>Rules, flow, scoring and documents for all six</dd></div>
     <div><dt>Rooms</dt><dd>Layouts, equipment and decoration lists</dd></div>
@@ -126,6 +135,26 @@ if (location.protocol !== 'file:') {
   </div>
 </form></div></section>
 </main>
+<!-- A project up close. js/case.js opens it over the stage; the text stays on the left while the pictures change with the scroll -->
+<div class="case" data-case="money-pocker" role="region" aria-label="Money Pocker" tabindex="-1" hidden>
+  <i class="rail" aria-hidden="true"><i></i></i>
+  <div class="words"><a class="back" href="#projects">Back to projects</a><p class="kind">Personal project</p><h2>Money Pocker</h2>
+    <p>People who log every purchase already know what they bought. What they can’t see is where the month is heading. Money Pocker reads the same list and tells them how much they can spend a day and still save.</p>
+    <p>Each feature got a rule for when it counts as done, and a feature that answered no question was left out. 456 test cases were written before the first line of the website.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Owner and project manager</dd></div><div><dt>Result</dt><dd>From project charter to a live release</dd></div><div><dt>Tools</dt><dd>Next.js, React, TypeScript, Supabase, Tailwind CSS, Python, scikit-learn, Playwright, Vitest</dd></div></dl>
+    <p class="acts"><a class="go" href="https://money-pocker.vercel.app" target="_blank" rel="noopener">Open the app</a> <a class="site" href="https://github.com/nantapat-phu/money-pocker" target="_blank" rel="noopener">See the code</a></p></div>
+  <div class="track"><div class="frame">
+    <figure><figcaption><h3>How am I doing?</h3><p>The Overview takes away what is still due and what should be saved, then turns the rest into an amount for each day.</p></figcaption><img src="media/money/overview.webp" width="1760" height="1211" alt="Overview: a balance of 3,481 baht and 245 baht a day until 30 November" loading="lazy"></figure>
+    <figure><figcaption><h3>What should I do first?</h3><p>Insights opens with one thing to do and names the purchase that took a category over its limit.</p></figcaption><img src="media/money/insights.webp" width="1760" height="1010" alt="Insights: leave Shopping until 1 December" loading="lazy"></figure>
+    <figure><figcaption><h3>One line is enough</h3><p>Type “iced tea 45 yesterday cash” and the site reads the name, the amount, the day and the account. It reads Thai too.</p></figcaption><img src="media/money/quick.webp" width="1024" height="966" alt="Quick add with one line turned into an entry" loading="lazy"></figure>
+    <figure><figcaption><h3>Trying out next week</h3><p>A slider asks how much a day, and the expected saving moves along with it.</p></figcaption><img src="media/money/goals.webp" width="1760" height="1244" alt="Goals: a slider for spending a day and a plan for where to cut" loading="lazy"></figure>
+    <figure><figcaption><h3>What is about to leave?</h3><p>Upcoming shows bills, subscriptions and installments weeks ahead, so December’s rent is already visible in November.</p></figcaption><img src="media/money/upcoming.webp" width="1760" height="1018" alt="Upcoming: five weeks of bills and money coming in" loading="lazy"></figure>
+    <figure class="ran"><figcaption><h3>How I ran it</h3><p>Each step had to answer something before the next one could start.</p></figcaption>
+      <ol><li><b>Problem</b> A list of purchases can’t say if money will be left.</li><li><b>Requirements</b> Each feature got a rule for when it counts as done.</li><li><b>System</b> Use cases first, then the tables.</li><li><b>Screens</b> Drawn, compared and approved before any code.</li><li><b>Test cases</b> 456, with the expected amounts worked out by hand.</li><li><b>Code</b> One pull request at a time, each starting from a failing test.</li><li><b>Use</b> Trying the finished site changed it again.</li></ol></figure>
+    <figure class="end"><p>Next project</p><a href="#thai-ticket-major">Thai Ticket Major</a></figure>
+  </div></div>
+</div>
+
 <div class="corner"><output></output><button type="button" id="skip" data-act="skip">Skip intro</button><button type="button" id="now" data-act="now" hidden></button></div>
 </body>
 </html>

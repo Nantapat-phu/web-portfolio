@@ -1,0 +1,61 @@
+/* Projects, first view: the stage on the left, a label on the right with a line to it, and a bar at the bottom to change project.
+   Sizes: name 5rem, headings 1.75rem, body as on the other pages. */
+section#projects .copy { justify-self: end; width: 41vw; max-width: 40rem; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+#projects .works { position: relative; } body:not(.flat) :is(#projects .works, #competition, #activities) .copy .facts, body:not(.flat) #projects .works .facts { display: none; }      /* they are read up close */
+.kind { display: inline-block; padding: .3rem .7rem .4rem; border: 2px solid; border-radius: 8px; font-weight: 600; font-size: 1rem; line-height: 1.25; } #projects .copy .kind { margin: 0; }
+#projects h2 { margin-top: 1rem; font-size: clamp(3rem, 5.6vw, 5.5rem); line-height: .98; } #projects article p:not(.kind) { max-width: 34ch; font-weight: 500; font-size: 1.25rem; line-height: 1.45; }
+.acts { display: flex; flex-wrap: wrap; gap: .75rem; } #projects article .acts.acts { margin-top: 1.6rem; max-width: none; }
+.site { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.2rem; border-radius: 12px; background: #fff; color: inherit; font-weight: 600; font-size: 1.0625rem; line-height: 1.2; text-decoration: none; } .site:hover { background: #dcebff; }
+.lead { position: absolute; right: calc(100% + 1rem); top: .3rem; fill: none; stroke: var(--navy); stroke-width: 2; } .lead circle { fill: var(--yellow); }
+/* SAITOR stands under a night sky, so its label is white */
+[data-project="3"] #projects .works { color: #fff; } [data-project="3"] #projects .site { color: var(--navy); } [data-project="3"] #projects .lead { stroke: #fff; }
+
+/* MUbrella and the freshman event use the same label, straight on the sky */
+section:is(#competition, #activities) .copy, section#activities .copy > * { background: none; box-shadow: none; border-radius: 0; padding: 0; }
+:is(#competition, #activities) .copy .kind { margin: 0; } :is(#competition, #activities) .copy h2 { margin-top: .9rem; font-size: clamp(3rem, 5.6vw, 5.5rem); line-height: .98; } section:is(#competition, #activities) .copy p:not(.kind, .acts) { margin-top: 1rem; max-width: 40ch; font-weight: 500; font-size: 1.25rem; line-height: 1.45; }
+section:is(#competition, #activities) .copy .acts { margin-top: 1.4rem; max-width: none; } section:is(#competition, #activities) .copy .play { margin: 0; background: #fff; color: var(--navy); } section:is(#competition, #activities) .copy .play:hover { background: #dcebff; }
+section#competition .copy { translate: 0 2.6rem; }
+#activities .copy { color: #fff; }      /* evening sky */
+
+.picker { position: absolute; z-index: 1; left: 50%; top: calc(50% + 50svh - 5.4rem); transform: translateX(-50%); display: flex; align-items: center; padding: 4px 6px 9px; border-radius: 18px; background: #fff; box-shadow: var(--panel); }
+.cards { display: flex; } .picker button { min-height: 46px; background: none; font-weight: 600; font-size: 1rem; white-space: nowrap; } .cards button { padding: 0 .95rem; } .cards i { font-style: normal; font-weight: 800; color: var(--blue); margin-right: .25rem; }
+.picker button:hover { background: #e4efff; } .cards button[aria-pressed=true] { background: var(--navy); color: #fff; } .cards [aria-pressed=true] i { color: var(--yellow); }
+.step { display: grid; place-items: center; width: 44px; padding: 0; } .step path { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Second view: a project up close. The scene behind it leaves and turns to a white sky (see read in scene/main.js) */
+.case { position: fixed; inset: 0; z-index: 3; overflow: hidden auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 0 clamp(3rem, 6vw, 7rem); padding: 0 6vw 0 8vw; animation: veil .35s .1s both; outline: 0; } .case[hidden] { display: none; }
+@keyframes veil { from { opacity: 0; } }
+.reading { overflow: hidden; } .reading .corner { display: none; } .reading main { display: block; } .reading main * { visibility: hidden !important; } .flat .case { background: #f4f9ff; }
+.words { position: sticky; top: 0; align-self: start; min-height: 100svh; padding: 6.5rem 0 2rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; font-size: 1.0625rem; line-height: 1.5; }
+.words h2 { margin-top: .8rem; font-size: 3.25rem; } .words > p:not(.kind) { margin-top: .9rem; } .words .facts { margin-top: 1.1rem; font-size: 1rem; width: 100%; } .words .facts div { border-color: #a9cbf7; padding: .4rem 0; } .words .acts { margin-top: 1.1rem !important; }
+.back { margin-bottom: 1.3rem; color: inherit; font-weight: 600; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+.rail { position: fixed; left: 3.4vw; top: 27svh; height: 50svh; width: 4px; border-radius: 2px; background: #a9cbf7; } .rail i { display: block; width: 100%; height: calc(var(--read, 0) * 100%); border-radius: 2px; background: var(--blue); }
+.track { height: calc(var(--n) * 75svh + 25svh); } .frame { position: sticky; top: 0; height: 100svh; }
+.frame figure { position: absolute; inset: 5.5rem 0 2rem; margin: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; transform: translateY(28px); transition: opacity .3s, transform .4s cubic-bezier(.2, .8, .3, 1), visibility 0s .4s; } .frame .past { transform: translateY(-28px); }
+.frame .on { opacity: 1; visibility: visible; transform: none; transition-delay: .12s, .12s, 0s; }
+.frame h3 { font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; } .frame figcaption p { margin-top: .5rem; max-width: 50ch; font-size: 1.0625rem; line-height: 1.45; }
+.frame img { display: block; margin-top: 1.25rem; min-height: 0; max-width: 100%; width: auto; height: auto; align-self: flex-start; object-fit: contain; border-radius: 12px; border: 6px solid #fff; background: #fff; }
+.ran ol { margin-top: 1.1rem; padding: 0; list-style: none; counter-reset: n; } .ran li { counter-increment: n; display: grid; grid-template-columns: 2.2rem 8rem 1fr; align-items: baseline; padding: .7rem 0; border-top: 2px solid #a9cbf7; font-size: 1.0625rem; line-height: 1.4; } .ran li::before { content: counter(n); font-weight: 800; font-size: 1.375rem; color: var(--blue); }
+.told .facts { margin: 0; font-size: 1.5rem; line-height: 1.4; } .told .facts div { grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; padding: 1.2rem 0 1.3rem; border-color: #a9cbf7; } .told .facts div:first-child { border-top: 0; } .told dt { color: #1746c4; }
+.end p { font-weight: 600; } .end a { align-self: flex-start; color: inherit; font-weight: 800; font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1.05; letter-spacing: -.025em; text-decoration-color: var(--yellow); text-decoration-thickness: 8px; text-underline-offset: .16em; }
+@media (prefers-reduced-motion: reduce) { .case { animation: none; } .frame figure { transition: none; } }
+
+@media (max-width: 1060px) { .cards button { padding: 0 .65rem; font-size: .9375rem; } .case { padding-inline: 5vw; gap: 0 2.5rem; } .rail { left: 1.5vw; } }
+/* Narrow and low screens: the bar shows one name between two arrows */
+@media (max-aspect-ratio: 11/10), (max-width: 767px), (max-height: 600px) {
+  .picker { position: static; transform: none; justify-content: space-between; margin-top: 1.4rem; } .cards button { display: none; } .cards button[aria-pressed=true] { display: block; background: none; color: inherit; font-size: 1.0625rem; } .cards [aria-pressed=true] i { color: var(--blue); }
+  section#projects .copy { justify-self: stretch; width: auto; max-width: none; padding: 1.1rem .5rem .4rem; } #projects h2 { margin-top: .7rem; font-size: 2.6rem; } #projects article p:not(.kind) { margin-top: .7rem; font-size: 1.125rem; } #projects article .acts.acts { margin-top: 1.1rem; } .lead { display: none; }
+}
+@media (max-width: 1000px), (max-aspect-ratio: 11/10), (max-height: 600px) {
+  section:is(#competition, #activities) .copy { padding: 1.5rem .5rem .4rem; translate: none; } .kind { font-size: .9375rem; } section:is(#competition, #activities) .copy h2 { margin-top: .7rem; font-size: 2.6rem; } section:is(#competition, #activities) .copy p:not(.kind, .acts) { margin-top: .7rem; font-size: 1.125rem; } section:is(#competition, #activities) .copy .acts { margin-top: 1rem; } section:is(#competition, #activities) .copy .play { display: inline-block; }
+  :is([data-page="3"], [data-page="4"]) .corner { display: none; }
+  .told .facts { font-size: 1.1875rem; } .told .facts div { display: block; padding: .9rem 0 1rem; }
+}
+/* A phone on its side: stage left, label right */
+@media (min-aspect-ratio: 11/10) and (max-height: 600px) { section#projects .copy { justify-self: end; width: 48vw; padding: 0 0 .4rem; } #projects h2 { font-size: 2.2rem; } }
+/* On a phone everything simply follows one after another */
+@media (max-aspect-ratio: 11/10), (max-width: 900px) {
+  .case { display: block; padding: 0 1.25rem 3rem; } .words { position: static; min-height: 0; padding-top: 6rem; }
+  .words h2 { font-size: 2.75rem; } .rail { display: none; }
+  .track, .frame { height: auto; position: static; } .frame figure { position: static; opacity: 1; visibility: visible; transform: none; margin-top: 3rem; } .ran li { display: block; position: relative; padding-left: 2.2rem; } .ran li::before { position: absolute; left: 0; top: .5rem; } .ran b { display: block; }
+}

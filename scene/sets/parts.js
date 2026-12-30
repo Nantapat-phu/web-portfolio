@@ -12,7 +12,7 @@
 //   step(q, { held, dx, dy, hits, sel })    move the state on by one fixed time step
 //   draw(q, { show, t, idle, narrow, w })   place everything; show runs 0..1 as the page arrives
 import { THREE, H } from '../kit.js';
-import { add, puff, soft } from '../cast.js';
+import { add, puff, soft, BLUE, YELLOW, NAVY, WHITE } from '../cast.js';
 import { round } from '../icons.js';
 
 export const ease = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
@@ -37,3 +37,20 @@ export function label(text, w, h, color, size = .5) {
 export const brick = (g, w, h, d, material, r = .12, bevel = .06) => add(g, puff(round(w - bevel * 2, h - bevel * 2, r), d - bevel * 2, bevel), material);
 // Thick round floor
 export const slab = (g, rx, rz, color, y = 0, thick = .22) => { const m = add(g, new THREE.CylinderGeometry(1, 1, thick, 96).translate(0, -thick / 2, 0), soft(color), 0, y, 0); m.scale.set(rx, 1, rz); m.castShadow = false; return m; };
+
+// Pieces of a stage that people can play with (sets/projects/*.js). A piece may have:
+//   reach  [left/right, up/down] how far it can be pulled; [0, 0] can only be tapped; without it taps go through
+//   feel   [stiffness, damping] of its spring
+//   tap    what a tap adds to its speed
+//   busy   seconds before the next tap counts
+//   move   (piece, state, all states of the stage, time) places it; without it the piece follows its spring
+// Its state: x, y, a (pull and tilt) with their speeds, t (seconds since the last tap) and n (how many taps)
+export const piece = (x, y, z, build, rest = {}) => { const m = new THREE.Group(); build(m); return { m, home: [x, y, z], ...rest }; };
+export const still = () => ({ x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, t: 9, n: 0 });
+// 0 to 1 to 0 while t runs from a to b
+export const hump = (t, a, b) => Math.sin(Math.PI * Math.min(1, Math.max(0, (t - a) / (b - a))));
+// A rod that can be stretched between two points
+const UP = new THREE.Vector3(0, 1, 0), way = new THREE.Vector3();
+export const rod = (g, r, material) => add(g, new THREE.CylinderGeometry(r, r, 1, 12), material);
+export const span = (m, x1, y1, x2, y2) => { way.set(x2 - x1, y2 - y1, 0); const d = way.length() || .001; m.position.set((x1 + x2) / 2, (y1 + y2) / 2, 0); m.scale.set(1, d, 1); m.quaternion.setFromUnitVectors(UP, way.divideScalar(d)); };
+export const paint = { blue: soft(BLUE), gold: soft('#f2b400'), navy: soft(NAVY), sky: soft('#8cbcff'), paper: soft(WHITE), sun: soft(YELLOW) };

@@ -2,7 +2,8 @@
 import { picker } from './picker.js';
 import { postcard } from './postcard.js';
 import { logo } from './logo.js';
+import { cursor } from './cursor.js';
 import { anchors } from './stops.js';
 const sections = [...document.querySelectorAll('main > section')];
-picker(); postcard(); logo();
+picker(); postcard(); logo(); cursor();
 import('../scene/main.js').then(() => { document.body.dataset.scene = 'on'; }, e => { console.warn('3D scene unavailable, showing the plain page.', e); document.body.classList.add('flat'); document.body.classList.remove('opening'); }).then(() => anchors(sections));

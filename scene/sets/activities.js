@@ -6,8 +6,8 @@ import { outline } from '../star.js';
 import { slab, pop } from './parts.js';
 const PI = Math.PI, EACH = 9, HOP = 1.9, R = .74;      // 6 stations x 9 pegs: more than 50, as in the copy
 // Wide screens: one arc across the page. Narrow screens: two rows of three.
-const WIDE = { tilt: .42, ground: -1.12, slab: [5.5, 2.0, 1.15], spots: [-4.35, -2.62, -.87, .87, 2.62, 4.35].map(x => [x, 2.15 - .085 * x * x]), area: 'full', box: { w: 11.2, h: 6.1 }, hero: { x: 0, y: -1.12 + 1.4, s: .93, ry: .1 }, badge: { x: 1.85, y: -.3, z: .5, s: .95 } };
-const TALL = { tilt: .62, ground: -.2, slab: [2.75, 2.35, 1.65], spots: [[-1.62, .95], [0, .95], [1.62, .95], [-1.62, 2.75], [0, 2.75], [1.62, 2.75]], area: 'beside', box: { w: 6.35, h: 6.1 }, hero: { x: -.15, y: -.2 + 1.15, s: .8, ry: .12 }, badge: { x: 1.75, y: 1, z: .8, s: 1.15 } };
+const WIDE = { tilt: .42, ground: -1.12, slab: [5.5, 2.0, 1.15], spots: [-4.35, -2.62, -.87, .87, 2.62, 4.35].map(x => [x, 2.15 - .085 * x * x]), area: 'full', box: { w: 11.2, h: 6.1 }, hero: { x: 0, y: -1.12 + 1.4, s: .93 }, badge: { x: 1.85, y: -.3, z: .5, s: .95 } };
+const TALL = { tilt: .62, ground: -.2, slab: [2.75, 2.35, 1.65], spots: [[-1.62, .95], [0, .95], [1.62, .95], [-1.62, 2.75], [0, 2.75], [1.62, 2.75]], area: 'beside', box: { w: 6.35, h: 6.1 }, hero: { x: -.15, y: -.2 + 1.15, s: .8 }, badge: { x: 1.75, y: 1, z: .8, s: 1.15 } };
 
 const root = new THREE.Group(), floor = new THREE.Group(), base = slab(floor, 1, 1, '#ffe48a'); root.add(floor);
 // Plain shapes stand in for the games: what each game was is not described

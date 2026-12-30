@@ -6,9 +6,9 @@ import { ease, spring, slab, pop } from './parts.js';
 const UNIT = 2.15, PANELS = 8, TAU = Math.PI * 2;
 // r: canopy radius, rise: canopy height, flat: how much its depth is squashed, pole: length, base: foot of the pole, lean: resting tilt, rain: how far it falls to each side, sky: where it starts
 const WIDE = { r: 4.95, rise: 1.15, flat: .4, pole: 5.6, base: { x: -.55, z: -.75 }, lean: 0, floor: -2.75, slab: [2.75, 1.5, -2.35], rain: 5.6, shelter: { x: -.2, y: 1.45 }, sky: 4.2,
-  area: 'full', box: { w: 10.6, h: 6 }, hero: { x: -2.05, y: -2.75 + 1.46, s: .95, ry: .16 }, badge: { x: -3.75, y: -1.95, z: 1, s: 1.05 } };
+  area: 'full', box: { w: 10.6, h: 6 }, hero: { x: -2.05, y: -2.75 + 1.46, s: .95 }, badge: { x: -3.75, y: -1.95, z: 1, s: 1.05 } };
 const TALL = { r: 2.15, rise: 1, flat: 1, pole: 4.85, base: { x: 1.3, z: -.75 }, lean: .2, floor: -2.52, slab: [2.6, 1.5, 0], rain: 2.7, shelter: null, sky: 7,
-  area: 'beside', box: { w: 5.2, h: 5.75 }, hero: { x: -.55, y: -2.52 + 1.42, s: .92, ry: -.18 }, badge: { x: -1.75, y: -1.7, z: 1, s: 1.05 } };
+  area: 'beside', box: { w: 5.2, h: 5.75 }, hero: { x: -.55, y: -2.52 + 1.42, s: .92 }, badge: { x: -1.75, y: -1.7, z: 1, s: 1.05 } };
 
 const root = new THREE.Group(), tilt = new THREE.Group(), dome = new THREE.Group(); root.add(tilt); tilt.add(dome);
 const ground = slab(root, 1, 1, BLUE), foot = add(root, new THREE.CylinderGeometry(.42, .5, .26, 48), soft(NAVY)), pole = add(tilt, new THREE.CylinderGeometry(.065, .065, 1, 24).translate(0, .5, 0), soft(WHITE)), tip = blob(tilt, soft(NAVY), 0, 0, 0, .1, .17, .1);

@@ -7,7 +7,7 @@ export const low = matchMedia('(min-aspect-ratio: 11/10) and (max-height: 600px)
 // Wide screens rest with the section centred, low screens with the top of the card under the menu. Narrow screens rest with the scene on top and the card below it;
 // a card that is too tall starts under the scene and can be scrolled to its end before the scene moves on.
 export const STAGE = .44;      // share of a narrow screen kept for the scene
-export const dock = s => s.querySelector('.play') ? 84 : 20;        // room under a card for the button of the page; matches --dock in css/site.css
+export const dock = s => s.querySelector('.play:not(.acts .play)') ? 84 : 20;        // room under a card for the button of the page, unless it stands beside View project; matches --dock in css/site.css
 
 const cardOf = s => s.querySelector('.copy, .postcard');
 let cache = null;

@@ -24,7 +24,7 @@ for (let p = 0; p < PANELS; p++) {
 const DROPS = 150, noise = n => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); };
 const rain = Array.from({ length: DROPS }, (_, i) => ({ u: (i + noise(i)) / DROPS, z: noise(i + 300), off: noise(i + 600), laps: 6 + i % 4 }));
 const many = (geometry, color) => { const m = new THREE.InstancedMesh(geometry, new THREE.MeshBasicMaterial({ color }), DROPS); m.frustumCulled = false; m.raycast = () => {}; root.add(m); return m; };
-const drops = many(new THREE.CapsuleGeometry(.02, .2, 4, 8), '#a9ccff'), rings = many(new THREE.TorusGeometry(1, .09, 8, 32).rotateX(Math.PI / 2), '#d5e6ff'), put = new THREE.Object3D();
+const drops = many(new THREE.CapsuleGeometry(.02, .2, 4, 8), '#2f6fe6'), rings = many(new THREE.TorusGeometry(1, .09, 8, 32).rotateX(Math.PI / 2), '#1b5cff'), put = new THREE.Object3D();
 
 export const competition = {
   root, targets: [tilt], look: narrow => narrow ? TALL : WIDE,

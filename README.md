@@ -17,7 +17,7 @@ Every page has one thing to touch, and no two pages share the same trick.
 | Projects | Open a drawer or pick a card. The scenery, the colours and the copy all change with it. |
 | Competition | The rain really stops at the umbrella. Drag to tilt it, tap to fold it. |
 | Activities | Tap a station and its crew hops. The megaphone calls all six stations in turn. |
-| Contact | Write on the ruled lines. The button opens your own mail app with the card filled in. |
+| Contact | Write on the ruled lines. The button sends the card straight to my inbox. |
 
 | | |
 | --- | --- |
@@ -62,7 +62,7 @@ Plain HTML, CSS and JavaScript, with [Three.js](https://threejs.org) as the only
 - **Same input, same picture.** The scene moves in fixed steps of 1/120 second and uses no random numbers. That makes it testable, and it is why scrolling down and back up gives you the same view.
 - **The library cannot change under us.** The version is pinned and the browser checks its hash before running it.
 - **Motion is optional.** There is a pause button on every page. If your system asks for reduced motion, the site starts paused.
-- **The postcard is private.** What you write goes into a `mailto:` link and nowhere else.
+- **The postcard is sent by a service.** A static site cannot send email, so [FormSubmit](https://formsubmit.co) receives the message, name and address on the card and passes them on to me. If it cannot be reached, the card opens in your own mail app instead.
 
 ## Where things are
 

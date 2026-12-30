@@ -5,6 +5,7 @@ import { badges } from './icons.js';
 import { star, outline, rest, live, pose } from './star.js';
 import { stops, low, DOCK, STAGE } from '../js/stops.js';
 import { showProject } from '../js/picker.js';
+import { showPage } from '../js/nav.js';
 import { openStamp } from '../js/postcard.js';
 import { ease } from './sets/parts.js';
 import { drawSky } from './sky.js';
@@ -164,7 +165,7 @@ run({
     }
     const page = Math.round(c);
     document.body.classList.toggle('opening', opening);
-    links.forEach(l => l.hash === `#${IDS[page]}` ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    showPage(page);
     // Narrow screens: the strip under the card takes the ground colour, and holds this page's play button
     const long = stops(sections)[5];      // a postcard taller than the screen also gets the strip, so the button never sits on it
     corner.classList.toggle('solid', c > .5 && (c < 4.5 || long.to > long.from + 1)); const play = sections[page].querySelector('.play'); now.hidden = !play; now.classList.toggle('dark', page === 4); if (play && now.textContent !== play.textContent) now.textContent = play.textContent;

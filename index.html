@@ -8,7 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Frame | Project Manager Intern">
 <meta property="og:description" content="ICT student at Mahidol University, looking for a Project Manager internship.">
-<meta property="og:image" content="media/share.jpg">
+<meta property="og:url" content="https://nantapat-phu.github.io/web-portfolio/">
+<meta property="og:image" content="https://nantapat-phu.github.io/web-portfolio/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b5cff">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
@@ -35,11 +36,13 @@ if (location.protocol !== 'file:') {
   }
 }
 </script>
+<a id="logo" href="#home" aria-label="Frame, back to home"><img src="media/favicon.svg" alt="" width="48" height="48"></a>
 <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#competition">Competition</a><a href="#activities">Activities</a><a href="#contact">Contact</a></nav>
 <canvas aria-hidden="true"></canvas>
 <span id="tag" aria-hidden="true" hidden></span>
 <main>
-<section id="home"><div class="copy"><h1 class="sr">Hi, I’m Frame.</h1><p>ICT student at Mahidol University, looking for a Project Manager internship.</p><a class="go" href="#projects">See my projects</a></div></section>
+<section id="home"><div class="copy"><h1 class="sr">Hi, I’m Frame.</h1><p>ICT student at Mahidol University, looking for a Project Manager internship.</p><a class="go" href="#projects">See my projects</a>
+  <p class="me"><b>Nantapat Phudanngua</b> <a href="https://github.com/nantapat-phu" target="_blank" rel="me noopener">GitHub</a> <a href="https://www.instagram.com/frame.nt" target="_blank" rel="me noopener">Instagram</a></p></div></section>
 
 <section id="about"><div class="copy">
   <h2>I study how software gets made.</h2>
@@ -108,12 +111,13 @@ if (location.protocol !== 'file:') {
 
 <section id="contact"><div class="lift"><form class="postcard" novalidate action="mailto:nantapat.phu@gmail.com" method="post" enctype="text/plain">
   <div class="stamp" aria-hidden="true"></div>
-  <header><h2>Keep in touch</h2><p>Write on the card. It opens as an email in your own mail app.</p></header>
+  <header><h2>Keep in touch</h2><p>Write on the card and post it. It lands straight in my inbox.</p></header>
   <div class="message"><label for="note">Your message</label><textarea id="note" name="note" maxlength="500" rows="7" placeholder="Hi Frame," aria-describedby="left"></textarea><p id="left">500 characters left</p></div>
   <div class="address">
     <p class="to"><b>To</b> <span id="mail">nantapat.phu@gmail.com</span> <button type="button" id="copy">Copy address</button></p>
     <p class="from"><label for="who">From</label><input id="who" name="who" type="text" maxlength="60" autocomplete="name" placeholder="Your name"></p>
-    <button type="submit" id="send">Open in mail app</button>
+    <p class="from"><label for="reply">Your email</label><input id="reply" name="reply" type="email" maxlength="120" autocomplete="email" placeholder="For my reply"></p>
+    <button type="submit" id="send">Send postcard</button>
     <p id="said" role="status"></p>
   </div>
 </form></div></section>

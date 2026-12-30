@@ -21,7 +21,11 @@ function hat() {
   const WIDE = 1, visor = (v, t, h) => { const u = .5 - .5 * Math.cos(Math.PI * v), a = (u * 2 - 1) * WIDE, k = t * Math.max(0, Math.cos(a / WIDE * Math.PI / 2)) ** .55, r = .46 + .4 * k, x = r * Math.sin(a); return [x * 1.04, .015 + h - .05 * k - .42 * x * x * (.35 + .65 * k), r * 1.13 * Math.cos(a)]; };
   add(g, grid(72, 28, (u, v) => { const q = v * TAU, t = .5 - .5 * Math.cos(q); return visor(u, t, .026 * Math.sign(Math.sin(q)) * Math.abs(Math.sin(q)) ** .5); }), cloth);
   const line = (t, h, r, m) => add(g, tube(Array.from({ length: 49 }, (_, i) => visor(i / 48, t, h)), r), m); line(1, 0, .024, trim); for (const t of [.3, .5, .7]) line(t, .027, .005, stitch);
-  const F = add(g, puff([[-.1, -.13], [-.035, -.13], [-.035, -.03], [.07, -.03], [.07, .03], [-.035, .03], [-.035, .075], [.1, .075], [.1, .135], [-.1, .135]], .05, .018), soft('#16307e'), 0, .25, .53); F.rotation.x = -.3;
+  // PM on the front: two padded letters, each turned a little so they follow the curve of the crown
+  const P = new THREE.Shape([[-.1, -.13], [-.036, -.13], [-.036, -.045], [.02, -.045]].map(p => new THREE.Vector2(...p))); P.absarc(.02, .045, .09, -Math.PI / 2, Math.PI / 2); P.lineTo(-.1, .135);
+  P.holes.push(new THREE.Path([[-.036, .022], [-.036, .068], [.012, .068]].map(p => new THREE.Vector2(...p))).absarc(.012, .045, .023, Math.PI / 2, -Math.PI / 2, true));
+  const M = [[-.13, -.13], [-.07, -.13], [-.07, .03], [0, -.07], [.07, .03], [.07, -.13], [.13, -.13], [.13, .135], [.075, .135], [0, .025], [-.075, .135], [-.13, .135]];
+  for (const [shape, x, turn] of [[P, -.135, -.24], [M, .125, .24]]) add(g, puff(shape, .05, .012), soft('#16307e'), x, .25, .515).rotation.set(-.3, turn, 0, 'YXZ');
   return g;
 }
 // A smile with a tongue, matte like felt to go with the fur

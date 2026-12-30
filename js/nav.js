@@ -1,4 +1,4 @@
-// The menu: one word in the corner that opens a list of the pages. The same on every screen size.
+// The menu: one word in the corner that opens a list of the pages. The same on every screen size. A mouse only has to point at it; a finger or the keyboard presses it.
 const menu = document.querySelector('nav'), button = document.querySelector('#menu'), links = [...document.querySelectorAll('#links a')];
 let here = -1;      // the page the visitor is on
 
@@ -13,7 +13,10 @@ export function showPage(page) {
   document.body.dataset.page = page;      // some pages colour their text by it, see css/projects.css
 }
 export function nav() {
-  button.addEventListener('click', () => open(!menu.classList.contains('open')));
+  let leave = 0, since = 0;      // the timer that closes it, and when the mouse opened it
+  menu.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(leave); if (!menu.classList.contains('open')) { since = e.timeStamp; open(true); } });
+  menu.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') leave = setTimeout(() => open(false), 250); });      // a short slip off the edge does not close it
+  button.addEventListener('click', e => { if (since && e.timeStamp - since < 500) return; open(!menu.classList.contains('open')); });      // pointing and pressing in one go leaves it open
   links.forEach(l => l.addEventListener('click', () => { open(false); l.blur(); }));
   document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) open(false); });      // a press anywhere else
   menu.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); button.focus(); } });

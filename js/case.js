@@ -10,7 +10,7 @@ const link = (name, href, text) => { const a = make('a', name, text); a.href = h
 
 function build(from) {
   const back = from.closest('section').id, copy = q => from.querySelector(q).cloneNode(true), name = from.dataset.name ?? from.querySelector('h2').textContent;
-  const words = make('div', 'words', link('back', '#' + back, 'Back'), copy('.kind'), copy('h2'), copy('p:not(.kind, .acts)'));
+  const words = make('div', 'words', link('back', '#' + back, 'Back'), copy('.kind'), copy('h2'), ...[...from.querySelectorAll('.award')].map(e => e.cloneNode(true)), copy('p:not(.kind, .acts)'));
   const told = make('figure', 'told', copy('.facts')), rail = make('i', 'rail', make('i'));
   const more = document.querySelector(`[data-figures="${from.dataset.more}"]`)?.content.cloneNode(true).children ?? [];      // its own pictures, if it has any
   const box = make('div', 'case', rail, words, make('div', 'track', make('div', 'frame', ...more, told, make('figure', 'end'))));

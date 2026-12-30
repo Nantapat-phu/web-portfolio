@@ -63,7 +63,8 @@ button:hover, .go:hover { background: #ffdc5c; } button:active, .go:active { tra
 #activities .copy > div > p { font-size: var(--text); } .copy .play { background: var(--yellow); } #activities .play, #now.dark { background: var(--navy); color: #fff; } #activities .play:hover, #now.dark:hover { background: #1746c4; }
 
 /* Contact: a postcard to write on. The stamp is a real hole (clip-path from js/postcard.js) with the star behind it */
-.lift { justify-self: center; filter: drop-shadow(0 7px 0 #c3d8f7) drop-shadow(0 22px 26px #0b1f5c55); }
+/* A box-shadow stays outside the card, so nothing of it shows through the hole of the stamp */
+.lift { justify-self: center; border-radius: 8px; box-shadow: 0 7px 0 #c3d8f7, 0 22px 40px #0b1f5c40; }
 .postcard { position: relative; width: min(86vw, 62rem); background: #fff; border-radius: 8px; padding: 2.4rem 2.6rem 2.2rem; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-areas: "head stamp" "message address"; grid-template-rows: auto 1fr; gap: 1.1rem 3.2rem; border: 10px solid; border-image: repeating-linear-gradient(135deg, var(--blue) 0 18px, #fff 18px 32px, var(--yellow) 32px 50px, #fff 50px 64px) 10; }
 .nw { white-space: nowrap; }
 .postcard header { grid-area: head; align-self: center; } .postcard h2 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); } .postcard header p { margin-top: .7rem; font-size: var(--text); line-height: 1.4; max-width: 32ch; }

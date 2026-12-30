@@ -14,8 +14,8 @@ import { projects } from './sets/projects.js';
 import { competition } from './sets/competition.js';
 import { activities } from './sets/activities.js';
 const IDS = ['home', 'about', 'projects', 'competition', 'activities', 'contact'], sections = IDS.map(id => document.getElementById(id));
-const PROJECTS = ['coin', 'ticket', 'plane', 'tee', 'football'];      // icon of each project, in card order
-const NAMES = Object.keys(badges), HOME = { cap: 1, umbrella: 3, die: 4, mail: 5 }, DOORS = ['cap', 'coin', 'umbrella', 'die', 'mail'], LABEL = { cap: 'About', coin: 'Projects', umbrella: 'Competition', die: 'Activities', mail: 'Contact' };   // which page an icon belongs to; the rest belong to Projects
+const COUNT = 5;      // projects
+const HOME = { cap: 1, coin: 2, umbrella: 3, die: 4, mail: 5 }, DOORS = Object.keys(HOME), NAMES = DOORS, LABEL = { cap: 'About', coin: 'Projects', umbrella: 'Competition', die: 'Activities', mail: 'Contact' };   // the page behind every icon
 const near = (c, i) => ease(1 - Math.abs(c - i));
 const back = k => { k = clamp(k, 0, 1) - 1; return 1 + 2.2 * k ** 3 + 1.2 * k ** 2; };
 
@@ -61,7 +61,7 @@ function chapter() {
   for (let i = 0; i < 5; i++) if (y < at[i + 1].from) return i + THREE.MathUtils.smoothstep((y - at[i].to) / (at[i + 1].from - at[i].to), i ? .28 : .08, i ? .72 : .6); else if (y <= at[i + 1].to) return i + 1;
   return 5;
 }
-const cards = [...document.querySelectorAll('[data-act^="p"]')], stamp = $('.stamp'), links = [...document.querySelectorAll('nav a')];
+const stamp = $('.stamp'), links = [...document.querySelectorAll('nav a')];
 let menu = '';      // icon of the menu link that has keyboard focus; it lifts in the ring
 links.forEach(l => { l.addEventListener('focus', () => { menu = DOORS.find(n => LABEL[n] === l.textContent); }); l.addEventListener('blur', () => { menu = ''; }); });
 // The menu shows after jumping to a page or scrolling up, and hides on scrolling down and on the home page
@@ -78,7 +78,7 @@ const at = new THREE.Vector3(), side = new THREE.Vector3();
 run({
   box: { wide: { w: 10.6, h: 7, use: [1, 1], x: 0, y: 0 }, tall: { w: 5.6, h: 9, use: [1, 1], x: 0, y: 0 } },
   targets: [hero.root, ...NAMES.map(n => badges[n]), ...TOYS.map(o => o.m), ...PARTS.map(p => p.m)],
-  make: narrow => ({ narrow, t: 0, sky: 12, hand: [0, 0, 0], tap: [0, 0, 99], air: PROJECTS.map((_, i) => +!i), idle: 1, intro: skip ? 1 : 0, c: chapter(), ring: 0, spin: 0, drag: 0, over: -1, lift: DOORS.map(() => 0), toys: TOYS.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0 })), sel: 0, sets: SETS.map(o => o ? o.make() : 0), w: PROJECTS.map((_, i) => +!i), ...rest() }),
+  make: narrow => ({ narrow, t: 0, sky: 12, hand: [0, 0, 0], tap: [0, 0, 99], air: Array.from({ length: COUNT }, (_, i) => +!i), idle: 1, intro: skip ? 1 : 0, c: chapter(), ring: 0, spin: 0, drag: 0, over: -1, lift: DOORS.map(() => 0), toys: TOYS.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0 })), sel: 0, sets: SETS.map(o => o ? o.make() : 0), w: Array.from({ length: COUNT }, (_, i) => +!i), ...rest() }),
   step(s, input) {
     if (queue.length) { const q = queue.shift(); if (q === 'hop') s.vy += .9; else input.events.push(q); }
     for (const e of input.events) { if (e === 'skip') s.intro = Math.max(s.intro, PART / INTRO); else if (e === 'poke') s.toys.forEach((q, j) => { const [hx, hy] = toyAt(TOYS[j], s.narrow), d = Math.hypot(hx, hy) || 1; q.vx += hx / d * 5; q.vy += hy / d * 5; q.va += 6; }); else if (e.sky) { if (!input.paused) s.tap = [input.x, input.y, 0]; } else if (e.set) continue; else if (e >= 100) s.toys[e - 100].va += 14; else s.sel = e; }
@@ -147,11 +147,11 @@ run({
     let best = -2, close = '';
     side.set(x + s.x * 1.15 + (s.narrow ? 1.35 : -1.45 * Math.sign(P.x)) * size, y - 1.05 * size + jump * .6 + s.y * 1.15, 1);
     NAMES.forEach((n, j) => {
-      const p = PROJECTS.indexOf(n), k = n === 'mail' ? 0 : (p < 0 ? near(c, HOME[n]) : near(c, 2) * s.w[p]) * land, o = badges[n], u = s.ring + j / NAMES.length * Math.PI * 2, d = DOORS.indexOf(n), ring = d < 0 ? 0 : home * back((a - PART - .35 - d * .08) / .6), show = Math.max(k, ring);
+      const k = n === 'mail' || n === 'coin' ? 0 : near(c, HOME[n]) * land, o = badges[n], u = s.ring + j / NAMES.length * Math.PI * 2, d = DOORS.indexOf(n), ring = d < 0 ? 0 : home * back((a - PART - .35 - d * .08) / .6), show = Math.max(k, ring);
       o.visible = show > .01; if (!o.visible) return;
       o.position.copy(at.set(x + R[0] * Math.cos(u), y + R[1] * Math.sin(u) + Math.sin(s.t * Math.PI * .4 + j) * .07 * s.idle, .3).lerp(side, k));
-      const set = p < 0 ? HOME[n] : 2, shelf = SETS[set]?.spot?.(p, ease(s.w[p])) ?? looks[set]?.badge, big = shelf ? shelf.s * (SETS[set].swell?.(s.sets[set]) ?? 1) * spots[set].k : s.narrow ? 1.1 : 1.45;
-      if (shelf && k > 0) { const b = spots[set]; o.position.copy(at.set(x + R[0] * Math.cos(u), y + R[1] * Math.sin(u), .3)).lerp(spot.set(b.x + shelf.x * b.k + s.x, b.y + shelf.y * b.k + s.y, shelf.z * b.k), p < 0 ? k : 1); }
+      const set = HOME[n], shelf = looks[set]?.badge, big = shelf ? shelf.s * (SETS[set].swell?.(s.sets[set]) ?? 1) * spots[set].k : s.narrow ? 1.1 : 1.45;
+      if (shelf && k > 0) { const b = spots[set]; o.position.copy(at.set(x + R[0] * Math.cos(u), y + R[1] * Math.sin(u), .3)).lerp(spot.set(b.x + shelf.x * b.k + s.x, b.y + shelf.y * b.k + s.y, shelf.z * b.k), k); }
       if (ring > 0) {      // the 3D ring at home: half of it passes behind the star, half in front
         const v = s.ring + d / DOORS.length * Math.PI * 2, up = s.lift[d], front = -Math.sin(v);
         spot.set(RX * Math.cos(v) + s.lookX * .15, y + (s.narrow ? .1 : .05) - .8 * front + .28 * Math.cos(v) + .22 * up + .06 * Math.sin(s.t * Math.PI * .4 + d) * s.idle, RZ * front); o.position.lerpVectors(spot, o.position, k);
@@ -182,7 +182,7 @@ run({
     if (chosen !== s.sel) showProject(chosen = s.sel);
   },
   act: a => a === 'skip' ? 'skip' : a === 'now' ? { set: Math.round(chapter()), hit: -1 } : /^p\d$/.test(a) ? Number(a.slice(1)) : { set: IDS.indexOf(a), hit: -1 },
-  tap: t => { if (t < 0) return { sky: true }; if (!t) return 'poke'; if (t >= BASE) return PARTS[t - BASE]; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1], p = PROJECTS.indexOf(n); if (n === 'die' && Math.round(chapter()) === 4) return { set: 4, hit: -1 }; if (p >= 0) cards[p].click(); if (Math.round(chapter()) === (p >= 0 ? 2 : HOME[n])) return; jumping = true; sections[p >= 0 ? 2 : HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
+  tap: t => { if (t < 0) return { sky: true }; if (!t) return 'poke'; if (t >= BASE) return PARTS[t - BASE]; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1]; if (n === 'die' && Math.round(chapter()) === 4) return { set: 4, hit: -1 }; if (Math.round(chapter()) === HOME[n]) return; jumping = true; sections[HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
   say: () => '',
   test: {
     input: n => ({ c: Math.min(5, n / 290), events: n === 700 ? [3] : n === 60 ? ['poke'] : [], held: n > 450 && n < 520 ? 0 : -1, dx: 1, dy: 1 }),

@@ -14,7 +14,7 @@ Every page has one thing to touch, and no two pages share the same trick. The mo
 | --- | --- |
 | Home | Pull the star and let go. Turn the ring of icons; it is also the menu. Throw the floating toys around. |
 | About | The star stands on my courses. Pull a block and the tower sways, or press **Shake the blocks**. |
-| Projects | Pick a card and the scenery, the sky and the copy change with it. Then pull the scenery: bend the coins, drag the tables, push the clouds, swing the shirts, tap the ball. |
+| Projects | Pick a card and the whole scene changes. Feed the piggy bank, book a seat, send the plane round, tap the box of shirts, find a time that suits everyone. Coins, tables, clouds and shirts can be pulled. |
 | Competition | The rain really stops at the umbrella. Drag to tilt it, tap to fold it. |
 | Activities | Tap a station and its crew hops. The megaphone calls all six stations in turn. |
 | Contact | Write on the ruled lines. The button opens the card in Gmail, ready to send to me. |

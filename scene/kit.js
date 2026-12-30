@@ -23,7 +23,7 @@ scene.add(key);
 // box: size of the scene in units, use: share of the screen it may fill, x y: shift right and up as a share of the screen
 export function run({ box, make, step, draw, targets, say, act, tap, test }) {
   let state, W, HGT, narrow;
-  const input = { held: -1, over: -1, x: 0, y: 0, dx: 0, dy: 0, near: false, look: null, events: [], paused: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  const input = { held: -1, over: -1, x: 0, y: 0, dx: 0, dy: 0, near: false, look: null, events: [], get reading() { return document.documentElement.classList.contains('reading'); }, paused: matchMedia('(prefers-reduced-motion: reduce)').matches };
   function resize() {
     W = canvas.clientWidth; HGT = canvas.clientHeight;
     if (narrow !== narrowQuery.matches) { narrow = narrowQuery.matches; state = make(narrow); if (input.paused) state.idle = 0; input.held = -1; }

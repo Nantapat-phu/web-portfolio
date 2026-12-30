@@ -176,7 +176,7 @@ run({
     if (chosen !== s.sel) showProject(chosen = s.sel);
   },
   act: a => a === 'skip' ? 'skip' : a === 'now' ? { set: Math.round(chapter()), hit: -1 } : /^p\d$/.test(a) ? Number(a.slice(1)) : { set: IDS.indexOf(a), hit: -1 },
-  tap: t => { if (t < 0) return { sky: true }; if (!t) return 'poke'; if (t >= BASE) return PARTS[t - BASE]; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1]; if (n === 'die' && Math.round(chapter()) === 4) return { set: 4, hit: -1 }; if (Math.round(chapter()) === HOME[n]) return; jumping = true; sections[HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
+  tap: t => { if (t < 0) return { sky: true }; if (!t) return 'poke'; if (t >= BASE) return PARTS[t - BASE]; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1]; if (n === 'die' && Math.round(chapter()) === 4) return { set: 4, hit: -1 }; if (Math.round(chapter()) === HOME[n]) return; sections[HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
   say: () => '',
   test: {
     input: n => ({ c: Math.min(5, n / 290), events: n === 700 ? [3] : n === 60 ? ['poke'] : [], held: n > 450 && n < 520 ? 0 : -1, dx: 1, dy: 1 }),

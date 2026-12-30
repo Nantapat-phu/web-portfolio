@@ -1,20 +1,18 @@
-// The postcard: write on it and post it. FormSubmit (formsubmit.co) turns the card into an email, because a static site cannot send one itself.
-// If the service cannot be reached, the card opens in the visitor's own mail app instead, so the message is never lost.
-const $ = s => document.querySelector(s), card = $('.postcard'), note = $('#note'), who = $('#who'), left = $('#left'), said = $('#said'), mail = $('#mail').textContent, reply = $('#reply'), send = $('#send');
-const title = name => name ? `Postcard from ${name}` : 'Postcard from your portfolio';
+// The postcard: write on it and press the button. It opens as a finished email to me in Gmail, and the visitor presses Send there.
+// A web page may not send mail on its own, so the last step always belongs to the visitor. Phones open their mail app, because Gmail's website cannot start a new message there.
+const $ = s => document.querySelector(s), card = $('.postcard'), note = $('#note'), who = $('#who'), left = $('#left'), said = $('#said'), mail = $('#mail').textContent;
+const phone = matchMedia('(hover: none) and (pointer: coarse)');
 
-export function mailto(message, name) {
-  const body = (message.trim() + (name ? `\n\n${name}` : '')).replace(/\r?\n/g, '\r\n');      // mail clients expect CRLF
-  return `mailto:${mail}?subject=${encodeURIComponent(title(name))}&body=${encodeURIComponent(body)}`;
+// The same letter as two links: one for Gmail, one for whatever mail app the device uses
+export function letter(message, name) {
+  const subject = encodeURIComponent(name ? `Postcard from ${name}` : 'Postcard from your portfolio');
+  const body = encodeURIComponent((message.trim() + (name ? `\n\n${name}` : '')).replace(/\r?\n/g, '\r\n'));      // mail programs expect CRLF
+  return { gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(mail)}&su=${subject}&body=${body}`, app: `mailto:${mail}?subject=${subject}&body=${body}` };
 }
-// Resolves only when the service says it took the card
-async function post(message, name, email) {
-  const answer = await fetch(`https://formsubmit.co/ajax/${mail}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(12000),
-    body: JSON.stringify({ _subject: title(name), _template: 'box', name: name || 'No name given', ...(email && { email }), message }),
-  });
-  const said = await answer.json();
-  if (!answer.ok || String(said.success) !== 'true') throw new Error(said.message || `status ${answer.status}`);
+// Say what happened, with a link for people who do not use Gmail
+function tell(text, link) {
+  said.textContent = text; if (!link) return;
+  const a = document.createElement('a'); a.href = link; a.textContent = 'Use my mail app'; said.append(' ', a);
 }
 // The stamp is cut out of the card with a scalloped edge, so the star standing behind it shows through
 function cut() {
@@ -28,22 +26,15 @@ function cut() {
 export function postcard() {
   const count = () => { const n = note.maxLength - note.value.length; left.textContent = `${n} character${n === 1 ? '' : 's'} left`; left.classList.toggle('few', n <= 50); };
   note.addEventListener('input', () => { count(); said.textContent = ''; }); count();
-  card.addEventListener('submit', async e => {
+  card.addEventListener('submit', e => {
     e.preventDefault();
-    if (send.disabled) return;
-    if (!note.value.trim()) { said.textContent = 'Write a message first.'; note.focus(); return; }
-    if (!reply.checkValidity()) { said.textContent = 'That email address looks incomplete.'; reply.focus(); return; }
-    const message = note.value.trim(), name = who.value.trim();
-    send.disabled = true; send.textContent = 'Sending'; said.textContent = '';
-    try {
-      await post(message, name, reply.value.trim());
-      note.value = ''; count(); said.textContent = 'Sent. Thank you for writing.'; dispatchEvent(new Event('posted'));
-    } catch (error) {
-      console.warn('The card could not be posted directly.', error);
-      said.textContent = 'Could not send it from here, so I asked your mail app to open with this card. If nothing opened, copy the address.';
-      location.href = mailto(message, name);
-    }
-    send.disabled = false; send.textContent = 'Send postcard';
+    if (!note.value.trim()) { tell('Write a message first.'); note.focus(); return; }
+    const { gmail, app } = letter(note.value, who.value.trim());
+    dispatchEvent(new Event('posted'));      // the star in the stamp hops
+    if (phone.matches) { location.href = app; tell('Your mail app should be open. Press Send there.'); return; }
+    const tab = open(gmail, '_blank');      // must happen right in the click, or the browser blocks the new tab
+    if (tab) { tab.opener = null; tell('Your card is open in Gmail. Press Send there. No Gmail?', app); }
+    else { location.href = app; tell('The browser blocked the Gmail tab, so I asked your mail app to open instead.'); }
   });
   $('#copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(mail); said.textContent = 'Address copied.'; }

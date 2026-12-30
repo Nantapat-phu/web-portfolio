@@ -73,8 +73,8 @@ button:hover, .go:hover { background: #ffdc5c; } button:active, .go:active { tra
 .postcard textarea, .postcard input { width: 100%; border: 0; border-radius: 0; background: none; color: #1746c4; font: 500 1.25rem/2.25rem Gabarito, sans-serif; caret-color: var(--blue); } .postcard ::placeholder { color: #5c6c99; opacity: 1; }
 .postcard textarea { flex: 1; min-height: 11.25rem; resize: none; padding: 0 .25rem; background: repeating-linear-gradient(#0000 0 calc(2.25rem - 2px), #0b1f5c2b calc(2.25rem - 2px) 2.25rem) local; } .postcard input { margin-top: .3rem; padding: 0 .25rem; border-bottom: 2px solid #0b1f5c2b; min-height: 44px; }
 .postcard :is(textarea, input):focus { outline: 3px solid var(--blue); outline-offset: 1px; border-radius: 4px; background-color: #f3f8ff; }
-#left { font-size: var(--small); color: #46558a; margin-top: .4rem; } #left.few { color: var(--navy); font-weight: 700; } #said { min-height: 2.8em; line-height: 1.4; font-size: var(--small); }
-#send:disabled { background: #e3eeff; cursor: progress; } #copy { min-height: 44px; padding: .5rem .8rem; font-size: var(--small); background: #e3eeff; } #copy:hover, #send:hover { background: #cfe0fb; } #send:hover { background: #ffdc5c; } .to { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; }
+#left { font-size: var(--small); color: #46558a; margin-top: .4rem; } #left.few { color: var(--navy); font-weight: 700; } #said a { color: #1746c4; font-weight: 600; } #said { min-height: 2.8em; line-height: 1.4; font-size: var(--small); }
+#copy { min-height: 44px; padding: .5rem .8rem; font-size: var(--small); background: #e3eeff; } #copy:hover, #send:hover { background: #cfe0fb; } #send:hover { background: #ffdc5c; } .to { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; }
 
 /* Fixed controls */
 .corner { position: fixed; z-index: 4; right: 5vw; bottom: 1.25rem; } .corner #pause, .corner #skip { background: #fff; color: var(--navy); box-shadow: inset 0 -4px 0 #d3e2fb; } .corner button:hover { background: #dbe7ff; } .corner #now { display: none; }
@@ -129,7 +129,7 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   #links { display: none; flex-direction: column; padding: 0; } .open #links { display: flex; } nav a { height: 48px; padding: 0 1rem 2px; } nav a[aria-current] { font-weight: 700; }
   .mark { left: 1rem; top: 36px; width: 2rem; transition: none; }
   .postcard { width: calc(100vw - 1.5rem); padding: .9rem .9rem .8rem; grid-template-columns: 1fr auto; grid-template-areas: "head stamp" "message message" "address address"; gap: .8rem 1rem; } .postcard h2 { font-size: 2rem; } .postcard header { align-self: start; } .postcard header p { font-size: 1rem; }
-  .stamp { width: 5.6rem; } .postcard textarea { flex: none; height: 11.25rem; } .address { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: .5rem .9rem; } .address > :not(.from) { grid-column: 1 / -1; } #said { min-height: 1.4em; }
+  .stamp { width: 5.6rem; } .postcard textarea { flex: none; height: 11.25rem; } .address { border: 0; margin: 0; padding: 0; display: grid; gap: .5rem; } #said { min-height: 1.4em; }
 }
 /* Low: a phone on its side or a small window. Scene on the left, card on the right */
 @media (min-aspect-ratio: 11/10) and (max-height: 600px), (min-aspect-ratio: 11/10) and (min-width: 768px) and (max-width: 1000px) {

@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://nantapat-phu.github.io/web-portfolio/"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="media/readme/cover.jpg">
+    <source type="image/avif" srcset="media/readme/tour.avif">
     <img src="media/readme/tour.webp" alt="A small white star in a yellow PM cap walks through the site: hello, a pass with my courses, five projects, an umbrella in the rain, six game stations and a postcard." width="100%">
   </picture></a>
 </p>

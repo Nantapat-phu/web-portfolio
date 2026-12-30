@@ -1,12 +1,12 @@
-/* Tokens. Every page sets --ink (text) and --paper (what the text sits on); components only use those two. */
+/* Tokens. Text always sits on a white panel, never straight on the sky, so it reads the same on every page. */
 :root {
   --navy: #0b1f5c; --blue: #1b5cff; --deep: #1239b0; --pale: #cfe4ff; --yellow: #ffcf24; --white: #fff;
-  --ink: var(--white); --paper: var(--blue);
+  --ink: var(--navy); --panel: inset 0 -5px 0 #d3e2fb, 0 5px 0 #0b2a80;      /* the edge that makes a white slab look thick */
   --text: 1.0625rem; --small: .9375rem;
   --dock: 84px;                       /* strip under the cards on narrow screens, also read by js/stops.js */
 }
 * { box-sizing: border-box; margin: 0; }
-body { background: var(--blue); color: #fff; font: 400 1.1875rem/1.55 Gabarito, system-ui, sans-serif; overflow-x: clip; }
+body { background: #8fcbff; color: var(--ink); font: 400 1.1875rem/1.55 Gabarito, system-ui, sans-serif; overflow-x: clip; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: pan-y; }
 canvas.on { cursor: grab; } canvas.held { cursor: grabbing; }
 
@@ -22,49 +22,45 @@ nav a:hover { background: #e6effd; } nav a[aria-current] { background: var(--yel
 .away #logo { visibility: visible; transform: none; transition: transform .45s cubic-bezier(.2, 1.3, .4, 1); }
 
 /* Pages: 135% of the screen each, so there is room to scroll between two resting points */
-section { position: relative; z-index: 2; min-height: 135svh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: 0 6vw; color: var(--ink); pointer-events: none; }
+section { position: relative; z-index: 2; min-height: 135svh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: 0 4vw; pointer-events: none; }
 section > * { pointer-events: auto; }
 h1, h2 { font-weight: 800; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
-h2 { font-size: clamp(2.5rem, 4.6vw, 4.5rem); }
-.copy { width: 40vw; max-width: 38rem; }
+h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
+section:not(#home, #activities) .copy, #home .card, #activities .copy > * { background: #fff; border-radius: 18px; box-shadow: var(--panel); padding: 1.6rem 1.75rem 1.9rem; }
+.copy { width: 44.5vw; max-width: 42rem; }
 .copy p { margin-top: 1rem; max-width: 44ch; }
 .facts { margin-top: 1.4rem; font-size: var(--text); line-height: 1.4; }
-.facts div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .75rem; padding: .55rem 0; border-top: 2px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+.facts div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .75rem; padding: .55rem 0; border-top: 2px solid #d3e2fb; }
 .facts dt { font-weight: 700; } .facts dd { margin: 0; }
 .facts a { color: inherit; font-weight: 600; text-underline-offset: .2em; text-decoration-thickness: 2px; margin-right: 1.25rem; display: inline-block; padding: .2rem 0; } .facts a:hover { text-decoration-thickness: 4px; }
 
 button, .go { font: 600 1.0625rem/1.2 Gabarito, sans-serif; min-height: 48px; padding: .8rem 1.3rem; border: 0; border-radius: 12px; background: var(--yellow); color: var(--navy); cursor: pointer; text-decoration: none; display: inline-block; }
-button:hover, .go:hover { background: #fff; } button:active, .go:active { transform: translateY(2px); }
+button:hover, .go:hover { background: #ffdc5c; } button:active, .go:active { transform: translateY(2px); }
 :is(a, button, textarea, input):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .play { margin-top: 1.4rem; }
 
-#home .copy { width: min(88vw, 44rem); max-width: none; justify-self: center; align-self: start; margin-top: min(80svh, 100svh - 10rem); position: sticky; top: min(80svh, 100svh - 10rem); text-align: center; color: var(--navy); font-weight: 500; } #home .copy p { max-width: none; margin: 0; } #home .go { margin-top: .7rem; }
-#home .me { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.25rem; margin-top: .35rem; font-size: var(--text); } .me b { font-weight: 700; } .me a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: .2em; text-decoration-thickness: 2px; } .me a:hover { text-decoration-thickness: 4px; } #home .me { animation-delay: .24s !important; }
+#home .copy { --top: min(77svh, 100svh - 12rem); width: min(calc(100vw - 1.5rem), 43rem); max-width: none; justify-self: center; align-self: start; margin-top: var(--top); position: sticky; top: var(--top); text-align: center; font-weight: 500; } #home .card { padding: .8rem 1.5rem .7rem; } #home .copy p { max-width: none; margin: 0; } #home .go { margin-top: 1.1rem; }
+#home .me { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.25rem; font-size: var(--text); } .me b { font-weight: 700; } .me a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: .2em; text-decoration-thickness: 2px; } .me a:hover { text-decoration-thickness: 4px; }
 
-#about { --ink: var(--navy); --paper: var(--pale); } #about .copy { justify-self: end; }
+#about .copy { justify-self: end; }
 
-/* Projects: the page takes the colour of the chosen project (data-on is set by js/picker.js) */
-#projects { transition: color .3s; } #projects[data-on="1"], #projects[data-on="2"], #projects[data-on="4"] { --ink: var(--navy); }
-#projects[data-on="0"] { --paper: var(--blue); } #projects[data-on="1"] { --paper: #e9f2ff; } #projects[data-on="2"] { --paper: #a5d2ff; } #projects[data-on="3"] { --paper: var(--navy); } #projects[data-on="4"] { --paper: var(--yellow); }
-#projects .copy { width: 42vw; }
-.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin-bottom: 2rem; }
-.cards button { min-height: 5rem; padding: .7rem; border-radius: 10px; background: color-mix(in srgb, var(--ink) 13%, var(--paper)); color: var(--ink); text-align: left; display: flex; align-items: flex-end; font-size: var(--small); transition: transform .25s cubic-bezier(.2, 1.5, .4, 1); }
-.cards button:hover { background: color-mix(in srgb, var(--ink) 24%, var(--paper)); } .cards button[aria-pressed=true] { background: var(--ink); color: var(--paper); transform: translateY(-.5rem); }
+/* Projects */
+#projects .copy { width: 45.6vw; }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin-bottom: 1.6rem; }
+.cards button { min-height: 5rem; padding: .7rem; border-radius: 10px; background: #dcecff; color: var(--ink); text-align: left; display: flex; align-items: flex-end; font-size: var(--small); }
+.cards button:hover { background: #bfdcff; } .cards button[aria-pressed=true] { background: var(--navy); color: #fff; }
 .works article + article { margin-top: 3rem; } .picked .works { display: grid; } .picked .works article { grid-area: 1 / 1; margin: 0; visibility: hidden; } .picked .works article.on { visibility: visible; }
 .kind { font-weight: 600; margin-top: .5rem !important; }
 
 /* Competition: the umbrella spans the page and the copy stands under it */
-#competition { --paper: var(--deep); }
-#competition .copy { --unit: min(9.245vw, (100svh - 90px) / 6); /* one unit of the 3D set, as place() in scene/main.js fits it */ align-self: start; margin: calc(67.5svh + 31px - 1.36 * var(--unit)) 0 0 44vw; width: 39vw; max-width: 47rem; font-size: var(--text); } #competition .copy p { margin-top: .6rem; max-width: 52ch; } #competition h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
+#competition .copy { --unit: min(9.245vw, (100svh - 90px) / 6); /* one unit of the 3D set, as place() in scene/main.js fits it */ align-self: start; margin: calc(67.5svh + 11px - 1.36 * var(--unit)) 0 0 47.25vw; width: 44.7vw; max-width: 50rem; padding: 1.1rem 1.6rem 1.5rem; font-size: var(--text); } #competition .copy p { margin-top: .6rem; max-width: 52ch; } #competition h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
 #competition .facts { margin-top: .9rem; font-size: 1rem; line-height: 1.35; } #competition .facts div { padding: .42rem 0; } #competition .play { margin-top: .9rem; }
 
 /* Activities: copy on both sides of the star, stations across the bottom */
-#activities { --ink: var(--navy); --paper: var(--yellow); }
-#activities .copy { align-self: start; margin-top: calc(17.5svh + 5.5rem); width: 100%; max-width: 82rem; justify-self: center; display: grid; grid-template-columns: 28vw 28vw; justify-content: space-between; } #activities .facts { margin-top: 0; }
+#activities .copy { align-self: start; margin-top: calc(17.5svh + 7.1rem); width: 100%; max-width: 92rem; justify-self: center; display: grid; grid-template-columns: 31.6vw 30.3vw; justify-content: space-between; align-items: start; } #activities .facts { margin-top: 0; padding: .5rem 1.5rem .9rem; } #activities .facts div:first-child { border-top: 0; }
 #activities .copy > div > p { font-size: var(--text); } .copy .play { background: var(--yellow); } #activities .play, #now.dark { background: var(--navy); color: #fff; } #activities .play:hover, #now.dark:hover { background: #1746c4; }
 
 /* Contact: a postcard to write on. The stamp is a real hole (clip-path from js/postcard.js) with the star behind it */
-#contact { --ink: var(--navy); --paper: var(--white); }
 .lift { justify-self: center; filter: drop-shadow(0 7px 0 #c3d8f7) drop-shadow(0 22px 26px #0b1f5c55); }
 .postcard { position: relative; width: min(86vw, 62rem); background: #fff; border-radius: 8px; padding: 2.4rem 2.6rem 2.2rem; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-areas: "head stamp" "message address"; grid-template-rows: auto 1fr; gap: 1.1rem 3.2rem; border: 10px solid; border-image: repeating-linear-gradient(135deg, var(--blue) 0 18px, #fff 18px 32px, var(--yellow) 32px 50px, #fff 50px 64px) 10; }
 .nw { white-space: nowrap; }
@@ -82,9 +78,9 @@ button:hover, .go:hover { background: #fff; } button:active, .go:active { transf
 .corner { position: fixed; z-index: 4; right: 5vw; bottom: 1.25rem; } .corner #pause, .corner #skip { background: #fff; color: var(--navy); } .corner button:hover { background: #dbe7ff; } .corner #now { display: none; }
 .opening nav, .opening section { visibility: hidden; } body:not(.opening) #skip, body:not([data-scene]) #skip, .opening #pause { display: none; } .opening { overflow: hidden; }
 output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#tag { position: fixed; z-index: 3; left: 0; top: 0; padding: .35rem .75rem; border-radius: 10px; background: #fff; color: var(--navy); font-weight: 600; font-size: 1rem; line-height: 1.3; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) { body:not(.opening) #home .copy > * { animation: rise .55s cubic-bezier(.2, .8, .3, 1) both; } #home .copy > :nth-child(2) { animation-delay: .08s !important; } #home .copy > :nth-child(3) { animation-delay: .16s !important; } }
-@media (prefers-reduced-motion: reduce) { nav, .menu nav, #logo, .away #logo, .cards button, #projects { transition: none; } }
+#tags span { position: fixed; z-index: 3; left: 0; top: 0; padding: .4rem .8rem .55rem; border-radius: 12px; background: #fff; box-shadow: inset 0 -4px 0 #d3e2fb; font-weight: 600; font-size: 1rem; line-height: 1.3; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { body:not(.opening) #home .copy > * { animation: rise .55s cubic-bezier(.2, .8, .3, 1) both; } #home .copy > :nth-child(n + 2) { animation-delay: .08s !important; } }
+@media (prefers-reduced-motion: reduce) { nav, .menu nav, #logo, .away #logo { transition: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
 
 /* Big monitors: grow the type with the screen, or it looks lost beside the scene */
@@ -97,21 +93,21 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
 }
 @media (min-aspect-ratio: 11/10) and (max-height: 700px), (min-aspect-ratio: 11/10) and (max-width: 1150px) {
   .postcard { width: min(86vw, 55rem); }      /* keeps the card clear of the pause button */
-  #activities .copy { margin-top: calc(17.5svh + 5rem); } #activities .facts { font-size: .9375rem; } #activities .facts div { padding: .35rem 0; }      /* and the list clear of the megaphone */
+  #activities .copy { margin-top: calc(17.5svh + 6.8rem); } #activities .facts { font-size: .9375rem; } #activities .facts div { padding: .35rem 0; }      /* and the list clear of the megaphone */
 }
 /* Narrow and low screens (same queries as js/stops.js): the copy moves onto a white card and its button goes next to the pause button */
 @media (max-width: 1000px), (max-aspect-ratio: 11/10), (max-height: 600px) {
-  section:not(#home) .copy, #competition .copy, #activities .copy { --ink: var(--navy); --paper: #fff; position: relative; width: 100%; max-width: none; margin: 0; align-self: end; justify-self: stretch; display: block; background: #fff; color: var(--navy); border-radius: 20px; padding: 1.25rem; font-size: 1.0625rem; line-height: 1.45; }
+  section:not(#home) .copy, #competition .copy, #activities .copy { position: relative; width: 100%; max-width: none; margin: 0; align-self: end; justify-self: stretch; display: block; background: #fff; border-radius: 18px; box-shadow: var(--panel); padding: 1.25rem 1.25rem 1.5rem; font-size: 1.0625rem; line-height: 1.45; }
   .copy p, #competition .copy p { margin-top: .6rem; max-width: 64ch; } .facts, #activities .facts, #competition .facts { margin-top: .8rem; font-size: 1rem; line-height: 1.4; } .facts div, #competition .facts div { padding: .45rem 0; grid-template-columns: 4.4rem minmax(0, 1fr); }
   h2, #competition h2 { font-size: 2rem; }
-  .copy .play { display: none; }
-  .cards { display: flex; overflow-x: auto; margin: 0 -1.25rem 1rem; padding: .5rem 1.25rem 0; scrollbar-width: none; } .cards button { flex: 0 0 7.4rem; min-height: 4rem; } .cards button[aria-pressed=true] { transform: none; }
+  .copy .play { display: none; } #activities .copy > * { background: none; box-shadow: none; padding: 0; }
+  .cards { display: flex; overflow-x: auto; margin: 0 -1.25rem 1rem; padding: .5rem 1.25rem 0; scrollbar-width: none; } .cards button { flex: 0 0 7.4rem; min-height: 4rem; }
   .corner { left: 0; right: 0; bottom: 0; height: var(--dock); padding: 0 1rem; display: flex; align-items: center; justify-content: flex-end; gap: .75rem; } .corner #now:not([hidden]) { display: block; margin-right: auto; }
 }
 /* Narrow or upright: the scene on top, the card below, the buttons in a strip under it */
 @media (max-aspect-ratio: 11/10), (max-width: 767px) and (min-height: 601px) {
   section { align-items: end; padding: 46svh .75rem calc(17.5svh + var(--dock)); }
-  #home { padding: 0 .75rem; } #home .copy { margin-top: 71svh; top: 71svh; }
+  #home { padding: 0 .75rem; } #home .copy { --top: calc(100svh - 15rem); height: calc(15rem - 1.2rem); display: flex; flex-direction: column; justify-content: space-between; } #home .card { padding: .7rem .75rem .5rem; margin-top: auto; } #home .card, #home .card .me { font-size: clamp(.92rem, 4.35vw, 1.0625rem); } #home .me { gap: 0 .8rem; } #home .go { align-self: flex-start; margin-left: .25rem; }      /* the button shares a row with Pause motion */
   /* Not quite opaque: a fully opaque strip over the canvas makes Chromium's compositor trim the wrong edge of the picture */
   .corner.solid { background: color-mix(in srgb, var(--ground, var(--blue)) 99.6%, transparent); }
   #contact { align-items: center; padding: calc(17.5svh + 1rem) .75rem calc(17.5svh + var(--dock)); }
@@ -128,5 +124,5 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   .lift { justify-self: end; } .postcard { width: min(100vw - 12.5rem, 55rem); }
 }
 /* No WebGL or no Three.js: the same pages on plain grounds */
-.flat canvas, .flat #pause, .flat .play, .flat .corner { display: none; } .flat section { background: var(--paper); min-height: 0; padding-block: 6rem; } .flat #home { background: var(--pale); padding-top: 8rem; } .flat #home .copy { position: static; margin: 0; } .flat #home h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 4rem; } .flat .copy { margin: 0 auto !important; justify-self: center !important; width: min(88vw, 44rem) !important; } .flat #activities .copy { display: block; } .flat #activities .facts { margin-top: 1.4rem; }
-.flat #contact { background: var(--deep); } .flat #projects:not(.picked) .cards { display: none; }      /* no script: all five projects are listed, so there is nothing to pick */
+.flat canvas, .flat #pause, .flat .play, .flat .corner { display: none; } .flat section { background: var(--pale); min-height: 0; padding-block: 6rem; } .flat #home { background: var(--pale); padding-top: 8rem; } .flat #home .copy { position: static; margin: 0; } .flat #home h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 4rem; } .flat .copy { margin: 0 auto !important; justify-self: center !important; width: min(88vw, 44rem) !important; } .flat #activities .copy { display: block; } .flat #activities .facts { margin-top: 1.4rem; }
+.flat #projects:not(.picked) .cards { display: none; }      /* no script: all five projects are listed, so there is nothing to pick */

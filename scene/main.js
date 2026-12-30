@@ -35,7 +35,7 @@ const BEADS = 44, beads = new THREE.InstancedMesh(new THREE.SphereGeometry(.036,
 const FORM = { ball: () => new THREE.SphereGeometry(1, 48, 32), ring: () => new THREE.TorusGeometry(.72, .3, 24, 64), star: () => puff(outline().map(p => [p.x * .62, p.y * .62]), .12, .2), pill: () => new THREE.CapsuleGeometry(.42, .9, 16, 40) };
 const TOYS = [['ball', YELLOW, -.47, -.4, -.5, -.44, 2.4, .85], ['ring', BLUE, .455, .22, .41, .165, -1, .6], ['star', YELLOW, -.45, .22, -.4, .175, -1, .55], ['ball', BLUE, -.33, -.31, -.43, -.165, .8, .26], ['pill', BLUE, .34, -.33, .43, -.16, .8, .36], ['ball', YELLOW, .43, -.24, -.2, -.44, .4, .2]].map(([form, color, x, y, nx, ny, z, r]) => { const m = new THREE.Mesh(FORM[form](), soft(color)); m.castShadow = m.receiveShadow = true; scene.add(m); return { m, x, y, nx, ny, z, r }; });
 const toyAt = (o, narrow) => { const h = 2 * (camera.position.z - o.z) * Math.tan(camera.fov * Math.PI / 360); return [(narrow ? o.nx : o.x) * h * camera.aspect, (narrow ? o.ny : o.y) * h]; };
-const tags = Object.fromEntries(DOORS.map(n => { const m = document.createElement('span'); m.textContent = LABEL[n]; m.hidden = true; $('#tags').append(m); return [n, m]; })), intro = $('#home .copy'), spot = new THREE.Vector3();
+const tags = Object.fromEntries(DOORS.map(n => { const m = document.createElement('span'); m.textContent = LABEL[n]; m.hidden = true; $('#tags').append(m); return [n, m]; })), intro = $('#home .copy'), panel = $('#home .card'), spot = new THREE.Vector3();
 
 // One set per page, in the order of IDS. Home and Contact are drawn below.
 const SETS = [null, about, projects, competition, activities], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
@@ -159,9 +159,10 @@ run({
     });
     const read = 1 - clamp((scrollY / HGT - .08) / .2, 0, 1); intro.style.opacity = read; intro.style.visibility = read ? '' : 'hidden';      // the text fades before the scene moves
     // Name tags on the home page. One that would cover the star waits until its icon comes round to the front; narrow screens only have room for the nearest
+    const roof = home < .9 ? HGT : panel.getBoundingClientRect().top;
     for (const n of DOORS) {
       const o = badges[n], m = tags[n], back = o.position.z < 0 && Math.abs(o.position.x - x) < 1.7 * size; m.hidden = home < .9 || a < INTRO || back || (s.narrow && n !== close); if (m.hidden) continue;
-      spot.copy(o.position); spot.y -= .42 * o.scale.y; spot.project(camera); m.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${((1 - spot.y) / 2 * HGT).toFixed(1)}px) translate(-50%, 0)`;
+      spot.copy(o.position); spot.y -= .42 * o.scale.y; spot.project(camera); m.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${Math.min((1 - spot.y) / 2 * HGT, roof - m.offsetHeight - 6).toFixed(1)}px) translate(-50%, 0)`;      // never over the text panel
     }
     const page = Math.round(c);
     document.body.classList.toggle('opening', opening);

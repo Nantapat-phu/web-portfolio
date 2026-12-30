@@ -47,7 +47,7 @@ const compact = narrow => narrow || low.matches;      // both use the smaller ve
 const NAV = 104;      // room for the menu
 function place(i, narrow) {
   const W = canvas.clientWidth, HGT = canvas.clientHeight, u = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / HGT, copy = sections[i].querySelector('.copy'), { box, area } = SETS[i].look(compact(narrow)), left = copy.offsetLeft, right = left + copy.offsetWidth;
-  const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(STAGE * HGT, HGT - dock(sections[i]) - copy.offsetHeight) - 8] : low.matches ? [left * .13, left * .94, 8, HGT - 70] : area === 'full' ? [W * .01, W * .99, NAV, HGT - 14] : left > W - right ? [W * .02, left - W * .02, NAV, i === 2 ? HGT - 92 : HGT * .97] : [right + W * .02, W * .98, NAV, HGT - 88];
+  const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(STAGE * HGT, HGT - dock(sections[i]) - copy.offsetHeight) - 20] : low.matches ? [left * .13, left * .94, 8, HGT - 70] : area === 'full' ? [W * .01, W * .99, NAV, HGT - 14] : left > W - right ? [W * .02, left - W * .02, NAV, i === 2 ? HGT - 118 : HGT * .97] : [right + W * .02, W * .98, NAV, HGT - 88];
   const k = Math.min((x1 - x0) * u / box.w, (y1 - y0) * u / box.h), mid = (x0 + x1) / 2, gone = narrow || low.matches ? 0 : scrollY - stops(sections)[i].from;      // on wide screens the set travels with its copy, so text never crosses it
   return { x: (mid - W / 2) * u, y: (HGT / 2 - (y0 + y1) / 2 + gone) * u, k, reach: (right - mid) * u / k, side: W / 2 * u / k };      // reach: right edge of the copy, side: edge of the screen, both in the set's own units
 }

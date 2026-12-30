@@ -3,13 +3,13 @@ import { THREE, H } from '../kit.js';
 import { add, puff, soft, BLUE, YELLOW, NAVY, WHITE } from '../cast.js';
 import { round } from '../icons.js';
 import { outline } from '../star.js';
-import { slab, pop } from './parts.js';
+import { podium, pop } from './parts.js';
 const PI = Math.PI, EACH = 9, HOP = 1.9, R = .74;      // 6 stations x 9 pegs: more than 50, as in the copy
 // Wide screens: one arc across the page. Narrow screens: two rows of three.
 const WIDE = { tilt: .42, ground: -1.12, slab: [5.5, 2.0, 1.15], spots: [-4.35, -2.62, -.87, .87, 2.62, 4.35].map(x => [x, 2.15 - .085 * x * x]), area: 'full', box: { w: 11.2, h: 6.1 }, hero: { x: 0, y: -1.12 + 1.4, s: .93 }, badge: { x: 1.85, y: -.3, z: .5, s: .95 } };
 const TALL = { tilt: .62, ground: -.2, slab: [2.75, 2.35, 1.65], spots: [[-1.62, .95], [0, .95], [1.62, .95], [-1.62, 2.75], [0, 2.75], [1.62, 2.75]], area: 'beside', box: { w: 6.35, h: 6.1 }, hero: { x: -.15, y: -.2 + 1.15, s: .8 }, badge: { x: 1.75, y: 1, z: .8, s: 1.15 } };
 
-const root = new THREE.Group(), floor = new THREE.Group(), base = slab(floor, 1, 1, '#ffe48a'); root.add(floor);
+const root = new THREE.Group(), floor = new THREE.Group(), base = podium(floor, 5.5, 2, { floor: '#ffe48a', rim: BLUE, line: WHITE, stripe: BLUE }); root.add(floor);
 // Plain shapes stand in for the games: what each game was is not described
 const PIECES = [new THREE.SphereGeometry(.22, 40, 28), new THREE.TorusGeometry(.17, .08, 20, 48), puff(outline().map(p => [p.x * .2, p.y * .2]), .05, .07), new THREE.CapsuleGeometry(.12, .24, 12, 32), puff(round(.28, .28, .06), .24, .05), new THREE.CylinderGeometry(.03, .22, .42, 40)];
 const MATS = [[WHITE, BLUE, NAVY], [BLUE, YELLOW, WHITE], [WHITE, YELLOW, NAVY], [BLUE, YELLOW, WHITE], [WHITE, BLUE, NAVY], [BLUE, YELLOW, WHITE]];      // mat, piece, crew

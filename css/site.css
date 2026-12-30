@@ -49,13 +49,8 @@ button:hover, .go:hover { background: #ffdc5c; } button:active, .go:active { tra
 
 #about .copy { justify-self: end; }
 
-/* Projects */
-#projects .copy { width: 45.6vw; }
-.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin-bottom: 1.6rem; }
-.cards button { min-height: 5rem; padding: .7rem; border-radius: 10px; background: #dcecff; color: var(--ink); text-align: left; display: flex; align-items: flex-end; font-size: var(--small); }
-.cards button:hover { background: #bfdcff; } .cards button[aria-pressed=true] { background: var(--navy); color: #fff; }
+/* Projects: the stage and its label are in css/projects.css */
 .works article + article { margin-top: 3rem; } .picked .works { display: grid; } .picked .works article { grid-area: 1 / 1; margin: 0; visibility: hidden; } .picked .works article.on { visibility: visible; }
-.kind { font-weight: 600; margin-top: .5rem !important; }
 
 /* Competition: the umbrella spans the page and the copy stands under it */
 #competition .copy { --unit: min(9.245vw, (100svh - 90px) / 6); /* one unit of the 3D set, as place() in scene/main.js fits it */ align-self: start; margin: calc(67.5svh + 11px - 1.36 * var(--unit)) 0 0 47.25vw; width: 44.7vw; max-width: 50rem; padding: 1.1rem 1.6rem 1.5rem; font-size: var(--text); } #competition .copy p { margin-top: .6rem; max-width: 52ch; } #competition h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
@@ -97,7 +92,7 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
 /* Large screens held on their side but short: tighten type so the copy still fits */
 @media (min-aspect-ratio: 11/10) and (max-height: 860px), (min-aspect-ratio: 11/10) and (max-width: 1150px) {
   body { font-size: 1.0625rem; } :root { --text: 1rem; } h2 { font-size: clamp(2.25rem, 4.2vw, 3.6rem); } .facts div { padding: .45rem 0; }
-  #competition .copy { font-size: 1rem; } #competition h2 { font-size: 2.75rem; } #competition .facts { font-size: .9375rem; } .cards { margin-bottom: 1.5rem; } .cards button { min-height: 4.4rem; }
+  #competition .copy { font-size: 1rem; } #competition h2 { font-size: 2.75rem; } #competition .facts { font-size: .9375rem; } 
   .postcard { padding: 1.6rem 2.2rem; row-gap: .7rem; } .stamp { width: 10rem; } .postcard textarea { min-height: 11.25rem; }
 }
 @media (min-aspect-ratio: 11/10) and (max-height: 700px), (min-aspect-ratio: 11/10) and (max-width: 1150px) {
@@ -114,12 +109,11 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   .copy p, #competition .copy p { margin-top: .6rem; max-width: 64ch; } .facts, #activities .facts, #competition .facts { margin-top: .8rem; font-size: 1rem; line-height: 1.4; } .facts div, #competition .facts div { padding: .45rem 0; grid-template-columns: 4.4rem minmax(0, 1fr); }
   h2, #competition h2 { font-size: 2rem; }
   .copy .play { display: none; } #activities .copy > * { background: none; box-shadow: none; padding: 0; }
-  .cards { display: flex; overflow-x: auto; margin: 0 -1.25rem 1rem; padding: .5rem 1.25rem 0; scrollbar-width: none; } .cards button { flex: 0 0 7.4rem; min-height: 4rem; }
   .corner { left: 0; right: 0; bottom: 0; height: var(--dock); padding: 0 1rem; display: flex; align-items: center; justify-content: flex-end; gap: .75rem; } .corner:not(.solid) { pointer-events: none; } .corner button { pointer-events: auto; } .corner #now:not([hidden]) { display: block; margin-right: auto; }
 }
 /* Narrow or upright: the scene on top, the card below, the buttons in a strip under it */
 @media (max-aspect-ratio: 11/10), (max-width: 767px) and (min-height: 601px) {
-  #projects, #contact { --dock: 20px; }      /* no button there */
+  #projects, #competition, #activities, #contact { --dock: 20px; }      /* no button there */
   section { align-items: end; padding: 46svh .75rem calc(17.5svh + var(--dock)); }
   #home { padding: 0 .75rem; }
   /* Not quite opaque: a fully opaque strip over the canvas makes Chromium's compositor trim the wrong edge of the picture */

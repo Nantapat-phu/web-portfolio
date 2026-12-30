@@ -10,7 +10,7 @@ function open(yes) {
 export function showPage(page) {
   if (page === here) return; here = page;
   links.forEach((l, i) => i === page - 1 ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
-  document.body.dataset.page = page;      // for styles that depend on the page
+  document.body.dataset.page = page;      // some pages colour their text by it, see css/projects.css
 }
 export function nav() {
   button.addEventListener('click', () => open(!menu.classList.contains('open')));

@@ -9,14 +9,16 @@ const MOODS = {
   morning: { edge: '#99def7', deep: '#409cf2', mid: '#dcecff', low: '#dcecff', lit: '#fffef9', body: '#dbf0ff', shade: '#80baf0', shape: [0, 0, 0, 0], feel: [.6, 0, 0, 0] },
   noon:    { edge: '#d9f0ff', deep: '#a9d6ff', mid: '#eaf5ff', low: '#ffffff', lit: '#ffffff', body: '#f1f8ff', shade: '#b4d6f8', shape: [.02, 0, .75, .5], feel: [.25, 0, .75, 0], sun: [.965, .93], disc: '#ffdc5c' },
   high:    { edge: '#a4d8ff', deep: '#62b0fb', mid: '#d3eaff', low: '#ffffff', lit: '#ffffff', body: '#e4f2ff', shade: '#8fc3f6', shape: [.12, 0, -.35, .3], feel: [0, 0, 0, 0] },
+  // milk is behind a project up close, where people read
   milk:    { edge: '#f4f9ff', deep: '#c3dfff', mid: '#ffffff', low: '#ffffff', lit: '#ffffff', body: '#ffffff', shade: '#9fc6f2', shape: [-.02, 0, .8, .4], feel: [.4, 0, 0, 0] },
+  matinee: { edge: '#8fdcff', deep: '#54b4ff', mid: '#8ed3ff', low: '#dff4ff', lit: '#ffffff', body: '#eefaff', shade: '#8accf7', shape: [-.03, 0, .5, 1], feel: [0, 0, .75, 0], sun: [.27, .62], disc: '#ffdc5c' },
   jet:     { edge: '#c4e5ff', deep: '#8cc9ff', mid: '#c9e6ff', low: '#e6f4ff', lit: '#ffffff', body: '#e4f2ff', shade: '#a3cdf6', shape: [-.12, 0, 0, .5], feel: [1.5, 0, 0, 0] },
   night:   { edge: '#1b3f9c', deep: '#0b1f5c', mid: '#16348a', low: '#2148ad', lit: '#3a62c6', body: '#254aa8', shade: '#14307e', shape: [-.03, 0, 0, .7], feel: [0, 1, 0, 0] },
   sunset:  { edge: '#ffe79a', deep: '#ffd84f', mid: '#ffd84f', low: '#ffc414', lit: '#fffbe6', body: '#fff0b0', shade: '#f2b212', shape: [0, 0, .1, 1], feel: [.5, 0, .8, 0], sun: [.62, .66] },
-  storm:   { edge: '#1c4ac4', deep: '#1239b0', mid: '#1a45bb', low: '#1f4fd0', lit: '#4470da', body: '#2452c4', shade: '#0d2a86', shape: [.05, 1, 0, .6], feel: [0, 0, 0, 1] },
-  golden:  { edge: '#a8daff', deep: '#7cc3ff', mid: '#fff0b8', low: '#ffcf24', lit: '#fffdf2', body: '#ffeaa0', shade: '#f6b91c', shape: [-.05, 0, .35, 1], feel: [.5, 0, 1, 0], sun: [.5, .68] },
+  shower:  { edge: '#c9e2fb', deep: '#8fbdf0', mid: '#cfe5fc', low: '#f1f8ff', lit: '#ffffff', body: '#e3effc', shade: '#86b0e4', shape: [.03, 1, .8, .35], feel: [0, 0, 0, 1] },
+  evening: { edge: '#2a63e6', deep: '#1746c4', mid: '#5f97f5', low: '#ffe9a6', lit: '#fff8dc', body: '#ffe694', shade: '#7da6ee', shape: [-.2, 0, 0, .1], feel: [0, .55, 0, 0] },
 };
-const PROJECTS = ['high', 'milk', 'jet', 'night', 'sunset'], PAGES = ['morning', 'noon', null, 'storm', 'golden', 'morning'];      // null: Projects, where the chosen project decides
+const PROJECTS = ['high', 'matinee', 'jet', 'night', 'sunset'], PAGES = ['morning', 'noon', null, 'shower', 'evening', 'morning'];      // null: Projects, where the chosen project decides
 const COLOURS = ['disc', 'edge', 'deep', 'mid', 'low', 'lit', 'body', 'shade'], KEYS = [...COLOURS, 'shape', 'feel', 'sun'];
 const flat = m => KEYS.map(k => COLOURS.includes(k) ? rgb(m[k] ?? '#fffdea') : m[k] ?? [.5, 1.35]);      // no sun: it waits above the screen
 const MOOD = Object.fromEntries(Object.entries(MOODS).map(([k, m]) => [k, flat(m)]));
@@ -83,9 +85,9 @@ const backdrop = screen({ map: { value: sheet.texture } }, 'varying vec2 v; unif
 
 // c: page 0..5 with the way between two pages, air: how much of each project's sky, hand and tap: [x, y, strength or age]
 // Returns the colour near the bottom of the screen, for the parts of the page that must match it
-export function drawSky({ c, air, t, hand, tap, W, HGT }) {
+export function drawSky({ c, air, t, hand, tap, read, W, HGT }) {
   const top = Math.max(...air), project = cloud(air.reduce((sum, w, i) => sum.map((v, k) => v.map((x, j) => x + w * MOOD[PROJECTS[i]][k][j])), MOOD.night.map(v => v.map(() => 0))), through(top));
-  const i = Math.min(4, Math.floor(c)), way = clamp(c - i, 0, 1), f = way * way * (3 - 2 * way), of = n => PAGES[n] ? MOOD[PAGES[n]] : project, now = cloud(mix(of(i), of(i + 1), f), through(f));
+  const i = Math.min(4, Math.floor(c)), way = clamp(c - i, 0, 1), f = way * way * (3 - 2 * way), of = n => PAGES[n] ? MOOD[PAGES[n]] : project, page = cloud(mix(of(i), of(i + 1), f), through(f)), now = read ? cloud(mix(page, MOOD.milk, read), .6 * through(read)) : page;
   KEYS.forEach((k, n) => uniforms[k].value.fromArray(now[n]));
   uniforms.t.value = t; uniforms.ratio.value = W / HGT; uniforms.climb.value = 1.6 * (i + f) + .8 * air.reduce((sum, w, n) => sum + w * n, 0); uniforms.fly.value = Math.max(Math.sin(Math.PI * f) ** 2, i + f > 1.5 && i + f < 2.5 ? 4 * top * (1 - top) : 0);
   uniforms.hand.value.fromArray(hand); uniforms.tap.value.fromArray(tap);

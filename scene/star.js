@@ -77,7 +77,7 @@ export function star() {
     pos.needsUpdate = true; g.computeVertexNormals(); g.boundingSphere = null;
     const c = Math.cos(s.head), d = Math.sin(s.head), push = s.push;        // only raised arms or dancing push the cap; it stays put while waving
     cap.position.set(-.22 * d, .5 + .22 * c + s.lid + push * .15, 0); cap.rotation.z = .02 + push * .16 + s.head + s.lid * .5;
-    face.position.x = s.lookX * .13; face.position.y = .1 + s.lookY * .07;
+    face.position.x = s.gaze.x * .13; face.position.y = .1 + s.gaze.y * .07;
     eyes.forEach((e, k) => { const shut = s.happy > .5 || (k === 1 && s.wink > .6); e.visible = !shut; smile[k].visible = shut; e.scale.set(1 + s.wow * .18, Math.max(.1, (1 + s.wow * .18) * (1 - (k ? s.wink : 0)) * (1 - s.blink)), 1); });
     brows[0].position.y = .2 + s.wow * .07; brows[0].rotation.z = .06 + s.wow * .12; brows[1].position.y = .245 + s.brow * .06 + s.wow * .04; brows[1].rotation.z = -.1 - s.brow * .12 - s.wow * .08;
     smirk.visible = s.joy < .4; grin.visible = !smirk.visible; grin.scale.set(.75 + .25 * s.joy, clamp(s.joy, .2, 1), 1);
@@ -94,7 +94,7 @@ export function star() {
 // ---- Poses ----
 export const TRICKS = { flip: 1.1, dance: 2.4, wink: 1.3 };
 const ORDER = Object.keys(TRICKS), hump = (k, a, b, c, d) => ss(k, a, b) * (1 - ss(k, c, d));
-export const rest = () => ({ x: 0, y: 0, vx: 0, vy: 0, held: 0, far: 0, trick: '', k: 0, next: 0, lookX: 0, lookY: 0, lagX: 0, lagY: 0, bursts: [], pokes: 0, happy: 0 });
+export const rest = () => ({ x: 0, y: 0, vx: 0, vy: 0, held: 0, far: 0, trick: '', k: 0, next: 0, lookX: 0, lookY: 0, eye: [0, 0, 0], lagX: 0, lagY: 0, bursts: [], pokes: 0, happy: 0 });
 export function live(s, input, event, reach, low) {
   const held = input.held === 0;
   if (event === 'poke') { s.bursts = [...s.bursts, { t: 0, n: s.pokes++ }].slice(-BURSTS); s.happy = 1.5; if (!s.trick) { event = ORDER[s.next]; s.next = (s.next + 1) % ORDER.length; } }
@@ -107,10 +107,12 @@ export function live(s, input, event, reach, low) {
   if (s.y < low) { s.y = low; s.vy = Math.abs(s.vy) * .45; }
   const g = 1 - Math.exp(-H / .09); s.lagX += (s.vx - s.lagX) * g; s.lagY += (s.vy - s.lagY) * g;
   s.lookX += ((input.near ? clamp(input.x / 3, -1, 1) : 0) - s.lookX) * g; s.lookY += ((input.near ? clamp(input.y / 2.4, -1, 1) : 0) - s.lookY) * g;
+  // eye: where the pointer is and how much the star cares (0 when there is none). It glides, so the head never snaps
+  if (input.look) { const e = s.eye[2] < .02 ? 1 : g; s.eye[0] += (input.look[0] - s.eye[0]) * e; s.eye[1] += (input.look[1] - s.eye[1]) * e; } s.eye[2] += ((input.look ? 1 : 0) - s.eye[2]) * g;
 }
 // Returns lift, tilt and stretch (in character units) and sets the limbs and face
-//   greet wave, cheer arms up, walk step -1..1, calm 1 = stand still
-export function pose(hero, s, { greet = 1, cheer = 0, walk = 0, calm = 0 } = {}) {
+//   greet wave, cheer arms up, walk step -1..1, calm 1 = stand still, gaze where to look
+export function pose(hero, s, { greet = 1, cheer = 0, walk = 0, calm = 0, gaze = { x: 0, y: 0 } } = {}) {
   const w = Math.PI / 5 * s.t, q = s.k, flip = s.trick === 'flip', dance = s.trick === 'dance' ? hump(q, 0, .1, .88, 1) : 0, wink = s.trick === 'wink' ? hump(q, 0, .15, .8, 1) : 0, free = s.idle * (s.trick ? 0 : 1) * (1 - calm);
   const air = flip ? Math.sin(Math.PI * clamp((q - .18) / .6, 0, 1)) : 0, crouch = flip ? hump(q, 0, .12, .15, .24) + .8 * hump(q, .76, .82, .86, 1) : 0, beat = Math.sin(q * TAU * 5), kick = s.held * Math.sin(s.t * TAU * 3), up = Math.max(air, cheer);
   const squash = clamp(1 - .24 * crouch + .012 * Math.sin(w * 4) * free + .07 * dance * Math.abs(beat) + s.vy * .02, .72, 1.2), may = s.idle * (1 - s.held) * (1 - calm) * greet * (s.trick ? Math.max(1 - ss(q, 0, .12), ss(q, .88, 1)) : 1);      // no arm jerk when tapped or lifted mid-wave
@@ -119,7 +121,7 @@ export function pose(hero, s, { greet = 1, cheer = 0, walk = 0, calm = 0 } = {})
   const swing = clamp(s.lagX * .09, -.6, .6), drop = clamp(s.lagY * .09, -.6, .6), happy = wink ? 0 : ss(s.happy, 0, .12);
   hero.update({ push: clamp(1.05 * up + .75 * dance * beat + .5 * s.held + .35 * kick, 0, 1), head: swing * .7 + .1 * dance * beat, armR: .06 * Math.sin(w * 3) * free - drop + 1.05 * up + .75 * dance * beat + .5 * s.held + .35 * kick - .4 * walk - .14 * dip, wave: .2 * hello + .2 * sway * snap, reach: .16 * hello, armL: .16 * hello - (.06 * Math.sin(w * 3 + 1) * free - drop + 1.05 * up - .75 * dance * beat + .5 * s.held - .35 * kick + .4 * walk) + .5 * wink,
     legR: -swing + .4 * kick + .28 * dance * Math.max(0, beat) - .35 * air + .4 * walk, legL: -swing + .4 * kick + .28 * dance * Math.min(0, beat) + .35 * air + .4 * walk,
-    lid: .22 * air + clamp(-s.lagY * .02, 0, .2) + .05 * dance * Math.abs(beat), lookX: s.lookX, lookY: s.lookY, wow: s.held, joy: Math.max(air, dance, s.held, cheer, happy), wink, happy, brow: Math.max(wink, hump(s.t, 5, 5.2, 6.4, 6.6) * free, hello), blink: s.held || s.trick || calm ? 0 : Math.max(...[3.6, 7.8, 8.1].map(b => hump(s.t, b - .07, b, b, b + .07))) });
+    lid: .22 * air + clamp(-s.lagY * .02, 0, .2) + .05 * dance * Math.abs(beat), gaze, wow: s.held, joy: Math.max(air, dance, s.held, cheer, happy), wink, happy, brow: Math.max(wink, hump(s.t, 5, 5.2, 6.4, 6.6) * free, hello), blink: s.held || s.trick || calm ? 0 : Math.max(...[3.6, 7.8, 8.1].map(b => hump(s.t, b - .07, b, b, b + .07))) });
   hero.burst(s);
   return { x: .1 * dance * beat, y: 1.05 * air + .1 * dance * Math.abs(beat) + 1.15 * (squash - 1), squash, tilt: -s.lagX * .045 + .12 * dance * beat + .04 * Math.sin(w * 2) * free + .13 * hello - .03 * dip - .02 * sway * snap - TAU * ss(q, .2, .76) * flip, turn: .12 * Math.sin(w) * free };
 }

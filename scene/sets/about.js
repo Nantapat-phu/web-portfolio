@@ -19,7 +19,7 @@ const row = r => blocks.flatMap((b, i) => b.r === r ? [i] : []), mean = (q, r, k
 
 export const about = {
   root, targets: blocks.map(b => b.g),
-  look: () => ({ area: 'beside', box: { w: 6.1, h: 6.8 }, hero: { x: 0, y: TOP + 1.42, s: .92, ry: .15 }, badge: { x: 2.1, y: 1.0, z: .5, s: .95 } }),
+  look: () => ({ area: 'beside', box: { w: 6.1, h: 6.8 }, hero: { x: 0, y: TOP + 1.42, s: .92 }, badge: { x: 2.1, y: 1.0, z: .5, s: .95 } }),
   make: () => blocks.map(() => ({ x: 0, y: 0, z: 0, a: 0, vx: 0, vy: 0, vz: 0, va: 0 })),
   step(q, { held, dx, dy, hits }) {
     for (const i of hits) blocks.forEach((b, j) => { if (i < 0) { q[j].vx += (b.r % 2 ? -1 : 1) * 6; q[j].va += (b.r % 2 ? 1 : -1) * 1.5; } else if (i === j) { q[j].vz += 9; q[j].vy += 3; } });      // -1 is the button: shake them all

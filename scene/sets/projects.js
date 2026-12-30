@@ -65,7 +65,7 @@ const SCENERY = [
 const groups = SCENERY.map(list => { const g = new THREE.Group(); list.forEach(p => g.add(p.m)); g.position.x = SHIFT; stand.add(g); return g; });
 const LOOSE = SCENERY.flatMap((list, i) => list.flatMap((p, n) => p.reach ? [{ p, i, n }] : []));      // everything that can be touched, in the order of targets
 
-const look = { area: 'beside', box: { w: 5.7, h: 5.6 }, hero: { x: .35, y: FLOOR + 1.36, s: .88, ry: .1 } };
+const look = { area: 'beside', box: { w: 5.7, h: 5.6 }, hero: { x: .35, y: FLOOR + 1.36, s: .88 } };
 export const projects = {
   root, targets: LOOSE.map(l => l.p.m), look: () => look,
   make: () => ({ sel: 0, clock: { wave: 9, shot: 9 }, stage: SCENERY.map(list => list.map(() => ({ x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0 }))) }),      // clock: seconds since the lights and the shot started

@@ -17,7 +17,7 @@ export function stops(sections) {
   return cache = sections.map((s, i) => {
     const middle = s.offsetTop + s.offsetHeight / 2 - H / 2;
     if (!i || !(narrow.matches || low.matches)) return { from: middle, to: middle };
-    const card = cardOf(s), top = s.offsetTop + (card.offsetParent === s ? card.offsetTop : card.offsetParent.offsetTop + card.offsetTop), end = top + card.offsetHeight;
+    const card = cardOf(s), top = s.offsetTop + (card.offsetParent === s ? card.offsetTop : card.offsetParent.offsetTop + card.offsetTop), end = top + card.offsetHeight + 8;      // 8: the thick edge under the card
     if (!narrow.matches) { const at = top - Math.max(76, (H - card.offsetHeight) / 2); return { from: at, to: Math.max(at, end - H + 16) }; }
     // the postcard rests in the middle, but never under the logo
     if (s.id === 'contact') { const free = H - DOCK - card.offsetHeight, at = top - Math.max(72, free / 2); return { from: at, to: Math.max(at, end - (H - DOCK)) }; }

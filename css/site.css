@@ -11,7 +11,7 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; touch
 
 /* Menu (js/nav.js): a white button in the top right corner. Pressing it lists the pages under it, each on a white button of its own; the page behind stays as it is */
 nav { position: fixed; z-index: 5; top: 1rem; right: clamp(.75rem, 2vw, 2rem); }
-#menu, nav a { background: #fff; color: var(--navy); border-radius: 12px; box-shadow: var(--panel); font-weight: 700; line-height: 1.2; text-decoration: none; }
+#menu, #cv, nav a { background: #fff; color: var(--navy); border-radius: 12px; box-shadow: var(--panel); font-weight: 700; line-height: 1.2; text-decoration: none; }
 #menu { display: block; margin-left: auto; min-height: 48px; padding: .55rem 1.15rem .8rem; font-size: 1.125rem; }
 #links { z-index: 0; display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; padding-top: 1rem; position: absolute; right: 0; visibility: hidden; transition: visibility 0s .3s; } .open #links { visibility: visible; transition-delay: 0s; }
 /* The buttons drop out from behind Menu one after another and settle with a small bounce; closing takes them back up, last one first. --i is their place in the list */
@@ -19,6 +19,8 @@ nav { position: fixed; z-index: 5; top: 1rem; right: clamp(.75rem, 2vw, 2rem); }
 .open #links a { transform: none; opacity: 1; transition: transform .5s cubic-bezier(.3, 1.55, .5, 1) calc(var(--i) * .055s), opacity .12s calc(var(--i) * .055s); }
 #links a:nth-child(1) { --i: 0; } #links a:nth-child(2) { --i: 1; } #links a:nth-child(3) { --i: 2; } #links a:nth-child(4) { --i: 3; } #links a:nth-child(5) { --i: 4; }
 #menu { position: relative; z-index: 1; transition: transform .35s cubic-bezier(.3, 1.8, .5, 1); } .open #menu { transform: rotate(-3deg); } #menu:active, .open #links a:active { transform: translateY(3px) scale(.96); transition: transform .08s; } .open #links a:hover { transform: translateX(-6px); transition: transform .2s; }
+/* CV: opens the PDF. It stands beside Menu but outside nav, so pointing at it does not open the list; --menu is the room Menu takes */
+#cv { --menu: 6.1rem; position: fixed; z-index: 5; top: 1rem; right: calc(clamp(.75rem, 2vw, 2rem) + var(--menu)); min-height: 48px; padding: .55rem 1.15rem .8rem; font-size: 1.125rem; line-height: 1.65rem; } #cv:hover { background: #dcebff; } #cv:active { transform: translateY(3px) scale(.96); }
 nav a { padding: .55rem 1.15rem .85rem; font-size: 1.375rem; letter-spacing: -.01em; } #menu:hover, nav a:hover { background: #dcebff; } nav a[aria-current] { background: var(--yellow); box-shadow: inset 0 -5px 0 #eeb60c, 0 5px 0 #0b2a80; }
 
 /* Logo: the way back home, top left on every page but home (js/logo.js sets .away) */
@@ -85,7 +87,7 @@ button:hover, .go:hover { background: #ffdc5c; } button:active, .go:active { tra
 /* Mouse pointer: a blue arrow on a yellow edge. Over anything you can press or drag the two colours swap. Text fields keep the normal one */
 html { cursor: url(../media/cursor.png) 3 3, auto; cursor: image-set(url(../media/cursor.png) 1x, url(../media/cursor@2x.png) 2x) 3 3, auto; }
 a, button, canvas.on, canvas.held { cursor: url(../media/cursor-link.png) 3 3, pointer; cursor: image-set(url(../media/cursor-link.png) 1x, url(../media/cursor-link@2x.png) 2x) 3 3, pointer; }
-.opening nav, .opening section { visibility: hidden; } body:not(.opening) #skip, body:not([data-scene]) #skip { display: none; } .opening { overflow: hidden; }
+.opening nav, .opening #cv, .opening section { visibility: hidden; } body:not(.opening) #skip, body:not([data-scene]) #skip { display: none; } .opening { overflow: hidden; }
 output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #tags span { position: fixed; z-index: 3; left: 0; top: 0; padding: .4rem .8rem .55rem; border-radius: 12px; background: #fff; box-shadow: inset 0 -4px 0 #d3e2fb; font-weight: 600; font-size: 1rem; line-height: 1.3; pointer-events: none; transition: opacity .15s; }
 @media (prefers-reduced-motion: no-preference) { body:not(.opening) #home .copy > * { animation: rise .55s cubic-bezier(.2, .8, .3, 1) both; } #home .copy > :nth-child(n + 2) { animation-delay: .08s !important; } }

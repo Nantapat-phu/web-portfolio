@@ -24,7 +24,17 @@
 <script type="module" src="js/main.js"></script>
 </head>
 <!-- Plain page by default. It stays that way without scripts or when opened straight from the disk; js/main.js also returns to it if the scene fails. -->
-<body class="flat"><script>if (location.protocol !== 'file:') document.body.classList.remove('flat');</script>
+<body class="flat"><script>
+if (location.protocol !== 'file:') {
+  const page = document.body;
+  page.classList.remove('flat');
+  // Hide the home text before the first paint, not when the scene has loaded. No intro with reduced motion or a link to a page.
+  if (location.hash.length < 2 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    page.classList.add('opening');
+    setTimeout(() => { if (!page.dataset.scene) page.classList.remove('opening'); }, 8000);      // very slow network: show the text, and the scene then skips the intro
+  }
+}
+</script>
 <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#competition">Competition</a><a href="#activities">Activities</a><a href="#contact">Contact</a></nav>
 <canvas aria-hidden="true"></canvas>
 <span id="tag" aria-hidden="true" hidden></span>

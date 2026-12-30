@@ -57,40 +57,44 @@ if (location.protocol !== 'file:') {
   <h2>I study how software gets made.</h2>
   <p>I am an ICT student at Mahidol University. Knowing how software is built helps me plan with the people who build it.</p>
   <dl class="facts">
-    <div><dt>Code</dt><dd>Python, Java, data structures and algorithms</dd></div>
-    <div><dt>Data</dt><dd>Databases and SQL, <span class="nw">statistics with R</span></dd></div>
-    <div><dt>Systems</dt><dd>Computer networks, computer architecture and operating systems</dd></div>
+    <div><dt>Code</dt><dd>Python, Java, Data Structures and Algorithms</dd></div>
+    <div><dt>Data</dt><dd>Databases and SQL, <span class="nw">Statistics with R</span></dd></div>
+    <div><dt>Systems</dt><dd>Computer Networks, Computer Architecture and Operating Systems</dd></div>
     <div><dt>Web</dt><dd>HTML, CSS, JavaScript, Node.js, React</dd></div>
-    <div><dt>Practice</dt><dd>Software engineering, <span class="nw">e-commerce</span> systems</dd></div>
+    <div><dt>Practice</dt><dd>Software Engineering, <span class="nw">E-commerce</span> Systems</dd></div>
   </dl>
-  <button type="button" class="play" data-act="about">Swing the card</button>
 </div></section>
 
 <section id="projects"><div class="copy">
   <div class="works" aria-live="polite">
     <article><p class="kind">Personal project, owner and project manager</p><h2>Money Pocker</h2>
       <p>A web app that turns logged spending into one answer: how much can I spend a day and still save?</p>
+      <ul class="topics" aria-label="What it covers"><li>Project charter</li><li>Requirements</li><li>Use cases</li><li>Database design</li><li>Screen design</li><li>Live web app</li></ul>
       <p class="acts"><a class="go" href="#money-pocker">View project</a> <a class="site" href="https://money-pocker.vercel.app" target="_blank" rel="noopener">Open the app</a></p>
-      <dl class="facts"><div><dt>Result</dt><dd>Taken from project charter to a live release. 456 test cases were written before the first line of the site; there are 578 now.</dd></div>
+      <dl class="facts"><div><dt>Result</dt><dd>Taken from project charter to a live release.</dd></div>
       <div><dt>Tools</dt><dd>Next.js, React, TypeScript, Supabase (PostgreSQL), Tailwind CSS, Python, scikit-learn, Playwright, Vitest, Vercel, GitHub</dd></div>
       <div><dt>Links</dt><dd><a href="https://money-pocker.vercel.app" target="_blank" rel="noopener">Open the app</a> <a href="https://github.com/nantapat-phu/money-pocker" target="_blank" rel="noopener">See the code</a></dd></div></dl></article>
     <article data-more="thai-ticket-major"><p class="kind">Project manager, course team of 5</p><h2>Thai Ticket Major</h2>
       <p>Database design for a ticket-selling service, covering events, membership and booking. A study exercise, not work for the company.</p>
+      <ul class="topics" aria-label="What it covers"><li>Business rules</li><li>EER diagram</li><li>Relational schema</li><li>Normalization to 3NF</li><li>Data dictionary</li></ul>
       <p class="acts"><a class="go" href="#thai-ticket-major">View project</a></p>
       <dl class="facts"><div><dt>Result</dt><dd>We turned business rules into an EER diagram, mapped it to a relational schema and normalized it to third normal form, with a full data dictionary.</dd></div>
       <div><dt>Tools</dt><dd>EER modelling in Chen notation, relational mapping, normalization, draw.io</dd></div></dl></article>
     <article data-more="ananta-airport"><p class="kind">Project manager, course team of 6</p><h2>Ananta Airport</h2>
       <p>Requirements and design for an airport operations system: flights, gates, baggage carousels, aircraft stands and ground staff.</p>
+      <ul class="topics" aria-label="What it covers"><li>Requirements</li><li>Use case diagram</li><li>Structure chart</li><li>Data flow diagrams 0–2</li><li>Mock-up prototype</li><li>Test cases</li></ul>
       <p class="acts"><a class="go" href="#ananta-airport">View project</a></p>
       <dl class="facts"><div><dt>Result</dt><dd>We wrote 67 functional and 12 non-functional requirements, use cases, data flow diagrams, a mock-up and test cases for the main flows. I designed one test case and ran another for adding flights.</dd></div>
       <div><dt>Tools</dt><dd>Use case and data flow diagrams, test case design, Figma</dd></div></dl></article>
     <article data-more="saitor"><p class="kind">Project manager, course team of 5</p><h2>SAITOR</h2>
       <p>A second-hand fashion web app with a public catalog and an admin side.</p>
+      <ul class="topics" aria-label="What it covers"><li>Incremental delivery</li><li>Kanban board in Jira</li><li>ER diagram</li><li>Wireframes</li><li>Web app and REST API</li><li>API testing</li></ul>
       <p class="acts"><a class="go" href="#saitor">View project</a></p>
       <dl class="facts"><div><dt>Result</dt><dd>We built a working app and tested all 13 API routes for success and failure cases. It has hashed passwords, role limits and parameterized queries.</dd></div>
       <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Node.js, Express, MySQL, Postman, Jira</dd></div></dl></article>
     <article data-more="bookmatch"><p class="kind">Project manager, course team of 6</p><h2>BookMatch</h2>
       <p>A plan and prototype for booking sports pitches and finding a time friends share.</p>
+      <ul class="topics" aria-label="What it covers"><li>Personas</li><li>Customer journey map</li><li>Lean Canvas and SWOT</li><li>MoSCoW</li><li>Three-year financial model</li><li>Clickable prototype</li></ul>
       <p class="acts"><a class="go" href="#bookmatch">View project</a></p>
       <dl class="facts"><div><dt>Result</dt><dd>We wrote a business plan with a three-year financial model, payback projected in month 8, and made a clickable prototype for phone, tablet and desktop in Thai and English.</dd></div>
       <div><dt>Tools</dt><dd>Lean Canvas, personas, SWOT, MoSCoW, HTML, CSS, JavaScript</dd></div></dl></article>
@@ -102,12 +106,14 @@ if (location.protocol !== 'file:') {
 </div></section>
 
 <section id="competition"><div class="copy" data-more="mubrella">
-  <p class="kind">Project manager and team lead, Mahidol Hackathon 2026</p><h2>MUbrella</h2>
+  <p class="kind">Project manager and team lead, Mahidol Hackathon 2026</p>
+  <div class="won"><h2>MUbrella</h2><div class="award"><svg viewBox="0 0 24 32" width="24" height="32" aria-hidden="true"><path d="M7 17 4 30l8-4 8 4-3-13"/><circle cx="12" cy="11" r="9"/></svg><span><b>Appreciation Award</b> One of 10 teams in the final pitch</span></div></div>
   <p>A campus umbrella-sharing concept: borrow by QR code, return to stations that check the umbrella by RFID.</p>
-  <p class="acts"><a class="go" href="#mubrella">View project</a> <button type="button" class="play" data-act="competition">Close the umbrella</button></p>
+  <ul class="topics" aria-label="What it covers"><li>Proposal</li><li>User persona</li><li>System architecture</li><li>Cost and revenue plan</li><li>Station model</li><li>Pitch deck</li></ul>
+      <p class="acts"><a class="go" href="#mubrella">View project</a> <button type="button" class="play" data-act="competition">Close the umbrella</button></p>
   <dl class="facts">
+    <div><dt>Award</dt><dd>Appreciation Award, and one of 10 teams selected for the final pitch</dd></div>
     <div><dt>Role</dt><dd>Project manager and team lead, Mahidol Hackathon 2026, January to March 2026</dd></div>
-    <div><dt>Result</dt><dd>One of 10 teams selected for the final pitch, and an Appreciation Award</dd></div>
     <div><dt>My work</dt><dd>Built the team workspace, led the design thinking work, planned the revenue model, wrote the proposal, made every slide, pitched</dd></div>
     <div><dt>Tools</dt><dd>Notion, Canva, design thinking, revenue planning</dd></div>
   </dl>
@@ -116,7 +122,8 @@ if (location.protocol !== 'file:') {
 <section id="activities"><div class="copy" data-more="freshman-event" data-name="Freshman event">
   <div><p class="kind">Head of activities, freshman welcome event</p><h2>Six games, 50+ crew.</h2>
   <p>As the only head of activities for our freshman welcome event, I designed and ran six game stations with a crew of more than 50 people.</p>
-  <p class="acts"><a class="go" href="#freshman-event">View project</a> <button type="button" class="play" data-act="activities">Call the crew</button></p></div>
+  <ul class="topics" aria-label="What it covers"><li>Six game designs</li><li>Run sheets</li><li>Room layouts</li><li>Budget</li><li>Crew planning</li><li>Feedback survey</li></ul>
+      <p class="acts"><a class="go" href="#freshman-event">View project</a> <button type="button" class="play" data-act="activities">Call the crew</button></p></div>
   <dl class="facts">
     <div><dt>Games</dt><dd>Rules, flow, scoring and documents for all six</dd></div>
     <div><dt>Rooms</dt><dd>Layouts, equipment and decoration lists</dd></div>
@@ -143,7 +150,7 @@ if (location.protocol !== 'file:') {
   <i class="rail" aria-hidden="true"><i></i></i>
   <div class="words"><a class="back" href="#projects">Back to projects</a><p class="kind">Personal project</p><h2>Money Pocker</h2>
     <p>People who log every purchase already know what they bought. What they can’t see is where the month is heading. Money Pocker reads the same list and tells them how much they can spend a day and still save.</p>
-    <p>Each feature got a rule for when it counts as done, and a feature that answered no question was left out. 456 test cases were written before the first line of the website.</p>
+    <p>Each feature got a rule for when it counts as done, and a feature that answered no question was left out.</p>
     <dl class="facts"><div><dt>Role</dt><dd>Owner and project manager</dd></div><div><dt>Result</dt><dd>From project charter to a live release</dd></div><div><dt>Tools</dt><dd>Next.js, React, TypeScript, Supabase, Tailwind CSS, Python, scikit-learn, Playwright, Vitest</dd></div></dl>
     <p class="acts"><a class="go" href="https://money-pocker.vercel.app" target="_blank" rel="noopener">Open the app</a> <a class="site" href="https://github.com/nantapat-phu/money-pocker" target="_blank" rel="noopener">See the code</a></p></div>
   <div class="track"><div class="frame">
@@ -153,7 +160,7 @@ if (location.protocol !== 'file:') {
     <figure><figcaption><h3>Trying out next week</h3><p>A slider asks how much a day, and the expected saving moves along with it.</p></figcaption><img src="media/money/goals.webp" width="1760" height="1244" alt="Goals: a slider for spending a day and a plan for where to cut" loading="lazy"></figure>
     <figure><figcaption><h3>What is about to leave?</h3><p>Upcoming shows bills, subscriptions and installments weeks ahead, so December’s rent is already visible in November.</p></figcaption><img src="media/money/upcoming.webp" width="1760" height="1018" alt="Upcoming: five weeks of bills and money coming in" loading="lazy"></figure>
     <figure class="ran"><figcaption><h3>How I ran it</h3><p>Each step had to answer something before the next one could start.</p></figcaption>
-      <ol><li><b>Problem</b> A list of purchases can’t say if money will be left.</li><li><b>Requirements</b> Each feature got a rule for when it counts as done.</li><li><b>System</b> Use cases first, then the tables.</li><li><b>Screens</b> Drawn, compared and approved before any code.</li><li><b>Test cases</b> 456, with the expected amounts worked out by hand.</li><li><b>Code</b> One pull request at a time, each starting from a failing test.</li><li><b>Use</b> Trying the finished site changed it again.</li></ol></figure>
+      <ol><li><b>Problem</b> A list of purchases can’t say if money will be left.</li><li><b>Requirements</b> Each feature got a rule for when it counts as done.</li><li><b>System</b> Use cases first, then the tables.</li><li><b>Screens</b> Drawn, compared and approved before any code.</li><li><b>Code</b> One pull request at a time.</li><li><b>Use</b> Trying the finished site changed it again.</li></ol></figure>
     <figure class="end"><p>Next project</p><a href="#thai-ticket-major">Thai Ticket Major</a></figure>
   </div></div>
 </div>
@@ -161,7 +168,7 @@ if (location.protocol !== 'file:') {
 <!-- Pictures and notes for the other projects. js/case.js puts each group in front of that project’s result and tools -->
 <template data-figures="thai-ticket-major">
     <figure><figcaption><h3>Ten entities were enough</h3><p>The first round covered three processes. For the second we kept concerts only, renamed what was unclear and wrote down why each thing was added or removed.</p></figcaption>
-      <div class="pan" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a phone"><svg class="drawn" viewBox="8 8 802 330" role="img" aria-label="Ten entities. Venue, which is outdoor or indoor, holds concerts. A concert has showtimes, showtimes have zones, and a zone contains seats. Booking details record seats and issue tickets, and a payment pays for a booking and generates its tickets. Each ticket is assigned to one seat."><path d="M80 64v82M80 105h160v41"/><path d="M150 40H220"/><path d="M360 40H430"/><path d="M570 40H640"/><path d="M710 64V146"/><path d="M570 170H640"/><path d="M500 194V286"/><path d="M570 310H640"/><path d="M545 194L665 286"/><path d="M710 194V286"/><rect x="10" y="16" width="140" height="48" rx="9"/><text class="name" x="80" y="46">Venue</text><rect x="220" y="16" width="140" height="48" rx="9"/><text class="name" x="290" y="46">Concert</text><rect x="430" y="16" width="140" height="48" rx="9"/><text class="name" x="500" y="46">Showtime</text><rect x="640" y="16" width="140" height="48" rx="9"/><text class="name" x="710" y="46">Zone</text><rect x="10" y="146" width="140" height="48" rx="9"/><text class="name" x="80" y="176">Outdoor</text><rect x="170" y="146" width="140" height="48" rx="9"/><text class="name" x="240" y="176">Indoor</text><rect x="430" y="146" width="140" height="48" rx="9"/><text class="name" x="500" y="176">Booking details</text><rect x="640" y="146" width="140" height="48" rx="9"/><text class="name" x="710" y="176">Seat</text><rect x="430" y="286" width="140" height="48" rx="9"/><text class="name" x="500" y="316">Payment</text><rect class="key" x="640" y="286" width="140" height="48" rx="9"/><text class="name" x="710" y="316">Ticket</text><text x="159" y="33">1</text><text x="211" y="33">M</text><text x="369" y="33">1</text><text x="421" y="33">M</text><text x="579" y="33">M</text><text x="631" y="33">N</text><text class="verb" x="605" y="58">having</text><text x="721" y="80">1</text><text x="721" y="139">M</text><text class="verb " x="734" y="110" text-anchor="start">contain</text><text x="579" y="163">1</text><text x="631" y="163">M</text><text class="verb" x="605" y="188">record</text><text x="511" y="210">1</text><text x="511" y="279">1</text><text class="verb " x="476" y="245" text-anchor="end">pay</text><text x="579" y="303">1</text><text x="631" y="303">M</text><text class="verb" x="605" y="328">generate</text><text x="568" y="207">1</text><text x="652" y="276">M</text><text class="verb" x="622" y="232">issue</text><text x="721" y="210">1</text><text x="721" y="279">1</text><text class="verb " x="734" y="245" text-anchor="start">assigned to</text></svg></div></figure>
+      <div class="pan" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a phone"><svg class="drawn" viewBox="8 8 802 330" role="img" aria-label="Ten entities. Venue, which is outdoor or indoor, holds concerts. A concert has showtimes, showtimes have zones, and a zone contains seats. Booking details record seats and issue tickets, and a payment pays for a booking and generates its tickets. Each ticket is assigned to one seat."><path d="M80 64v82M80 105h160v41"/><path d="M150 40H220"/><path d="M360 40H430"/><path d="M570 40H640"/><path d="M710 64V146"/><path d="M570 170H640"/><path d="M500 194V286"/><path d="M570 310H640"/><path d="M545 194L665 286"/><path d="M710 194V286"/><rect x="10" y="16" width="140" height="48" rx="9"/><text class="name" x="80" y="46">Venue</text><rect x="220" y="16" width="140" height="48" rx="9"/><text class="name" x="290" y="46">Concert</text><rect x="430" y="16" width="140" height="48" rx="9"/><text class="name" x="500" y="46">Showtime</text><rect x="640" y="16" width="140" height="48" rx="9"/><text class="name" x="710" y="46">Zone</text><rect x="10" y="146" width="140" height="48" rx="9"/><text class="name" x="80" y="176">Outdoor</text><rect x="170" y="146" width="140" height="48" rx="9"/><text class="name" x="240" y="176">Indoor</text><rect x="430" y="146" width="140" height="48" rx="9"/><text class="name" x="500" y="176">Booking details</text><rect x="640" y="146" width="140" height="48" rx="9"/><text class="name" x="710" y="176">Seat</text><rect x="430" y="286" width="140" height="48" rx="9"/><text class="name" x="500" y="316">Payment</text><rect class="key" x="640" y="286" width="140" height="48" rx="9"/><text class="name" x="710" y="316">Ticket</text><text x="159" y="33">1</text><text x="211" y="33">M</text><text x="369" y="33">1</text><text x="421" y="33">M</text><text x="579" y="33">M</text><text x="631" y="33">N</text><text class="verb" x="605" y="58">having</text><text x="721" y="80">1</text><text x="721" y="139">M</text><text class="verb " x="734" y="110" text-anchor="start">contain</text><text x="579" y="163">1</text><text x="631" y="163">M</text><text class="verb" x="605" y="188">record</text><text x="511" y="210">1</text><text x="511" y="279">1</text><text class="verb " x="476" y="245" text-anchor="end">pay</text><text x="579" y="303">1</text><text x="631" y="303">M</text><text class="verb" x="605" y="328">generate</text><text x="574" y="208">1</text><text x="672" y="277">M</text><text class="verb" x="622" y="232">issue</text><text x="721" y="210">1</text><text x="721" y="279">1</text><text class="verb " x="734" y="245" text-anchor="start">assigned to</text></svg></div></figure>
     <figure class="told list"><figcaption><h3>It starts with rules, not tables</h3><p>32 business rules, each read in both directions, so we knew which side could have many.</p></figcaption><dl class="facts"><div><dt>Seats</dt><dd>A seat can’t be booked twice for the same showtime.</dd></div><div><dt>Payment</dt><dd>It has to succeed before any ticket is issued.</dd></div><div><dt>Holding</dt><dd>A seat is held for a short time while the buyer pays.</dd></div><div><dt>Orders</dt><dd>One order has at least one ticket and belongs to one account.</dd></div></dl></figure>
     <figure class="ran"><figcaption><h3>From rules to tables</h3></figcaption>
       <ol><li><b>Processes</b> Event management, member registration and ticket booking.</li><li><b>Rules</b> 11 for events, 10 for members and 11 for booking.</li><li><b>Diagram</b> An EER diagram in Chen notation, drawn in draw.io.</li><li><b>Mapping</b> Eight steps from the diagram to a relational schema.</li><li><b>Normalizing</b> 14 dependencies checked. The phone number was the one to split before third normal form.</li><li><b>Dictionary</b> Every column described for whoever builds it.</li></ol></figure>

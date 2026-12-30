@@ -14,7 +14,7 @@ const DROP = .45, pig = piece(1.3, 0, .35, p => {
   const body = new THREE.Group(), coin = add(p, new THREE.CylinderGeometry(.24, .24, .07, 40).rotateX(Math.PI / 2), sun); p.add(body);
   const b = blob(body, blue, 0, .72, 0, .66, .58, .6); b.castShadow = true;
   blob(body, sky, -.12, .66, .58, .23, .18, .14); for (const x of [-.2, -.04]) blob(body, navy, x, .66, .71, .035, .05, .02);
-  for (const x of [-.36, .18]) { blob(body, navy, x, .92, .47, .055, .075, .04); const ear = add(body, new THREE.ConeGeometry(.15, .2, 24), blue, x * 1.15, 1.2, .22); ear.rotation.z = x < 0 ? .35 : -.35; }
+  for (const x of [-.35, .11]) { blob(body, navy, x, .95, .6 * Math.sqrt(1 - (x / .66) ** 2 - (.23 / .58) ** 2), .06, .085, .04); const ear = add(body, new THREE.ConeGeometry(.15, .2, 24), blue, x < 0 ? -.41 : .2, 1.2, .22); ear.rotation.z = x < 0 ? .35 : -.35; }
   for (const [x, z] of [[-.34, .28], [.3, .28], [-.34, -.28], [.3, -.28]]) add(body, new THREE.CylinderGeometry(.13, .15, .34, 24), blue, x, .17, z);
   add(body, new THREE.BoxGeometry(.36, .04, .09), navy, 0, 1.285, -.05); add(body, tube([[.6, .8, -.1], [.74, .9, -.1], [.7, 1, -.1], [.62, .92, -.1], [.76, .84, -.1]], .035), sky);
 }, {

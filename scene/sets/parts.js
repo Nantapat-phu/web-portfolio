@@ -38,6 +38,25 @@ export const brick = (g, w, h, d, material, r = .12, bevel = .06) => add(g, puff
 // Thick round floor
 export const slab = (g, rx, rz, color, y = 0, thick = .22) => { const m = add(g, new THREE.CylinderGeometry(1, 1, thick, 96).translate(0, -thick / 2, 0), soft(color), 0, y, 0); m.scale.set(rx, 1, rz); m.castShadow = false; return m; };
 
+// A disc with a round edge: r wide, from y down to y - h
+const bend = Array.from({ length: 9 }, (_, i) => i / 8 * Math.PI / 2);
+const disc = (r, y, h) => { const e = Math.min(.09, h / 2), at = [[0, y], ...bend.map(t => [r - e * .5 * (1 - Math.sin(t)), y - e * (1 - Math.cos(t))]), ...bend.map(t => [r - e * .5 * (1 - Math.cos(t)), y - h + e * (1 - Math.sin(t))]), [0, y - h]]; return new THREE.LatheGeometry(at.reverse().map(p => new THREE.Vector2(...p)), 96); };
+// The round stage: a drum with stripes between two rims. Everything hangs on the top rim, which the sets stretch into an oval of rx by rz
+const STRIPES = 24;
+export function podium(g, rx, rz, { floor, rim, line, stripe }) {
+  const top = slab(g, rx, rz, floor), own = c => soft(c).clone(), parts = { rim: own(rim), line: own(line), stripe: own(stripe) }, turn = new THREE.Matrix4();
+  const on = (geometry, material) => { add(top, geometry, material).castShadow = false; };
+  top.geometry = disc(1.03, 0, .13); on(disc(1.05, -.42, .16), parts.rim);
+  for (const [r, w] of [[.9, .02], [.85, .006]]) on(new THREE.RingGeometry(r - w, r, 96).rotateX(-Math.PI / 2).translate(0, .006, 0), parts.line);
+  const side = new THREE.CylinderGeometry(.99, .99, .36, 8, 1, true, 0, Math.PI * 2 / STRIPES).translate(0, -.27, 0);
+  [parts.stripe, own(WHITE)].forEach((material, k) => {
+    const m = new THREE.InstancedMesh(side, material, STRIPES / 2); m.frustumCulled = false; m.receiveShadow = true; m.raycast = () => {}; top.add(m);
+    for (let i = 0; i < STRIPES / 2; i++) m.setMatrixAt(i, turn.makeRotationY((i * 2 + k) / STRIPES * Math.PI * 2));
+  });
+  top.parts = parts;
+  return top;
+}
+
 // Pieces of a stage that people can play with (sets/projects/*.js). A piece may have:
 //   reach  [left/right, up/down] how far it can be pulled; [0, 0] can only be tapped; without it taps go through
 //   feel   [stiffness, damping] of its spring

@@ -74,7 +74,7 @@ js/                 the page without the scene
   stops.js            where each page comes to rest
   picker.js           project cards
   logo.js             the logo that leads back home
-  nav.js              the menu, a path the star walks along
+  nav.js              the menu: a slim bar, or one button on phones
   postcard.js         the postcard and its email
 scene/              the 3D part
   kit.js              camera, light, pointer, fixed time step, ?check and ?at
@@ -84,7 +84,7 @@ scene/              the 3D part
   cast.js             fur, materials, lettering, small props
   icons.js            the toy icons
   sets/               one file per page, plus shared parts
-media/              favicon, the mouse pointer, pictures of the star for the menu, share image, pictures for this file
+media/              favicon, the mouse pointer, share image, pictures for this file
 server.mjs          local preview only
 ```
 

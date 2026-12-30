@@ -8,25 +8,25 @@ Everything you see in 3D is modelled in code. There are no model files, no stock
 
 ## Things to play with
 
-Every page has one thing to touch, and no two pages share the same trick.
+Every page has one thing to touch, and no two pages share the same trick. The star is also your mouse pointer: click, scroll, shake the mouse, double click, or leave it alone for a while. Tap an empty bit of sky too.
 
 | Page | Try this |
 | --- | --- |
 | Home | Pull the star and let go. Turn the ring of icons; it is also the menu. Throw the floating toys around. |
 | About | The star stands on my courses. Pull a block and the tower sways, or press **Shake the blocks**. |
-| Projects | Pick a card. The scenery, the colours and the copy all change with it. |
+| Projects | Pick a card. The scenery, the sky and the copy all change with it. |
 | Competition | The rain really stops at the umbrella. Drag to tilt it, tap to fold it. |
 | Activities | Tap a station and its crew hops. The megaphone calls all six stations in turn. |
 | Contact | Write on the ruled lines. The button sends the card straight to my inbox. |
 
 | | |
 | --- | --- |
-| ![About: the star stands on a pyramid of course blocks](media/readme/about.jpg) | ![Projects: a cabinet with one drawer per project](media/readme/projects.jpg) |
+| ![About: the star stands on a pyramid of course blocks](media/readme/about.jpg) | ![Projects: the star between stacks of coins, beside the project cards](media/readme/projects.jpg) |
 | ![Competition: an umbrella keeps the copy dry](media/readme/competition.jpg) | ![Activities: six stations with their crews](media/readme/activities.jpg) |
 
 ![Contact: a postcard with the star as its stamp](media/readme/contact.jpg)
 
-On a phone the scene moves to the top and the text sits on a white card below it.
+On a phone the scene moves to the top and the text sits on a white panel below it.
 
 ![Home, Projects, Competition and Contact on a phone](media/readme/phone.jpg)
 
@@ -57,7 +57,7 @@ To publish the site, copy `index.html`, `css`, `js`, `scene` and `media` to any 
 Plain HTML, CSS and JavaScript, with [Three.js](https://threejs.org) as the only library.
 
 - **The page comes first.** `index.html` holds all the content. If WebGL or the CDN is missing, the scene is left out and the page still reads from top to bottom.
-- **One scene, six pages.** A single canvas sits behind the page. Scrolling moves a number from 0 to 5, and the star, the sets and the ground colour follow it. The number holds still around each page, so nothing moves while you read.
+- **One scene, six pages.** A single canvas sits behind the page. Scrolling moves a number from 0 to 5, and the star, the sets and the sky follow it. The number holds still around each page, so nothing moves while you read.
 - **Each page is a set.** The files in `scene/sets` all have the same shape: where the star stands, what can be touched, how to move one step, how to draw. Adding a page means adding a file.
 - **Same input, same picture.** The scene moves in fixed steps of 1/120 second and uses no random numbers. That makes it testable, and it is why scrolling down and back up gives you the same view.
 - **The library cannot change under us.** The version is pinned and the browser checks its hash before running it.
@@ -74,15 +74,18 @@ js/                 the page without the scene
   stops.js            where each page comes to rest
   picker.js           project cards
   logo.js             the logo that leads back home
+  nav.js              the menu, a path the star walks along
+  cursor.js           the star as the mouse pointer
   postcard.js         the postcard and its email
 scene/              the 3D part
   kit.js              camera, light, pointer, fixed time step, ?check and ?at
   main.js             the story: how the star moves from page to page
+  sky.js              the sky behind every page
   star.js             the star: shape, cap, faces, poses
   cast.js             fur, materials, lettering, small props
   icons.js            the toy icons
   sets/               one file per page, plus shared parts
-media/              favicon, share image, pictures for this file
+media/              favicon, pictures of the star for the pointer and the menu, share image, pictures for this file
 server.mjs          local preview only
 ```
 

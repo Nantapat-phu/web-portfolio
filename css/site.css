@@ -9,12 +9,12 @@
 body { background: #8fcbff; color: var(--ink); font: 400 1.1875rem/1.55 Gabarito, system-ui, sans-serif; overflow-x: clip; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: pan-y; }
 
-/* Menu (js/nav.js): only the word Menu in the top right corner. Pressing it veils the page and lists the names under the word */
-nav { position: fixed; z-index: 5; top: 1rem; right: clamp(.75rem, 2vw, 2rem); text-align: right; color: var(--navy); }
-#menu { position: relative; min-height: 44px; padding: .4rem .5rem; background: none; color: inherit; font-weight: 700; font-size: 1.1875rem; } .rain:not(.menu-open) nav { color: #fff; }
-#links { display: none; flex-direction: column; align-items: flex-end; padding-top: .5rem; position: absolute; right: 0; } .open #links { display: flex; }
-nav::before { content: ''; position: fixed; inset: 0; background: #cfe4fff0; opacity: 0; pointer-events: none; transition: opacity .2s; } .open::before { opacity: 1; pointer-events: auto; }
-nav a { position: relative; padding: .45rem .5rem; color: inherit; font-weight: 700; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.015em; text-decoration: none; } nav a:hover, nav a[aria-current], #menu:hover { background: linear-gradient(var(--yellow), var(--yellow)) 50% calc(100% - .3rem) / calc(100% - 1rem) 5px no-repeat; }
+/* Menu (js/nav.js): a white button in the top right corner. Pressing it lists the pages under it, each on a white button of its own; the page behind stays as it is */
+nav { position: fixed; z-index: 5; top: 1rem; right: clamp(.75rem, 2vw, 2rem); }
+#menu, nav a { background: #fff; color: var(--navy); border-radius: 12px; box-shadow: var(--panel); font-weight: 700; line-height: 1.2; text-decoration: none; }
+#menu { display: block; margin-left: auto; min-height: 48px; padding: .55rem 1.15rem .8rem; font-size: 1.125rem; }
+#links { display: none; flex-direction: column; align-items: flex-end; gap: .75rem; padding-top: 1rem; position: absolute; right: 0; } .open #links { display: flex; }
+nav a { padding: .55rem 1.15rem .85rem; font-size: 1.375rem; letter-spacing: -.01em; } #menu:hover, nav a:hover { background: #dcebff; } nav a[aria-current] { background: var(--yellow); box-shadow: inset 0 -5px 0 #eeb60c, 0 5px 0 #0b2a80; }
 
 /* Logo: the way back home, top left on every page but home (js/logo.js sets .away) */
 #logo { position: fixed; z-index: 4; top: 1rem; left: clamp(.75rem, 2vw, 2rem); display: block; border-radius: 15px; box-shadow: 0 0 0 3px #fff, 0 6px 0 #0b2a80, 0 10px 18px #0b1f5c40; visibility: hidden; transform: translateY(-180%); transition: transform .32s cubic-bezier(.4, 0, .8, .4), visibility 0s .32s; }
@@ -89,7 +89,7 @@ a, button, canvas.on, canvas.held { cursor: url(../media/cursor-link.png) 3 3, p
 output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #tags span { position: fixed; z-index: 3; left: 0; top: 0; padding: .4rem .8rem .55rem; border-radius: 12px; background: #fff; box-shadow: inset 0 -4px 0 #d3e2fb; font-weight: 600; font-size: 1rem; line-height: 1.3; pointer-events: none; transition: opacity .15s; }
 @media (prefers-reduced-motion: no-preference) { body:not(.opening) #home .copy > * { animation: rise .55s cubic-bezier(.2, .8, .3, 1) both; } #home .copy > :nth-child(n + 2) { animation-delay: .08s !important; } }
-@media (prefers-reduced-motion: reduce) { nav::before, #logo, .away #logo { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #logo, .away #logo { transition: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
 
 /* Big monitors: grow the type with the screen, or it looks lost beside the scene */

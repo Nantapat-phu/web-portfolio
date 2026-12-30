@@ -10,12 +10,12 @@ function open(yes) {
 export function showPage(page) {
   if (page === here) return; here = page;
   links.forEach((l, i) => i === page - 1 ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
-  document.body.classList.toggle('rain', page === 3);      // Competition is dark blue, so the word turns white there
+  document.body.dataset.page = page;      // for styles that depend on the page
 }
 export function nav() {
   button.addEventListener('click', () => open(!menu.classList.contains('open')));
   links.forEach(l => l.addEventListener('click', () => { open(false); l.blur(); }));
-  menu.addEventListener('click', e => { if (e.target === menu) open(false); });      // a click on the veil
+  document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) open(false); });      // a press anywhere else
   menu.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); button.focus(); } });
   menu.addEventListener('focusout', e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) open(false); });
 }

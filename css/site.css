@@ -124,7 +124,7 @@ output { position: absolute; } .sr { position: absolute; width: 1px; height: 1px
   h2, #competition h2 { font-size: 2rem; }
   .copy .play { display: none; } #activities .copy > * { background: none; box-shadow: none; padding: 0; }
   .cards { display: flex; overflow-x: auto; margin: 0 -1.25rem 1rem; padding: .5rem 1.25rem 0; scrollbar-width: none; } .cards button { flex: 0 0 7.4rem; min-height: 4rem; }
-  .corner { left: 0; right: 0; bottom: 0; height: var(--dock); padding: 0 1rem; display: flex; align-items: center; justify-content: flex-end; gap: .75rem; } .corner #now:not([hidden]) { display: block; margin-right: auto; }
+  .corner { left: 0; right: 0; bottom: 0; height: var(--dock); padding: 0 1rem; display: flex; align-items: center; justify-content: flex-end; gap: .75rem; } .corner:not(.solid) { pointer-events: none; } .corner button { pointer-events: auto; } .corner #now:not([hidden]) { display: block; margin-right: auto; }
 }
 /* Narrow or upright: the scene on top, the card below, the buttons in a strip under it */
 @media (max-aspect-ratio: 11/10), (max-width: 767px) and (min-height: 601px) {

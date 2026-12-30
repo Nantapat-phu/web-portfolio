@@ -1,6 +1,6 @@
 // A project up close: opens over the page, changes the picture as the visitor scrolls, and has an address of its own (#money-pocker),
 // so the browser's Back button closes it and the link can be shared.
-// Money Pocker is written by hand in index.html. The others are built here from the text already on their page (data-more), so nothing is written twice.
+// Money Pocker is written by hand in index.html. The others are built here from the text already on their page (data-more) and their pictures (data-figures), so nothing is written twice.
 const page = document.documentElement, main = document.querySelector('main');
 const LAST = ['Contact', '#contact'];      // where the last project leads
 let cases = [], open = null;
@@ -12,7 +12,8 @@ function build(from) {
   const back = from.closest('section').id, copy = q => from.querySelector(q).cloneNode(true), name = from.dataset.name ?? from.querySelector('h2').textContent;
   const words = make('div', 'words', link('back', '#' + back, 'Back'), copy('.kind'), copy('h2'), copy('p:not(.kind, .acts)'));
   const told = make('figure', 'told', copy('.facts')), rail = make('i', 'rail', make('i'));
-  const box = make('div', 'case', rail, words, make('div', 'track', make('div', 'frame', told, make('figure', 'end'))));
+  const more = document.querySelector(`[data-figures="${from.dataset.more}"]`)?.content.cloneNode(true).children ?? [];      // its own pictures, if it has any
+  const box = make('div', 'case', rail, words, make('div', 'track', make('div', 'frame', ...more, told, make('figure', 'end'))));
   box.dataset.case = from.dataset.more; box.tabIndex = -1; box.hidden = true; box.setAttribute('role', 'region'); box.setAttribute('aria-label', name); rail.setAttribute('aria-hidden', 'true');
   return box;
 }

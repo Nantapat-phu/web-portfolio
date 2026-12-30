@@ -1,7 +1,7 @@
 // About: the courses are the blocks the star stands on. Pull one and the tower sways; let go and it settles.
 import { THREE, clamp } from '../kit.js';
 import { soft, BLUE, YELLOW, NAVY, WHITE } from '../cast.js';
-import { spring, label, brick, slab, pop } from './parts.js';
+import { spring, label, brick, podium, pop } from './parts.js';
 const ROWS = [
   [['Python', 1.35, BLUE, WHITE], ['Java', .98, YELLOW, NAVY], ['Algorithms', 1.85, WHITE, NAVY], ['Web', .98, BLUE, WHITE]],
   [['Databases', 1.75, YELLOW, NAVY], ['Networks', 1.55, WHITE, NAVY], ['Statistics', 1.5, NAVY, WHITE]],
@@ -10,7 +10,7 @@ const ROWS = [
 const TALL = .68, DEEP = 1.1, FLOOR = -2.8, TOP = FLOOR + TALL * ROWS.length;
 
 const root = new THREE.Group(), pile = new THREE.Group(); root.add(pile); pile.position.y = FLOOR; pile.rotation.set(.1, .2, 0);
-const base = slab(pile, 2.95, 1.35, WHITE);
+const base = podium(pile, 2.95, 1.35, { floor: WHITE, rim: BLUE, line: YELLOW, stripe: BLUE });
 const blocks = ROWS.flatMap((row, r) => { let x = -row.reduce((n, b) => n + b[1], 0) / 2; return row.map(([text, w, color, ink]) => {
   const g = new THREE.Group(), word = label(text, w - .16, .52, ink, .74); brick(g, w - .03, TALL - .02, DEEP, soft(color)); word.position.z = DEEP / 2 + .012; g.add(word); pile.add(g);
   const home = [x + w / 2, TALL * (r + .5)]; x += w; return { g, r, home };

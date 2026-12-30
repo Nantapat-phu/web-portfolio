@@ -27,14 +27,14 @@ scene.add(...words.map(w => w.root), pen, ...glints); for (const m of [pen, ...g
 const gateShape = new THREE.Shape([[-900, -900], [900, -900], [900, 900], [-900, 900]].map(p => new THREE.Vector2(...p))); gateShape.holes.push(new THREE.Path(outline()));
 const gate = new THREE.Mesh(new THREE.ShapeGeometry(gateShape), new THREE.MeshBasicMaterial({ color: YELLOW })); gate.position.z = 3; scene.add(gate);
 
-// Home: the star-shaped cushion, and a name tag for the nearest icon
+// Home: the star-shaped cushion, and a name tag under every icon
 const rug = new THREE.Mesh(puff(outline().map(p => [p.x, p.y]), .1, .1), soft(YELLOW)); rug.receiveShadow = true; scene.add(rug);
 const BEADS = 44, beads = new THREE.InstancedMesh(new THREE.SphereGeometry(.036, 16, 12), soft('#4d84ff'), BEADS), bead = new THREE.Matrix4(); beads.frustumCulled = false; scene.add(beads);      // the beaded track the icons follow
 // Floating toys: they dodge the pointer and can be thrown. [shape, colour, wide x y, narrow x y (share of the screen), depth, size]
 const FORM = { ball: () => new THREE.SphereGeometry(1, 48, 32), ring: () => new THREE.TorusGeometry(.72, .3, 24, 64), star: () => puff(outline().map(p => [p.x * .62, p.y * .62]), .12, .2), pill: () => new THREE.CapsuleGeometry(.42, .9, 16, 40) };
 const TOYS = [['ball', YELLOW, -.47, -.4, -.5, -.44, 2.4, .85], ['ring', BLUE, .455, .22, .41, .165, -1, .6], ['star', YELLOW, -.45, .22, -.4, .175, -1, .55], ['ball', BLUE, -.33, -.31, -.43, -.165, .8, .26], ['pill', BLUE, .34, -.33, .43, -.16, .8, .36], ['ball', YELLOW, .43, -.24, -.2, -.44, .4, .2]].map(([form, color, x, y, nx, ny, z, r]) => { const m = new THREE.Mesh(FORM[form](), soft(color)); m.castShadow = m.receiveShadow = true; scene.add(m); return { m, x, y, nx, ny, z, r }; });
 const toyAt = (o, narrow) => { const h = 2 * (camera.position.z - o.z) * Math.tan(camera.fov * Math.PI / 360); return [(narrow ? o.nx : o.x) * h * camera.aspect, (narrow ? o.ny : o.y) * h]; };
-const tag = $('#tag'), intro = $('#home .copy'), spot = new THREE.Vector3();
+const tags = Object.fromEntries(DOORS.map(n => { const m = document.createElement('span'); m.textContent = LABEL[n]; m.hidden = true; $('#tags').append(m); return [n, m]; })), intro = $('#home .copy'), spot = new THREE.Vector3();
 
 // One set per page, in the order of IDS. Home and Contact are drawn below.
 const SETS = [null, about, projects, competition, activities], PARTS = SETS.flatMap((o, set) => o ? o.targets.map((m, hit) => ({ m, set, hit })) : []), BASE = 1 + NAMES.length + TOYS.length;
@@ -43,7 +43,7 @@ const setHit = (i, set) => PARTS[i - BASE]?.set === set ? PARTS[i - BASE].hit : 
 const START = { wide: { x: 0, y: -.012, s: .82, ry: 0 }, tall: { x: 0, y: .035, s: 1, ry: 0 } };      // the star on the home page
 const compact = narrow => narrow || low.matches;      // both use the smaller version of a set
 // Measure the free space beside the copy, above the card or across the page, then return its centre and the scale that fits the set in it
-const NAV = 76;
+const NAV = 104;      // room for the menu
 function place(i, narrow) {
   const W = canvas.clientWidth, HGT = canvas.clientHeight, u = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / HGT, copy = sections[i].querySelector('.copy'), { box, area } = SETS[i].look(compact(narrow)), left = copy.offsetLeft, right = left + copy.offsetWidth;
   const [x0, x1, y0, y1] = narrow ? [6, W - 6, NAV, Math.max(STAGE * HGT, HGT - DOCK - copy.offsetHeight) - 8] : low.matches ? [left * .13, left * .94, 8, HGT - 70] : area === 'full' ? [W * .01, W * .99, NAV, HGT - 14] : left > W - right ? [W * .02, left - W * .02, NAV, HGT * .97] : [right + W * .02, W * .98, NAV, HGT - 88];
@@ -157,7 +157,11 @@ run({
       o.rotation.set(0, lerp(.12 * Math.sin(u * 2), turn, k), 0); o.scale.setScalar(show * lerp(s.narrow ? .78 : .84, big, k));
     });
     const read = 1 - clamp((scrollY / HGT - .08) / .2, 0, 1); intro.style.opacity = read; intro.style.visibility = read ? '' : 'hidden';      // the text fades before the scene moves
-    tag.hidden = !close || home < .9 || a < INTRO; if (!tag.hidden) { spot.copy(badges[close].position); spot.y -= .42 * badges[close].scale.y; spot.project(camera); tag.textContent = LABEL[close]; tag.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${((1 - spot.y) / 2 * HGT).toFixed(1)}px) translate(-50%, 0)`; }
+    // Name tags on the home page. One that would cover the star waits until its icon comes round to the front; narrow screens only have room for the nearest
+    for (const n of DOORS) {
+      const o = badges[n], m = tags[n], back = o.position.z < 0 && Math.abs(o.position.x - x) < 1.7 * size; m.hidden = home < .9 || a < INTRO || back || (s.narrow && n !== close); if (m.hidden) continue;
+      spot.copy(o.position); spot.y -= .42 * o.scale.y; spot.project(camera); m.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${((1 - spot.y) / 2 * HGT).toFixed(1)}px) translate(-50%, 0)`;
+    }
     const page = Math.round(c);
     document.body.classList.toggle('opening', opening);
     links.forEach(l => l.hash === `#${IDS[page]}` ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));

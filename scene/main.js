@@ -64,12 +64,6 @@ function chapter() {
 const stamp = $('.stamp'), links = [...document.querySelectorAll('nav a')];
 let menu = '';      // icon of the menu link that has keyboard focus; it lifts in the ring
 links.forEach(l => { l.addEventListener('focus', () => { menu = DOORS.find(n => LABEL[n] === l.textContent); }); l.addEventListener('blur', () => { menu = ''; }); });
-// The menu shows after jumping to a page or scrolling up, and hides on scrolling down and on the home page
-let last = scrollY, jumping = location.hash.length > 1;
-const free = () => { jumping = false; };
-for (const e of ['scrollend', 'wheel', 'touchmove']) addEventListener(e, free, { passive: true });
-addEventListener('scroll', () => { const d = scrollY - last; if (Math.abs(d) < 4) return; last = scrollY; document.body.classList.toggle('menu', scrollY > innerHeight * .5 && (jumping || d < 0)); }, { passive: true });
-document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) jumping = true; });
 // Signals from the postcard: the star hops along while someone writes, and does a trick when the card is sent
 const queue = []; $('#note').addEventListener('input', () => queue.push('hop')); addEventListener('posted', () => queue.push('poke'));
 const corner = $('.corner'), now = $('#now');

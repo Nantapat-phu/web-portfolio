@@ -158,11 +158,16 @@ run({
       o.rotation.set(0, lerp(.12 * Math.sin(u * 2), turn, k), 0); o.scale.setScalar(show * lerp(s.narrow ? .78 : .84, big, k));
     });
     const read = 1 - clamp((scrollY / HGT - .08) / .2, 0, 1); intro.style.opacity = read; intro.style.visibility = read ? '' : 'hidden';      // the text fades before the scene moves
-    // Name tags on the home page. One that would cover the star waits until its icon comes round to the front; narrow screens only have room for the nearest
-    const roof = home < .9 ? HGT : panel.getBoundingClientRect().top;
-    for (const n of DOORS) {
-      const o = badges[n], m = tags[n], back = o.position.z < 0 && Math.abs(o.position.x - x) < 1.7 * size; m.hidden = home < .9 || a < INTRO || back || (s.narrow && n !== close); if (m.hidden) continue;
-      spot.copy(o.position); spot.y -= .42 * o.scale.y; spot.project(camera); m.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${Math.min((1 - spot.y) / 2 * HGT, roof - m.offsetHeight - 6).toFixed(1)}px) translate(-50%, 0)`;      // never over the text panel
+    // Name tags on the home page. One that would cover the star waits until its icon comes round to the front; narrow screens only have room for the nearest.
+    // Tags are HTML above the canvas, so depth is worked out here: from the nearest icon to the farthest, a tag hides while it would cover something nearer
+    const roof = home < .9 ? HGT : panel.getBoundingClientRect().top, taken = [], unit = HGT / vh, onScreen = v => [(v.x + 1) / 2 * W, (1 - v.y) / 2 * HGT];
+    for (const n of [...DOORS].sort((p, q) => badges[q].position.z - badges[p].position.z)) {
+      const o = badges[n], m = tags[n], behind = o.position.z < 0 && Math.abs(o.position.x - x) < 1.7 * size; m.hidden = home < .9 || a < INTRO || behind || (s.narrow && n !== close); if (m.hidden) continue;
+      const half = .62 * o.scale.y * unit * camera.position.z / (camera.position.z - o.position.z), [ix, iy] = onScreen(spot.copy(o.position).project(camera));
+      spot.copy(o.position); spot.y -= .42 * o.scale.y; const [tx, low] = onScreen(spot.project(camera)), w = m.offsetWidth / 2, h = m.offsetHeight, ty = Math.min(low, roof - h - 6);      // never over the text panel
+      const covers = taken.some(r => tx - w < r[2] && tx + w > r[0] && ty < r[3] && ty + h > r[1]);
+      m.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) translate(-50%, 0)`; m.style.opacity = covers ? 0 : 1;
+      taken.push([ix - half, iy - half, ix + half, iy + half]); if (!covers) taken.push([tx - w, ty, tx + w, ty + h]);
     }
     const page = Math.round(c);
     document.body.classList.toggle('opening', opening);

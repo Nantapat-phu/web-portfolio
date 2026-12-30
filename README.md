@@ -73,6 +73,7 @@ js/                 the page without the scene
   main.js             starts the page, then loads the scene if it can
   stops.js            where each page comes to rest
   picker.js           project cards
+  logo.js             the logo that leads back home
   postcard.js         the postcard and its email
 scene/              the 3D part
   kit.js              camera, light, pointer, fixed time step, ?check and ?at

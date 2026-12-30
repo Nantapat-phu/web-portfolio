@@ -47,7 +47,7 @@ button:hover, .go:hover { background: #ffdc5c; } button:active, .go:active { tra
 @media (min-width: 1061px), (min-width: 768px) and (max-height: 600px) { #home .copy { --top: calc(100svh - 6.6rem); width: max-content; } #home .card { display: flex; gap: 1.5rem; padding: .55rem .8rem .8rem 1.6rem; } #home .role { padding: 0; white-space: nowrap; } }
 @media (min-width: 1061px) { #home .name { font-size: 1.65rem; } #home .role { font-size: var(--text); } }
 
-#about .copy { justify-self: end; }
+#about .copy { justify-self: end; }      /* the rest is in css/about.css */
 
 /* Projects: the stage and its label are in css/projects.css */
 .works article + article { margin-top: 3rem; } .picked .works { display: grid; } .picked .works article { grid-area: 1 / 1; margin: 0; visibility: hidden; } .picked .works article.on { visibility: visible; }

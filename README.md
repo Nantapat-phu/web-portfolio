@@ -17,7 +17,7 @@ Every page has one thing to touch, and no two pages share the same trick. The mo
 | Projects | Pick a card. The scenery, the sky and the copy all change with it. |
 | Competition | The rain really stops at the umbrella. Drag to tilt it, tap to fold it. |
 | Activities | Tap a station and its crew hops. The megaphone calls all six stations in turn. |
-| Contact | Write on the ruled lines. The button sends the card straight to my inbox. |
+| Contact | Write on the ruled lines. The button opens the card in Gmail, ready to send to me. |
 
 | | |
 | --- | --- |
@@ -62,7 +62,7 @@ Plain HTML, CSS and JavaScript, with [Three.js](https://threejs.org) as the only
 - **Same input, same picture.** The scene moves in fixed steps of 1/120 second and uses no random numbers. That makes it testable, and it is why scrolling down and back up gives you the same view.
 - **The library cannot change under us.** The version is pinned and the browser checks its hash before running it.
 - **Motion is optional.** There is a pause button on every page. If your system asks for reduced motion, the site starts paused.
-- **The postcard is sent by a service.** A static site cannot send email, so [FormSubmit](https://formsubmit.co) receives the message, name and address on the card and passes them on to me. If it cannot be reached, the card opens in your own mail app instead.
+- **You press Send yourself.** A static site cannot send email, so the card opens as a finished message in Gmail, addressed to me. On a phone, or without Gmail, it opens in your own mail app. Nothing you write passes through another service.
 
 ## Where things are
 
@@ -75,7 +75,7 @@ js/                 the page without the scene
   picker.js           project cards
   logo.js             the logo that leads back home
   nav.js              the menu: a slim bar, or one button on phones
-  postcard.js         the postcard and its email
+  postcard.js         the postcard, and how it opens in Gmail
 scene/              the 3D part
   kit.js              camera, light, pointer, fixed time step, ?check and ?at
   main.js             the story: how the star moves from page to page

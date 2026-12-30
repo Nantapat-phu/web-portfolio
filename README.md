@@ -8,7 +8,7 @@ Everything you see in 3D is modelled in code. There are no model files, no stock
 
 ## Things to play with
 
-Every page has one thing to touch, and no two pages share the same trick. The star is also your mouse pointer: click, scroll, shake the mouse, double click, or leave it alone for a while. Tap an empty bit of sky too.
+Every page has one thing to touch, and no two pages share the same trick. The mouse pointer is a blue arrow that turns yellow over anything you can press or drag. Tap an empty bit of sky too.
 
 | Page | Try this |
 | --- | --- |
@@ -75,7 +75,6 @@ js/                 the page without the scene
   picker.js           project cards
   logo.js             the logo that leads back home
   nav.js              the menu, a path the star walks along
-  cursor.js           the star as the mouse pointer
   postcard.js         the postcard and its email
 scene/              the 3D part
   kit.js              camera, light, pointer, fixed time step, ?check and ?at
@@ -85,7 +84,7 @@ scene/              the 3D part
   cast.js             fur, materials, lettering, small props
   icons.js            the toy icons
   sets/               one file per page, plus shared parts
-media/              favicon, pictures of the star for the pointer and the menu, share image, pictures for this file
+media/              favicon, the mouse pointer, pictures of the star for the menu, share image, pictures for this file
 server.mjs          local preview only
 ```
 

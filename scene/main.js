@@ -7,8 +7,9 @@ import { stops, low, DOCK, STAGE } from '../js/stops.js';
 import { showProject } from '../js/picker.js';
 import { openStamp } from '../js/postcard.js';
 import { ease } from './sets/parts.js';
+import { drawSky } from './sky.js';
 import { about } from './sets/about.js';
-import { projects, GROUNDS } from './sets/projects.js';
+import { projects } from './sets/projects.js';
 import { competition } from './sets/competition.js';
 import { activities } from './sets/activities.js';
 const IDS = ['home', 'about', 'projects', 'competition', 'activities', 'contact'], sections = IDS.map(id => document.getElementById(id));
@@ -28,39 +29,6 @@ const gate = new THREE.Mesh(new THREE.ShapeGeometry(gateShape), new THREE.MeshBa
 
 // Home: the star-shaped cushion, and a name tag for the nearest icon
 const rug = new THREE.Mesh(puff(outline().map(p => [p.x, p.y]), .1, .1), soft(YELLOW)); rug.receiveShadow = true; scene.add(rug);
-// The sky, drawn entirely in code: thin clouds far away, fluffy ones near (lit from the top left), film grain, and a gap that follows the pointer. Home and Contact share it.
-const dots = new Uint8Array(256 * 256); for (let i = 0, r = 7; i < dots.length; i++) { r = Math.imul(r ^ r >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0; dots[i] = (r ^ r >>> 13) & 255; }      // seeded, so always the same grain
-const grit = new THREE.DataTexture(dots, 256, 256, THREE.RedFormat); grit.wrapS = grit.wrapT = THREE.RepeatWrapping; grit.minFilter = grit.magFilter = THREE.LinearFilter; grit.needsUpdate = true;
-const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { grit: { value: grit }, t: { value: 0 }, k: { value: 1 }, ratio: { value: 1 }, dpr: { value: 1 }, look: { value: new THREE.Vector2() }, hand: { value: new THREE.Vector3() } },
-  vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-  fragmentShader: `varying vec2 v; uniform sampler2D grit; uniform float t, k, ratio, dpr; uniform vec2 look; uniform vec3 hand;
-    float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return texture2D(grit, (i + f + .5) / 256.).r; }
-    const mat2 R = mat2(1.6, 1.2, -1.2, 1.6);
-    float fbm(vec2 p, int o) { float s = 0., a = .5; for (int i = 0; i < o; i++) { s += a * n(p); p = R * p + 7.3; a *= .5; } return s; }
-    float puffs(vec2 p, int o) { float s = 0., a = .5; for (int i = 0; i < o; i++) { s += a * abs(2. * n(p) - 1.); p = R * p + 3.7 + t * .02; a *= .52; } return s; }      // round tops, sharp creases = fluffy
-    float heap(vec2 p, int o) {
-      vec2 q = p * vec2(1.5, 2.1) + look * .1 + vec2(t * .02, 0.);
-      float want = mix(-.30, .16, smoothstep(.66, .04, p.y - .1 * smoothstep(.2, .8, abs(p.x))));
-      return fbm(q * 1.4 + 11., 3) - .44 + want + .55 * (puffs(q * 2.3, o) - .36);
-    }
-    void main() {
-      vec2 p = vec2((v.x - .5) * ratio, v.y), away = p - hand.xy; float hole = hand.z * exp(-dot(away, away) * 22.);
-      vec3 c = mix(vec3(.60, .87, .97), vec3(.25, .61, .95), smoothstep(.95, .1, length((p - vec2(.12, .82)) * vec2(.75, 1.05))));
-      c += vec3(.22, .16, .08) * exp(-3.2 * length(p - vec2(-.5 * ratio, 1.02)));
-      p -= away * hole * .55;
-      vec2 w = mat2(.94, .34, -.34, .94) * p * vec2(1., 1.) + look * .03; w += .16 * vec2(n(w * 3. + 4.), n(w * 3.));
-      float thin = fbm(w * vec2(2.2, 7.) + vec2(t * .008, 0.), 5) * smoothstep(.35, .75, fbm(w * 2.1 + 30., 2) * 1.35);
-      c = mix(c, vec3(.96, .99, 1.), smoothstep(.2, .62, thin) * .6 * (1. - hole));
-      float d = heap(p, 6) - hole * .3, a = smoothstep(0., .13, d);
-      if (a > 0.) {
-        float dark = max(heap(p + vec2(-.018, .03), 4), 0.) + max(heap(p + vec2(-.045, .075), 3), 0.) * .9, lit = exp(-2.6 * dark) * (.72 + .55 * smoothstep(.0, .3, d));
-        vec3 m = mix(vec3(.50, .73, .94), vec3(.86, .94, 1.), smoothstep(.12, .5, lit)); m = mix(m, vec3(1., .995, .975), smoothstep(.42, .85, lit));
-        c = mix(c, m, a);
-      }
-      vec2 g = floor(gl_FragCoord.xy / dpr * 1.5) + floor(t * 10.) * vec2(37., 71.);
-      c += (texture2D(grit, (g + .5) / 256.).r - .5) * .045;
-      gl_FragColor = vec4(c, 1.) * k;
-    }` })); sky.frustumCulled = false; sky.renderOrder = -1; scene.add(sky);
 const BEADS = 44, beads = new THREE.InstancedMesh(new THREE.SphereGeometry(.036, 16, 12), soft('#4d84ff'), BEADS), bead = new THREE.Matrix4(); beads.frustumCulled = false; scene.add(beads);      // the beaded track the icons follow
 // Floating toys: they dodge the pointer and can be thrown. [shape, colour, wide x y, narrow x y (share of the screen), depth, size]
 const FORM = { ball: () => new THREE.SphereGeometry(1, 48, 32), ring: () => new THREE.TorusGeometry(.72, .3, 24, 64), star: () => puff(outline().map(p => [p.x * .62, p.y * .62]), .12, .2), pill: () => new THREE.CapsuleGeometry(.42, .9, 16, 40) };
@@ -82,10 +50,7 @@ function place(i, narrow) {
   const k = Math.min((x1 - x0) * u / box.w, (y1 - y0) * u / box.h), mid = (x0 + x1) / 2, gone = narrow || low.matches ? 0 : scrollY - stops(sections)[i].from;      // on wide screens the set travels with its copy, so text never crosses it
   return { x: (mid - W / 2) * u, y: (HGT / 2 - (y0 + y1) / 2 + gone) * u, k, reach: (right - mid) * u / k, side: W / 2 * u / k };      // reach: right edge of the copy, side: edge of the screen, both in the set's own units
 }
-const GROUND = [BLUE, '#cfe4ff', BLUE, '#1239b0', YELLOW, BLUE].map(c => new THREE.Color(c)), PAINT = GROUNDS.map(c => new THREE.Color(c)), tone = new THREE.Color(), canvas = $('canvas');
-// Blue mixed straight into yellow turns to mud, and pale into blue turns violet. So blue and yellow meet the way a morning sky does, and the rest bends through sky blue.
-const PALE = new THREE.Color('#dcecff'), SKY = new THREE.Color('#7db8ff'), DAWN = ['#6cadff', '#dcecff', '#fff0ad'].map(c => new THREE.Color(c)), yellowish = k => k.r - k.b > .3, bend = (color, via, f) => color.lerp(via, 3.4 * f * (1 - f));
-function dawn(color, a, b, f) { const way = yellowish(b) ? [a, ...DAWN, b] : [a, ...[...DAWN].reverse(), b], i = Math.min(3, Math.floor(f * 4)); color.lerpColors(way[i], way[i + 1], f * 4 - i); }
+const canvas = $('canvas');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, skip = !document.body.classList.contains('opening');      // index.html decides whether the intro plays
 
 // Scroll position as a page number 0..5. It holds still around every resting point, so the scene is calm while people read.
@@ -112,13 +77,13 @@ const at = new THREE.Vector3(), side = new THREE.Vector3();
 run({
   box: { wide: { w: 10.6, h: 7, use: [1, 1], x: 0, y: 0 }, tall: { w: 5.6, h: 9, use: [1, 1], x: 0, y: 0 } },
   targets: [hero.root, ...NAMES.map(n => badges[n]), ...TOYS.map(o => o.m), ...PARTS.map(p => p.m)],
-  make: narrow => ({ narrow, t: 0, sky: 0, hand: [0, 0, 0], idle: 1, intro: skip ? 1 : 0, c: chapter(), ring: 0, spin: 0, drag: 0, over: -1, lift: DOORS.map(() => 0), toys: TOYS.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0 })), sel: 0, sets: SETS.map(o => o ? o.make() : 0), w: PROJECTS.map((_, i) => +!i), ...rest() }),
+  make: narrow => ({ narrow, t: 0, sky: 12, hand: [0, 0, 0], tap: [0, 0, 99], air: PROJECTS.map((_, i) => +!i), idle: 1, intro: skip ? 1 : 0, c: chapter(), ring: 0, spin: 0, drag: 0, over: -1, lift: DOORS.map(() => 0), toys: TOYS.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0 })), sel: 0, sets: SETS.map(o => o ? o.make() : 0), w: PROJECTS.map((_, i) => +!i), ...rest() }),
   step(s, input) {
     if (queue.length) { const q = queue.shift(); if (q === 'hop') s.vy += .9; else input.events.push(q); }
-    for (const e of input.events) { if (e === 'skip') s.intro = Math.max(s.intro, PART / INTRO); else if (e === 'poke') s.toys.forEach((q, j) => { const [hx, hy] = toyAt(TOYS[j], s.narrow), d = Math.hypot(hx, hy) || 1; q.vx += hx / d * 5; q.vy += hy / d * 5; q.va += 6; }); else if (e.set) continue; else if (e >= 100) s.toys[e - 100].va += 14; else s.sel = e; }
-    s.intro = Math.min(1, s.intro + H / INTRO); if (!input.paused) s.sky += H; { const e = 1 - Math.exp(-H / .22), on = input.near && !input.paused; if (s.hand[2] < .02) { s.hand[0] = input.x; s.hand[1] = input.y; } s.hand[0] += (input.x - s.hand[0]) * e; s.hand[1] += (input.y - s.hand[1]) * e; s.hand[2] += (on - s.hand[2]) * (1 - Math.exp(-H / .5)); }
+    for (const e of input.events) { if (e === 'skip') s.intro = Math.max(s.intro, PART / INTRO); else if (e === 'poke') s.toys.forEach((q, j) => { const [hx, hy] = toyAt(TOYS[j], s.narrow), d = Math.hypot(hx, hy) || 1; q.vx += hx / d * 5; q.vy += hy / d * 5; q.va += 6; }); else if (e.sky) { if (!input.paused) s.tap = [input.x, input.y, 0]; } else if (e.set) continue; else if (e >= 100) s.toys[e - 100].va += 14; else s.sel = e; }
+    s.intro = Math.min(1, s.intro + H / INTRO); if (!input.paused) { s.sky += H; s.tap[2] = Math.min(99, s.tap[2] + H); } { const e = 1 - Math.exp(-H / .22), on = input.near && !input.paused; if (s.hand[2] < .02) { s.hand[0] = input.x; s.hand[1] = input.y; } s.hand[0] += (input.x - s.hand[0]) * e; s.hand[1] += (input.y - s.hand[1]) * e; s.hand[2] += (on - s.hand[2]) * (1 - Math.exp(-H / .5)); }
     s.c += ((input.c ?? chapter()) - s.c) * (calm ? 1 : 1 - Math.exp(-H / .13));
-    s.w = s.w.map((w, i) => w + ((i === s.sel) - w) * (1 - Math.exp(-H / .12)));
+    s.w = s.w.map((w, i) => w + ((i === s.sel) - w) * (1 - Math.exp(-H / .12))); s.air = s.air.map((w, i) => w + ((i === s.sel) - w) * (calm ? 1 : 1 - Math.exp(-H / .32)));      // the sky changes slower than the stage
     // The ring turns slowly by itself, stops under the pointer, and keeps spinning after a flick
     const coin = i => i > 0 && i <= NAMES.length ? i : -1; s.over = coin(input.held) > 0 ? input.held : menu ? NAMES.indexOf(menu) + 1 : coin(input.over); const grab = coin(input.held) > 0, move = grab ? input.dx - s.drag : 0; s.drag = grab ? input.dx : 0;
     if (grab) { const j = DOORS.indexOf(NAMES[input.held - 1]), side = j < 0 ? 1 : -Math.sign(Math.sin(s.ring + j / DOORS.length * Math.PI * 2) - .2); s.ring += move * .4 * side; s.spin += (move * .4 * side / H - s.spin) * (1 - Math.exp(-H / .05)); }
@@ -139,7 +104,7 @@ run({
   },
   draw(s, { W, HGT }) {
     const vh = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360), vw = vh * W / HGT, c = s.c;
-    const hp = Math.max(near(c, 0), ease(c - 4));      // home and contact share the sky and the floating toys
+    const hp = Math.max(near(c, 0), ease(c - 4));      // home and contact share the floating toys
     // Where the star stands on each page: the page's set decides
     const looks = SETS.map(o => o?.look(compact(s.narrow))), spots = SETS.map((o, i) => o && place(i, s.narrow)), poses = SETS.map((o, i) => { if (!o) return START[s.narrow ? 'tall' : 'wide']; const { hero } = looks[i], at = spots[i], ride = o.ride?.(s.sets[i]) ?? { x: 0, y: 0 }; return { x: (at.x + (hero.x + ride.x) * at.k) / vw, y: (at.y + (hero.y + ride.y) * at.k) / vh, s: hero.s * at.k, ry: hero.ry }; });
     SETS.forEach((o, i) => { if (!o) return; const show = clamp(2 * near(c, i) - 1, 0, 1), at = spots[i], word = o.say?.(s.sets[i]), play = sections[i].querySelector('.play'); if (word && play.textContent !== word) play.textContent = word; o.root.visible = show > .01; if (!o.root.visible) return; o.root.position.set(at.x, at.y, 0); o.root.scale.setScalar(at.k); o.draw(s.sets[i], { show, t: s.t, idle: s.idle, narrow: compact(s.narrow), w: s.w, reach: at.reach, side: at.side }); });
@@ -166,7 +131,7 @@ run({
     pen.visible = home > .01 && a > .85; pen.scale.setScalar(Math.max(.001, back((a - .85) / .25) * K2 * (1.1 + .5 * done) * (1 + .1 * Math.sin(s.t * Math.PI * .8) * done))); pen.rotation.set(0, 0, a * 2.2 * (1 - done) + .15 * Math.sin(s.t * Math.PI * .4) * done);
     glints.forEach((m, i) => { const k = back((a - 3.1 - i * .07) / .3) * out; m.visible = a > 3.1 + i * .07 && k > .01; m.position.set(m.userData.x * vw - s.lookX * .25 * (1 + i % 2), m.userData.y * vh * (s.narrow ? 1.3 : 1) - s.lookY * .2 + gone * vh * .3, -2); m.scale.setScalar(Math.max(.001, k * lerp(1, 0, land) * (1 + .12 * Math.sin(s.t * Math.PI * .8 + i * 2)))); m.rotation.x = m.userData.y < 0 ? -.5 : 0; m.rotation.z = .2 * Math.sin(s.t * Math.PI * .4 + i); });
     const mat = home * back((a - PART) / .7); rug.visible = mat > .01; rug.position.set(x, y - 1.78 * size, 0); rug.rotation.set(-1.53, 0, 0); rug.scale.setScalar(Math.max(.001, 1.55 * size * mat)); rug.scale.z *= .75;
-    sky.visible = hp > .01; sky.material.uniforms.k.value = hp; sky.material.uniforms.t.value = s.sky; sky.material.uniforms.ratio.value = W / HGT; sky.material.uniforms.look.value.set(s.lookX, s.lookY); sky.material.uniforms.hand.value.set(s.hand[0] / vh, s.hand[1] / vh + .5, s.hand[2]); sky.material.uniforms.dpr.value = Math.min(devicePixelRatio, 2);
+    const high = ([x, y, k]) => [x / vh, y / vh + .5, k], ground = `rgb(${drawSky({ c, air: s.air, t: s.sky, hand: high(s.hand), tap: high(s.tap), W, HGT }).map(v => Math.round(v * 255))})`; document.body.style.backgroundColor = ground; document.body.style.setProperty('--ground', ground);
     TOYS.forEach((o, i) => { const q = s.toys[i], [hx, hy] = toyAt(o, s.narrow), behind = post && Math.abs(hx * camera.position.z / (camera.position.z - o.z) - (((r.left + r.width / 2) / W - .5) * vw)) < o.r + r.width / HGT * vh * .6 && hy > 0 ? 1 - post : 1, k = behind * hp * back((a - PART - .3 - i * .07) / .6), u = s.t * Math.PI * .4 + i * 1.9; o.m.visible = k > .01; if (!o.m.visible) return;
       o.m.position.set((hx + q.x) * (1 + (1 - hp) * .6) + s.lookX * .12 * o.z, (hy + q.y) * (1 + (1 - hp) * .6) + .12 * Math.sin(u) * s.idle + s.lookY * .1 * o.z, o.z); o.m.rotation.set(.45 + .25 * Math.sin(u) * s.idle, -.4 + .3 * Math.cos(u) * s.idle + q.a * .4, .35 * (i % 2 ? 1 : -1) + q.a); o.m.scale.setScalar(Math.max(.001, k * o.r * (s.narrow ? .8 : 1))); });
     chrome.envMapRotation.set(s.lookY * .25, s.lookX * .5 + .25 * Math.sin(s.t * Math.PI * .4) * s.idle, 0);      // light slides over the chrome with the pointer
@@ -193,8 +158,7 @@ run({
     });
     const read = 1 - clamp((scrollY / HGT - .08) / .2, 0, 1); intro.style.opacity = read; intro.style.visibility = read ? '' : 'hidden';      // the text fades before the scene moves
     tag.hidden = !close || home < .9 || a < INTRO; if (!tag.hidden) { spot.copy(badges[close].position); spot.y -= .42 * badges[close].scale.y; spot.project(camera); tag.textContent = LABEL[close]; tag.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${((1 - spot.y) / 2 * HGT).toFixed(1)}px) translate(-50%, 0)`; }
-    const g = Math.min(4, Math.floor(c)), way = clamp(c - g, 0, 1), page = Math.round(c); GROUND[2].setRGB(0, 0, 0); s.w.forEach((k, j) => { GROUND[2].r += PAINT[j].r * k; GROUND[2].g += PAINT[j].g * k; GROUND[2].b += PAINT[j].b * k; }); GROUND[2].lerp(SKY, clamp(3.4 * (s.w[0] + s.w[3]) * (s.w[1] + s.w[2]), 0, 1)); bend(GROUND[2], PALE, clamp(s.w[4], 0, 1));
-    if (yellowish(GROUND[g]) !== yellowish(GROUND[g + 1])) dawn(tone, GROUND[g], GROUND[g + 1], way); else { tone.lerpColors(GROUND[g], GROUND[g + 1], way); if (g < 2) bend(tone, SKY, way); } document.body.style.backgroundColor = `#${tone.getHexString()}`; document.body.style.setProperty('--ground', `#${tone.getHexString()}`);
+    const page = Math.round(c);
     document.body.classList.toggle('opening', opening);
     links.forEach(l => l.hash === `#${IDS[page]}` ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
     // Narrow screens: the strip under the card takes the ground colour, and holds this page's play button
@@ -203,7 +167,7 @@ run({
     if (chosen !== s.sel) showProject(chosen = s.sel);
   },
   act: a => a === 'skip' ? 'skip' : a === 'now' ? { set: Math.round(chapter()), hit: -1 } : /^p\d$/.test(a) ? Number(a.slice(1)) : { set: IDS.indexOf(a), hit: -1 },
-  tap: t => { if (t < 0) return; if (!t) return 'poke'; if (t >= BASE) return PARTS[t - BASE]; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1], p = PROJECTS.indexOf(n); if (n === 'die' && Math.round(chapter()) === 4) return { set: 4, hit: -1 }; if (p >= 0) cards[p].click(); if (Math.round(chapter()) === (p >= 0 ? 2 : HOME[n])) return; jumping = true; sections[p >= 0 ? 2 : HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
+  tap: t => { if (t < 0) return { sky: true }; if (!t) return 'poke'; if (t >= BASE) return PARTS[t - BASE]; if (t > NAMES.length) return 99 + t - NAMES.length; const n = NAMES[t - 1], p = PROJECTS.indexOf(n); if (n === 'die' && Math.round(chapter()) === 4) return { set: 4, hit: -1 }; if (p >= 0) cards[p].click(); if (Math.round(chapter()) === (p >= 0 ? 2 : HOME[n])) return; jumping = true; sections[p >= 0 ? 2 : HOME[n]].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },
   say: () => '',
   test: {
     input: n => ({ c: Math.min(5, n / 290), events: n === 700 ? [3] : n === 60 ? ['poke'] : [], held: n > 450 && n < 520 ? 0 : -1, dx: 1, dy: 1 }),

@@ -1,0 +1,22 @@
+/* What the pictures of a project can be besides one screenshot: a row, a picture with notes beside it, a drawing, a list, a time plan, survey bars.
+   --r is a picture's width divided by its height; with it a row keeps every picture equally tall. 18.5rem is what the heading and margins take. */
+.frame figcaption a { color: #1746c4; font-weight: 600; white-space: nowrap; }
+.row { display: flex; gap: 1rem; margin-top: 1.25rem; max-width: calc((100svh - 18.5rem) * var(--sum)); } .row img { flex: var(--r) 1 0; min-width: 0; margin: 0; align-self: auto; }
+.beside { display: grid; grid-template-columns: minmax(0, calc((100svh - 18.5rem) * var(--r))) minmax(12rem, 1fr); gap: 2rem; align-items: center; margin-top: 1.25rem; } .beside img { width: 100%; margin: 0; }
+.beside .facts { margin: 0; font-size: 1.0625rem; line-height: 1.4; } .beside .facts div { display: block; padding: .7rem 0 .8rem; border-color: #a9cbf7; } .beside .facts div:first-child { border-top: 0; } .beside dt { color: #1746c4; }
+.list .facts { margin-top: 1rem; font-size: 1.25rem; }
+/* Ten entities of the ticket database */
+.drawn { display: block; margin-top: 1.75rem; width: 100%; max-height: calc(100svh - 18.5rem); overflow: visible; font-size: 14px; text-anchor: middle; fill: var(--navy); }
+.drawn path { fill: none; stroke: var(--blue); stroke-width: 2; } .drawn rect { fill: #fff; stroke: var(--blue); stroke-width: 2; } .drawn .key { fill: var(--yellow); stroke: var(--navy); } .drawn text { font-weight: 600; } .drawn .name { font-size: 17px; font-weight: 700; } .drawn .verb { fill: #1746c4; font-weight: 500; }
+/* 25 minutes, each part as wide as the time it takes */
+.plan { display: flex; gap: 4px; margin: 2rem 0 0; padding: 0; list-style: none; } .plan li { flex: var(--m) 1 0; min-width: 6.6rem; font-size: 1.0625rem; line-height: 1.35; } .plan b { display: block; margin-bottom: .7rem; padding: 1.4rem .8rem; border-radius: 10px; background: #fff; font-size: 1.25rem; } .plan li:nth-child(3) b { background: var(--yellow); } .plan span { display: block; padding-left: .2rem; }
+/* Feedback: the pale bar is 4 or 5 out of 5, the dark one inside it is 5 */
+.bars { margin: 1.4rem 0 0; padding: 0; list-style: none; } .bars li { display: grid; grid-template-columns: 17rem 1fr 3.4rem; align-items: center; gap: 1rem; padding: .55rem 0; font-size: 1.0625rem; line-height: 1.3; } .bars b { font-size: 1.375rem; font-weight: 800; }
+.bars li > i { position: relative; height: 22px; border-radius: 6px; background: #fff; overflow: hidden; } .bars i i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: #8fbcf8; } .bars i i:first-child { z-index: 1; background: #1746c4; }
+.after { margin-top: 1.1rem; max-width: 56ch; font-size: 1.0625rem; line-height: 1.45; }
+@media (max-width: 1060px) { .bars li { grid-template-columns: 12rem 1fr 3.4rem; } .beside { gap: 1.25rem; } }
+@media (max-aspect-ratio: 11/10), (max-width: 900px) {
+  .beside { display: block; } .beside .facts { margin-top: 1rem; } .row { max-width: none; } .phones { gap: .6rem; } .phones img { border-width: 3px; border-radius: 9px; }
+  .pan { overflow-x: auto; margin-inline: -1.25rem; padding-inline: 1.25rem; } .drawn { width: 44rem; max-height: none; } .bars li { grid-template-columns: 1fr 3.4rem; gap: .3rem 1rem; } .bars li > i { grid-row: 2; } .bars b { grid-row: 2; } .bars li > span { grid-column: 1 / -1; }
+  .plan { display: block; } .plan li { display: grid; grid-template-columns: 6.4rem 1fr; align-items: center; gap: .8rem; margin-top: 4px; } .plan b { margin: 0; min-height: calc(var(--m) * 6px + 2.6rem); padding: .6rem .8rem; }
+}

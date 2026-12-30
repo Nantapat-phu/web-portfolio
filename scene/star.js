@@ -21,11 +21,11 @@ function hat() {
   const WIDE = 1, visor = (v, t, h) => { const u = .5 - .5 * Math.cos(Math.PI * v), a = (u * 2 - 1) * WIDE, k = t * Math.max(0, Math.cos(a / WIDE * Math.PI / 2)) ** .55, r = .46 + .4 * k, x = r * Math.sin(a); return [x * 1.04, .015 + h - .05 * k - .42 * x * x * (.35 + .65 * k), r * 1.13 * Math.cos(a)]; };
   add(g, grid(72, 28, (u, v) => { const q = v * TAU, t = .5 - .5 * Math.cos(q); return visor(u, t, .026 * Math.sign(Math.sin(q)) * Math.abs(Math.sin(q)) ** .5); }), cloth);
   const line = (t, h, r, m) => add(g, tube(Array.from({ length: 49 }, (_, i) => visor(i / 48, t, h)), r), m); line(1, 0, .024, trim); for (const t of [.3, .5, .7]) line(t, .027, .005, stitch);
-  // PM on the front: two thick padded letters. They stand clear of the cloth like a sewn-on patch, and each turns a little to follow the curve of the crown
+  // PM on the front: two thick padded letters. They stand clear of the cloth like a sewn-on patch. Only P turns with the crown: the cap sits to one side, so M already faces the viewer, and turning it too makes it lean
   const at = p => new THREE.Vector2(...p), P = new THREE.Shape([[-.095, -.13], [-.03, -.13], [-.03, -.05], [.015, -.05]].map(at)); P.absarc(.015, .0425, .0925, -Math.PI / 2, Math.PI / 2); P.lineTo(-.095, .135);
   P.holes.push(new THREE.Path([[-.024, .012], [-.024, .073], [.01, .073]].map(at)).absarc(.01, .0425, .0305, Math.PI / 2, -Math.PI / 2, true));
   const M = [[-.13, -.13], [-.07, -.13], [-.07, .02], [0, -.075], [.07, .02], [.07, -.13], [.13, -.13], [.13, .135], [.08, .135], [0, .03], [-.08, .135], [-.13, .135]];
-  for (const [shape, x, turn] of [[P, -.145, -.28], [M, .128, .25]]) { const m = add(g, puff(shape, .1, .02), soft('#16307e'), x, .26, .525); m.scale.set(.84, .92, 1); m.rotation.set(-.3, turn, 0, 'YXZ'); }
+  for (const [shape, x, turn] of [[P, -.145, -.28], [M, .125, 0]]) { const m = add(g, puff(shape, .1, .02), soft('#16307e'), x, .26, .525); m.scale.set(.84, .92, 1); m.rotation.set(-.3, turn, 0, 'YXZ'); }
   return g;
 }
 // A smile with a tongue, matte like felt to go with the fur
